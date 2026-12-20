@@ -998,7 +998,7 @@
   // ---------- ads: a banner on reading pages, a full-screen ad on entering the main yantras ----------
   // none on the sādhanā list, japa counter, stotra pages, profiles or forms; at most one full-screen ad a minute
   const NO_BANNER = new Set(['', 'sadhana', 'jc', 'stotra', 'japa', 'edit', 'profiles', 'stats']);
-  const INTER = new Set(['prashna', 'ratna', 'rudra', 'naam', 'varsha', 'kundali', 'vicara', 'vicara/dasha', 'vicara/gochara']);
+  const INTER = new Set(['prashna', 'ratna', 'rudra', 'naam', 'varsha', 'kundali', 'vicara', 'vicara/dasha', 'vicara/gochara', 'vrata', 'rank']);
   let adLast = 0, adPrev = null, adFirst = true;
   window.ADS = (r, args, goingBack) => {
     const br = window.SadhanaAndroid; if (!br || !br.banner) return;
