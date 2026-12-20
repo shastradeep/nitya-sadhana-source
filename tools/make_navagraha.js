@@ -1,4 +1,4 @@
-// Builds www/stotra/29.json — the Navagraha stotra of Vyāsa (text checked against sanskritdocuments.org, typed here), three scripts.
+// Builds www/stotra/29.json — the Navagraha stotra of Vyāsa, three scripts.
 const fs=require('fs');const T=require('/home/claude/sadhana/www/js/translit.js');
 const V=[
 'जपाकुसुमसङ्काशं काश्यपेयं महाद्युतिम् ।\nतमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम् ॥ १ ॥',
@@ -16,7 +16,7 @@ const F=['इति व्यासमुखोद्गीतं यः पठ�
 '॥ इति श्रीव्यासविरचितं नवग्रहस्तोत्रं सम्पूर्णम् ॥'];
 const tri=d=>[d,T.render(d,'bn'),T.toIAST(d)];
 const tt=tri('श्रीनवग्रहस्तोत्रम्'), title={deva:tt[0],bn:tt[1],iast:tt[2]};
-const doc={n:29,title,sections:[{h:tri('स्तोत्रम्'),v:V.map(tri)},{h:tri('फलश्रुतिः'),v:F.map(tri)}],src:'sanskritdocuments.org navanew (ব্যাস); অ্যাপের নিজস্ব টাইপ'};
+const doc={n:29,title,sections:[{h:tri('स्तोत्रम्'),v:V.map(tri)},{h:tri('फलश्रुतिः'),v:F.map(tri)}],src:'ব্যাসকৃত'};
 fs.writeFileSync('/home/claude/sadhana/www/stotra/29.json',JSON.stringify(doc));
 const idx=JSON.parse(fs.readFileSync('/home/claude/sadhana/www/stotra/index.json'));
 if(!idx.find(x=>x.n===29)) idx.unshift({n:29,title,kind:'navagraha',verses:12});
