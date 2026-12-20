@@ -68,6 +68,24 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void interstitial() { runOnUiThread(new Runnable() { public void run() { ads.start(); ads.interstitial(); } }); }
 
+        /** a rewarded video the user asked for; the page hears window.__reward(earned) — or "none" back now when no
+         *  video is ready, and then unlocks anyway (nobody is kept out for want of an ad) */
+        @JavascriptInterface
+        public String rewarded() {
+            final String[] res = { "wait" };
+            final java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(new Runnable() { public void run() {
+                ads.start();
+                boolean shown = ads.rewarded(new Ads.Reward() { public void done(final boolean earned) {
+                    web.evaluateJavascript("window.__reward && window.__reward(" + earned + ")", null);
+                } });
+                if (!shown) res[0] = "none";
+                latch.countDown();
+            } });
+            try { latch.await(2, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) { /* treat as none */ }
+            return res[0];
+        }
+
         /** shares a PNG the page drew (data: URL) with a line of text, through Android's share sheet */
         @JavascriptInterface
         public void shareImage(String dataUrl, final String text) {

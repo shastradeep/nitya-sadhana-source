@@ -131,6 +131,15 @@
       let x = a, y = b; for (let j = 0; j < 30; j++) { const m = (x + y) / 2; if (Math.floor(P().lonAt(ch, 0, m) / 30) === sa) x = m; else y = m; }
       out.push({ k: 'sankranti', kind: 'puja', img: 'sun', kala: 'moment', d0: a, at: y, sign: sb, ends: (sb + 11) % 12 });
     }
+    // eclipses seen from the place (engine/grahan.js), on the local date they are first seen
+    const G = root.Grahan || (typeof require !== 'undefined' && (() => { try { return require('./grahan.js'); } catch (e) { return null; } })());
+    if (G) try {
+      const el = j => norm(P().lonAt(ch, 1, j) - P().lonAt(ch, 0, j));
+      for (const g of G.list(first, first + n, place, el)) {
+        const day = Math.floor(g.seenFrom + 0.5 + o) - 0.5 - o; if (day < first || day >= first + n) continue;
+        out.push({ k: g.kind === 'surya' ? 'grahan_s' : 'grahan_c', kind: 'puja', img: g.kind === 'surya' ? 'sun' : 'fullmoon', kala: 'moment', d0: day, at: g.seenFrom, g });
+      }
+    } catch (e) { /* the calendar stands without them */ }
     out.sort((p, q) => p.d0 - q.d0 || p.at - q.at);
     return out;
   }

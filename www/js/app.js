@@ -544,7 +544,7 @@
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-rep]'); if (!a) return; e.preventDefault(); const h = a.getAttribute('href'); if (h !== location.hash) { history.replaceState({ i: lastIdx }, '', h); route(); } });
   window.addEventListener('hashchange', route);
   // v1.8: the new screens (screens18.js) use these
-  window.App = { routes, store, esc, lang, L, t, GN, bnNum, bnInt, pad, settings, todayKey, dayDiff, addDays, pkey, profiles, active, boot, getJSON,
+  window.App = { soft, routes, store, esc, lang, L, t, GN, bnNum, bnInt, pad, settings, todayKey, dayDiff, addDays, pkey, profiles, active, boot, getJSON,
     chartOf, jdNow, clock, hm12, srcHTML, page, wireSrc, srcBox, RN, NKN, VN, dateStr, localOf, l0, defScript, STOTRA_OF, route, get R() { return R; }, get I() { return I; }, get S() { return S; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', route); else setTimeout(route, 0);
 })();

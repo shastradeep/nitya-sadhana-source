@@ -62,8 +62,19 @@ const ok = (c, m) => { if (c) console.log('  ✓', m); else { fails++; console.l
   ok(g2.year === 539 && g2.month === 11 && g3.year === 540 && g3.month === 0, 'Gaura Pūrṇimā 3 March 2026 closes Govinda 539; Viṣṇu month 540 begins the next day');
   globalThis.PANJIKA = 'drik';
 
+  console.log('eclipses seen from Kolkata');
+  const Gr = require(path.join(E, 'grahan.js')), elg = j => ((SWE.calc(j, 1, 2).lon - SWE.calc(j, 0, 2).lon) % 360 + 360) % 360;
+  const GL = Gr.list(SWE.julday(2026, 1, 1, 0, 1), SWE.julday(2029, 1, 1, 0, 1), { lat: 22.5726, lon: 88.3639 }, elg);
+  const g26 = GL.find(x => x.kind === 'chandra' && ds(x.max - 0.5) === '2026-03-03');
+  ok(g26 && g26.total && Math.abs((g26.max - SWE.julday(2026, 3, 3, 11 + 33 / 60, 1)) * 1440) < 3, 'total lunar eclipse of 3 March 2026, greatest at 11:33 UT (within 3 minutes)');
+  ok(g26 && g26.seenFrom > g26.start + 0.05, 'from Kolkata it is seen only after moonrise');
+  const g28 = GL.find(x => x.kind === 'chandra' && x.total && ds(x.max - 0.5) === '2028-12-31');
+  ok(g28 && Math.abs((g28.max - SWE.julday(2028, 12, 31, 16 + 52 / 60, 1)) * 1440) < 3, 'total lunar eclipse of 31 December 2028, greatest at 16:52 UT');
+  ok(!GL.some(x => x.kind === 'surya' && ds(x.max - 0.5) === '2026-08-12'), 'the solar eclipse of 12 August 2026 is not seen from India');
+  ok(V.list(ch, kol, 330, day(2028, 12, 1), 31).some(x => x.k === 'grahan_c'), 'the eclipse appears in the vrata calendar');
+
   console.log('words for every day, in three languages');
-  const T = globalThis.VRATA_TEXT, keys = [...new Set(V.ANNUAL.concat(V.VAISHNAVA).map(x => x[0]).concat(['ekadashi', 'purnima', 'amavasya', 'sankranti']))];
+  const T = globalThis.VRATA_TEXT, keys = [...new Set(V.ANNUAL.concat(V.VAISHNAVA).map(x => x[0]).concat(['ekadashi', 'purnima', 'amavasya', 'sankranti', 'grahan_s', 'grahan_c']))];
   for (const l of ['bn', 'hi', 'en']) ok(keys.every(k => T[l].v[k] && T[l].v[k].length === 5 && T[l].v[k].every(x => x && x.length > 3)), `${l}: name, what, why, who, fruit for ${keys.length} days`);
   ok(!/[ঀ-৿]/.test(JSON.stringify(T.hi)) && !/[ঀ-৿]/.test(JSON.stringify(T.en)), 'no Bengali script in the Hindi and English words');
   if (fails) { console.log(`\n${fails} failed`); process.exit(1); }

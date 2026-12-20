@@ -13,23 +13,28 @@ import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+import com.google.android.gms.ads.rewarded.RewardedAd;
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import com.google.android.ump.ConsentInformation;
 import com.google.android.ump.ConsentRequestParameters;
 import com.google.android.ump.UserMessagingPlatform;
 
 /**
- * AdMob: an anchored banner under the page and an interstitial when the page asks for one.
+ * AdMob: an anchored banner under the page, an interstitial when the page asks for one, and a rewarded video the
+ * user chooses to watch (the page unlocks something small in return).
  * The Google consent form (UMP) runs first; it appears only where the law asks for it (EEA, UK).
  * Unit ids live in res/values/ads.xml. Nothing about the user's birth data reaches the ad SDK.
  */
 final class Ads {
     interface Host { void bannerShown(boolean on); }
+    interface Reward { void done(boolean earned); }
 
     private final Activity a;
     private final FrameLayout box;
     private final Host host;
     private AdView banner;
     private InterstitialAd inter;
+    private RewardedAd rewarded;
     private boolean started, inited, ready, wantBanner;
 
     Ads(Activity a, FrameLayout box, Host host) { this.a = a; this.box = box; this.host = host; }
@@ -47,7 +52,7 @@ final class Ads {
     private void init() {
         if (inited) return;
         inited = true;
-        MobileAds.initialize(a, st -> a.runOnUiThread(() -> { ready = true; loadInter(); if (wantBanner) banner(true); }));
+        MobileAds.initialize(a, st -> a.runOnUiThread(() -> { ready = true; loadInter(); loadRewarded(); if (wantBanner) banner(true); }));
     }
 
     void banner(boolean on) {
@@ -83,6 +88,29 @@ final class Ads {
         InterstitialAd.load(a, a.getString(R.string.ad_interstitial), new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
             @Override public void onAdLoaded(InterstitialAd ad) { inter = ad; }
             @Override public void onAdFailedToLoad(LoadAdError e) { inter = null; }
+        });
+    }
+
+    /** shows a rewarded video if one is ready; r.done(true) once the reward is earned, r.done(false) otherwise.
+     *  Returns false when none is ready (the page then decides what to do). */
+    boolean rewarded(final Reward r) {
+        if (!ready) return false;
+        final RewardedAd ad = rewarded;
+        if (ad == null) { loadRewarded(); return false; }
+        rewarded = null;
+        final boolean[] earned = { false };
+        ad.setFullScreenContentCallback(new FullScreenContentCallback() {
+            @Override public void onAdDismissedFullScreenContent() { r.done(earned[0]); loadRewarded(); }
+            @Override public void onAdFailedToShowFullScreenContent(AdError e) { r.done(false); loadRewarded(); }
+        });
+        ad.show(a, item -> earned[0] = true);
+        return true;
+    }
+
+    private void loadRewarded() {
+        RewardedAd.load(a, a.getString(R.string.ad_rewarded), new AdRequest.Builder().build(), new RewardedAdLoadCallback() {
+            @Override public void onAdLoaded(RewardedAd ad) { rewarded = ad; }
+            @Override public void onAdFailedToLoad(LoadAdError e) { rewarded = null; }
         });
     }
 

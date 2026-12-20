@@ -246,7 +246,7 @@
 
   routes.chakra = () => {
     const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }
-    const C = [['dina', 'surya', '#ffd98a', '50s'], ['sadhana', 'lakshmi', '#ff9ad5', '60s'], ['muhurta', 'kubera', '#8ff7ff', '70s'], ['kundali', 'navagraha', '#c9b6ff', '80s'], ['agami', 'shri', '#ffd98a', '90s'], ['ratna', 'ashta', '#8ff7ff', '75s'], ['ayurveda', 'dvadasha', '#9dffb0', '85s'], ['rudra', 'padma', '#b6ff9a', '72s'], ['naam', 'trikona', '#ffd98a', '88s'], ['varsha', 'surya', '#ffb98a', '95s'], ['prashna', 'ashta', '#c9b6ff', '78s'], ['stotra', 'shat', '#ff9ad5', '65s'], ['vrata', 'padma', '#ffb0d0', '82s'], ['masa', 'ashta', '#9dffb0', '76s'], ['rank', 'shri', '#ffe28a', '92s']].filter(([k]) => k !== 'rank' || !window.RANK_OFF || !window.RANK_OFF());
+    const C = [['dina', 'surya', '#ffd98a', '50s'], ['sadhana', 'lakshmi', '#ff9ad5', '60s'], ['muhurta', 'kubera', '#8ff7ff', '70s'], ['kundali', 'navagraha', '#c9b6ff', '80s'], ['agami', 'shri', '#ffd98a', '90s'], ['ratna', 'ashta', '#8ff7ff', '75s'], ['ayurveda', 'dvadasha', '#9dffb0', '85s'], ['rudra', 'padma', '#b6ff9a', '72s'], ['naam', 'trikona', '#ffd98a', '88s'], ['varsha', 'surya', '#ffb98a', '95s'], ['prashna', 'ashta', '#c9b6ff', '78s'], ['stotra', 'shat', '#ff9ad5', '65s'], ['vrata', 'padma', '#ffb0d0', '82s'], ['masa', 'ashta', '#9dffb0', '76s'], ['shubha', 'shat', '#ffcf6b', '88s'], ['rank', 'shri', '#ffe28a', '92s']].filter(([k]) => k !== 'rank' || !window.RANK_OFF || !window.RANK_OFF());
     page(esc(rec.name || T('h.profile')), `<div class="who small muted">${bnNum(`${rec.date.d}-${rec.date.m}-${rec.date.y}, ${pad(rec.date.h)}:${pad(rec.date.mi)}`)} · ${esc(rec.place.name)} · <a href="#/profiles">${t('change')}</a></div>${window.RANK_CHIP ? window.RANK_CHIP(rec) : ''}
       <div class="yantras">${C.map(([k, y, c, sp]) => `<a class="yt" href="#/${k}" style="--glow:${c};--sp:${sp}"><div class="proj">${yantra(y, '#8ff7ff', c)}</div><span class="lbl">${window.V122L && window.V122L[k] ? window.V122L[k]() : (['naam'].includes(k) ? T9('ck.' + k) : ['varsha', 'prashna', 'rudra'].includes(k) ? NEWS[LANG()].ck[k] : T('ck.' + k))}</span></a>`).join('')}</div>`);
   };
@@ -999,7 +999,7 @@
   // ---------- ads: a banner on reading pages, a full-screen ad on entering the main yantras ----------
   // none on the sādhanā list, japa counter, stotra pages, profiles or forms; at most one full-screen ad a minute
   const NO_BANNER = new Set(['', 'sadhana', 'jc', 'stotra', 'japa', 'edit', 'profiles', 'stats']);
-  const INTER = new Set(['prashna', 'ratna', 'rudra', 'naam', 'varsha', 'kundali', 'vicara', 'vicara/dasha', 'vicara/gochara', 'vrata', 'rank', 'masa']);
+  const INTER = new Set(['prashna', 'ratna', 'rudra', 'naam', 'varsha', 'kundali', 'vicara', 'vicara/dasha', 'vicara/gochara', 'vrata', 'rank', 'masa', 'shubha']);
   let adLast = 0, adPrev = null, adFirst = true;
   window.ADS = (r, args, goingBack) => {
     const br = window.SadhanaAndroid; if (!br || !br.banner) return;

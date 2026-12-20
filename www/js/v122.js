@@ -39,6 +39,30 @@
     hi: { parana: 'पारण (उपवास खोलना)', paranaT: '{d}, {a} – {b}', remind: 'व्रत-पूजा से पहले की शाम याद दिलाएँ (एकादशी पर पारण का समय भी)', tom: 'कल {n}', paranaN: 'पारण का समय आरम्भ', paranaB: 'अब उपवास खोल सकते हैं — {a} से {b} के बीच।', fast: 'उपवास', share: 'आज का पञ्चाङ्ग साझा करें', shareT: 'आज का पञ्चाङ्ग — नित्य साधना ऐप: ', vrataH: 'आज के व्रत-पूजा', menuMasa: 'मास का पञ्चाङ्ग', wk: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'], pk: ['शु', 'कृ'], list: 'इस मास के व्रत-पूजा', tap: 'किसी भी दिन पर दबाने से उस दिन का पूरा पञ्चाङ्ग खुलेगा।' },
     en: { parana: 'Pāraṇa (breaking the fast)', paranaT: '{d}, {a} – {b}', remind: 'Remind me the evening before a vrata or pūjā (and the pāraṇa time after an ekādaśī)', tom: 'Tomorrow: {n}', paranaN: 'Pāraṇa time begins', paranaB: 'You may break the fast now — between {a} and {b}.', fast: 'Fast', share: 'Share today\'s pañjikā', shareT: 'Today\'s pañjikā — Nitya Sadhana app: ', vrataH: 'Today\'s vrata and pūjā', menuMasa: 'Month pañjikā', wk: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], pk: ['Ś', 'K'], list: 'Vratas and pūjās this month', tap: 'Tap any day to open its full pañcāṅga.' } };
   const Z3 = () => W3[LANG()] || W3.bn;
+  const W4 = {
+    bn: { full: 'পূর্ণ', part: 'খণ্ড', gtimes: 'স্পর্শ {a} · মধ্য {m} · মোক্ষ {b}', gseen: 'এখান থেকে দেখা যাবে {a} – {b}', gmag: 'গ্রাস {p}%',
+      menu: 'শুভ দিনের তালিকা', kinds: { 'vivaha@mc': 'বিবাহ', 'pravesha@mc': 'গৃহপ্রবেশ', 'anna@mc': 'অন্নপ্রাশন' }, pure: 'শুদ্ধ দিন', nearH: 'একটি বাধা ছাড়া শুভ', none: 'এই মাসে শুদ্ধ দিন মেলেনি।', calc: 'হিসাব চলছে… {n}/{N}',
+      sub: 'মুহূর্তচিন্তামণির নিয়মে, আপনার প্রোফাইলের স্থান ধরে, সবার জন্য সাধারণ দিন। বর-কনে বা শিশুর জন্মরাশি-নক্ষত্র মিলিয়ে নিজের দিন দেখতে "মুহূর্ত" পাতা ব্যবহার করুন। শাস্ত্রের সব শর্ত মানায় ছাপা পঞ্জিকার চেয়ে দিন কম আসতে পারে।',
+      lockH: 'আরও মাস দেখুন', lockN: 'সামনের ৩ মাস সবার জন্য খোলা। একটা ছোট ভিডিও বিজ্ঞাপন দেখলে পরের ৯ মাস ২৪ ঘণ্টার জন্য খুলে যাবে।', lockB: '▶ ভিডিও দেখে খুলুন', notDone: 'ভিডিও পুরো না দেখায় খোলেনি — আবার চেষ্টা করুন।', lag: 'লগ্ন',
+      bonus: '▶ ভিডিও দেখে +৫০ পুণ্যাঙ্ক (দিনে একবার)', bonusDone: 'আজকের বোনাস নেওয়া হয়েছে', week: 'এই সপ্তাহ', weekT: '{t}টি কাজ · {j} জপ · {d} দিন সাধনা', ahead: 'সামনের ৭ দিন', weekN: 'সপ্তাহের সারাংশ', weekB: 'এই সপ্তাহে {t}টি কাজ, {j} জপ। সামনে: {v}', nothing: 'বিশেষ ব্রত নেই' },
+    hi: { full: 'पूर्ण', part: 'खण्ड', gtimes: 'स्पर्श {a} · मध्य {m} · मोक्ष {b}', gseen: 'यहाँ से दिखेगा {a} – {b}', gmag: 'ग्रास {p}%',
+      menu: 'शुभ दिनों की सूची', kinds: { 'vivaha@mc': 'विवाह', 'pravesha@mc': 'गृहप्रवेश', 'anna@mc': 'अन्नप्राशन' }, pure: 'शुद्ध दिन', nearH: 'एक बाधा के सिवा शुभ', none: 'इस मास शुद्ध दिन नहीं मिला।', calc: 'गणना चल रही है… {n}/{N}',
+      sub: 'मुहूर्तचिन्तामणि के नियमों से, आपकी प्रोफ़ाइल के स्थान पर, सबके लिए सामान्य दिन। वर-वधू या शिशु की जन्मराशि-नक्षत्र मिलाकर अपना दिन देखने के लिए "मुहूर्त" पृष्ठ देखें। शास्त्र की सब शर्तें मानने से छपे पञ्चाङ्ग से कम दिन आ सकते हैं।',
+      lockH: 'और मास देखें', lockN: 'आगे के ३ मास सबके लिए खुले हैं। एक छोटा वीडियो विज्ञापन देखने पर अगले ९ मास २४ घण्टे के लिए खुल जाएँगे।', lockB: '▶ वीडियो देखकर खोलें', notDone: 'वीडियो पूरा न देखने से नहीं खुला — फिर प्रयास करें।', lag: 'लग्न',
+      bonus: '▶ वीडियो देखकर +५० पुण्यांक (दिन में एक बार)', bonusDone: 'आज का बोनस ले लिया', week: 'यह सप्ताह', weekT: '{t} कार्य · {j} जप · {d} दिन साधना', ahead: 'आगे के ७ दिन', weekN: 'सप्ताह का सार', weekB: 'इस सप्ताह {t} कार्य, {j} जप। आगे: {v}', nothing: 'कोई विशेष व्रत नहीं' },
+    en: { full: 'Total', part: 'Partial', gtimes: 'begins {a} · greatest {m} · ends {b}', gseen: 'seen from here {a} – {b}', gmag: '{p}% covered',
+      menu: 'Good days', kinds: { 'vivaha@mc': 'Marriage', 'pravesha@mc': 'Entering a home', 'anna@mc': 'Annaprāśana' }, pure: 'Clear days', nearH: 'Good but for one obstacle', none: 'No clear day this month.', calc: 'Computing… {n}/{N}',
+      sub: 'By the Muhūrtacintāmaṇi, for your profile\'s place: general days for everyone. To match the couple\'s or the child\'s own rāśi and nakṣatra, use the Muhūrta page. Keeping every condition of the śāstra, fewer days may appear than in printed almanacs.',
+      lockH: 'See more months', lockN: 'The next 3 months are open to all. Watch a short video ad to open the 9 after them for 24 hours.', lockB: '▶ Watch to open', notDone: 'The video was not watched to the end — try again.', lag: 'lagna',
+      bonus: '▶ Watch a video for +50 puṇya points (once a day)', bonusDone: 'Today\'s bonus taken', week: 'This week', weekT: '{t} tasks · {j} japa · {d} days of sādhanā', ahead: 'The next 7 days', weekN: 'The week in short', weekB: 'This week {t} tasks, {j} japa. Ahead: {v}', nothing: 'no special vrata' } };
+  const Z4 = () => W4[LANG()] || W4.bn;
+  // a rewarded video the user asked for; nobody is kept out when no video can be had (offline, none ready, a browser)
+  function REWARD(onUnlock, onMiss) {
+    const br = window.SadhanaAndroid; if (!br || !br.rewarded) { onUnlock(); return; }
+    let done = false, tm = null; const fin = ok => { if (done) return; done = true; clearTimeout(tm); window.__reward = null; ok ? onUnlock() : onMiss && onMiss(); };
+    window.__reward = earned => fin(!!earned);
+    const r = br.rewarded(); if (r === 'none') fin(true); else tm = setTimeout(() => fin(true), 120000);
+  }
   const PLAY = 'https://play.google.com/store/apps/details?id=in.shastradeep.nityasadhana';
   // share a canvas: the app's own share sheet (Android), the browser's, or the picture shown to long-press
   async function shareCanvas(c, text, holder, hint) {
@@ -106,6 +130,7 @@
   const banglaStr = (ch, jd, off) => { const b = Panchanga.bangla(ch, jd, off), l = LANG();
     return l === 'en' ? `${b.day} ${BMONTH.en[b.month]} ${b.year} BS` : bnNum(`${b.day}`) + ' ' + BMONTH[l][b.month] + ' ' + bnNum(`${b.year}`) + (l === 'bn' ? ' বঙ্গাব্দ' : ' बंगाब्द'); };
   const nameOf = (x, ch) => { const v = VT(), l = LANG();
+    if (x.k === 'grahan_s' || x.k === 'grahan_c') return `${x.g.total ? Z4().full : Z4().part} ${v.v[x.k][0]}`;
     if (x.k === 'sankranti') { const sk = v.sk;
       if (sk.bySign) return sk.special[x.sign] || sk.name.replace('{s}', RN(x.sign));
       return sk.special[x.ends] || sk.name.replace('{m}', BMONTH.bn[x.ends]); }
@@ -115,7 +140,7 @@
     if (x.k === 'ekadashi') return `${vm} ${PAKSHA[l][x.paksha]} ${base}`;
     if (x.k === 'purnima' || x.k === 'amavasya') return `${vm} ${base}`;
     return base; };
-  const MONTHLY = new Set(['ekadashi', 'purnima', 'amavasya', 'sankranti']);
+  const MONTHLY = new Set(['ekadashi', 'purnima', 'amavasya', 'sankranti']);   // eclipses stay with the main days
   const localD0 = off => { const o = off / 1440; return Math.floor(jdNow() + 0.5 + o) - 0.5 - o; };
   const cacheList = {};
   function vlist(rec, ch, days = 380) {
@@ -129,7 +154,8 @@
   const vcard = (x, ch, off, d0, open, place) => { const v = VT(), u = v.ui, tx = v.v[x.k], l = LANG(), n = Math.round(x.d0 - d0);
     const pr = place && isEk(x) ? paranaOf(ch, place, off, x) : null;
     const tm = A.clock(x.at, off);
-    const sub = x.k === 'sankranti' ? u.sankrantiAt.replace('{t}', tm) : `${LMONTH[l][x.masa]} · ${u.kala[x.kala]}`;
+    const g4 = Z4(), sub = x.g ? `${g4.gtimes.replace('{a}', A.clock(x.g.start, off)).replace('{m}', A.clock(x.g.max, off)).replace('{b}', A.clock(x.g.end, off))} · ${g4.gseen.replace('{a}', A.clock(x.g.seenFrom, off)).replace('{b}', A.clock(x.g.seenTo, off))} · ${g4.gmag.replace('{p}', bnNum(String(Math.min(100, Math.round(x.g.mag * 100)))))}`
+      : x.k === 'sankranti' ? u.sankrantiAt.replace('{t}', tm) : `${LMONTH[l][x.masa]} · ${u.kala[x.kala]}`;
     return `<details class="card vr${n === 0 ? ' now' : ''}"${open ? ' open' : ''}><summary><div class="vrow">${motif(x.img, 58)}<div class="vmain"><b>${esc(nameOf(x, ch))}</b>
       <div class="small">${A.dateStr(x.d0 + 0.5, off)}${l === 'bn' || window.PANJIKA !== 'drik' ? ` · <span class="muted">${esc(banglaStr(ch, x.d0 + 0.5, off))}</span>` : ''}</div>
       <div class="small muted">${esc(sub)} · <span class="chip">${u.kind[x.kind]}</span> <span class="chip on">${esc(when(x, d0))}</span></div></div></div></summary>
@@ -170,15 +196,22 @@
 
   // reminders: the evening before (7 pm) each vrata in the next ten days; for an ekādaśī also when pāraṇa opens
   window.VRATA_EVENTS = (rec, ch, now) => {
-    const off = TZ.offsetAt(rec.place.tz, now), d0 = localD0(off), L = Vrata.list(ch, rec.place, off, d0, 11), z = Z3(), u = VT().ui, ev = [], ms = jd => Math.round((jd - 2440587.5) * 86400000);
+    const off = TZ.offsetAt(rec.place.tz, now), d0 = localD0(off), L = Vrata.list(ch, rec.place, off, d0, 15), z = Z3(), u = VT().ui, ev = [], ms = jd => Math.round((jd - 2440587.5) * 86400000);
     const seen = new Set();
     for (const x of L) {
+      if (x.d0 > d0 + 11) continue;
       const nm = nameOf(x, ch), at = x.d0 - 5 / 24;          // 19:00 local on the day before
       if (!seen.has(x.d0 + nm)) { seen.add(x.d0 + nm);
         const pr = isEk(x) ? paranaOf(ch, rec.place, off, x) : null;
         ev.push({ t: ms(at), title: z.tom.replace('{n}', nm), body: (x.kind === 'upavasa' ? z.fast + ' · ' : '') + (pr ? `${z.parana}: ${pr.s}` : VT().v[x.k][1]) });
         if (pr) ev.push({ t: ms(pr.a), title: z.paranaN, body: z.paranaB.replace('{a}', A.clock(pr.a, off)).replace('{b}', A.clock(pr.b, off)) }); }
     }
+    // Sunday 8 pm: the week in short (this week's habit from the rank ledger, and the coming week's days)
+    try { const w = weekStats(rec), loc = new Date(now + off * 60000), sun = (7 - loc.getUTCDay()) % 7, z4 = Z4();
+      let sd = sun, at = Date.UTC(loc.getUTCFullYear(), loc.getUTCMonth(), loc.getUTCDate() + sd, 20) - off * 60000;
+      if (at < now + 60000) { sd += 7; at += 7 * 86400000; }
+      const ahead = L.filter(x => x.d0 > d0 + sd && x.d0 <= d0 + sd + 7 && !['purnima', 'amavasya'].includes(x.k)).map(x => nameOf(x, ch));
+      ev.push({ t: at, title: z4.weekN, body: z4.weekB.replace('{t}', bnNum(String(w.t))).replace('{j}', bnNum(String(w.j))).replace('{v}', ahead.length ? [...new Set(ahead)].slice(0, 3).join(', ') : z4.nothing) }); } catch (e) { /* skip the summary */ }
     return ev.filter(e => e.t > now + 60000);
   };
 
@@ -202,6 +235,45 @@
     g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.8)'; g.font = F(400, 30); g.fillText('Nitya Sadhana: Astro Remedies — Google Play', W0 / 2, H0 - 100);
     shareCanvas(c, z.shareT + PLAY, view.querySelector('#pshareimg'), Z().rk.saveImg);
   });
+
+  // ---------------- good days for marriage, entering a home, annaprāśana ----------------
+  const SH_KEYS = ['vivaha@mc', 'pravesha@mc', 'anna@mc'], shCache = {};
+  routes.shubha = async (kArg, ym) => {
+    const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }
+    const z = Z4(), l = LANG(), key = SH_KEYS.includes(kArg) ? kArg : SH_KEYS[0], pad = n => String(n).padStart(2, '0');
+    const nowL = new Date(Date.now() + TZ.offsetAt(rec.place.tz, Date.now()) * 60000), y0 = nowL.getUTCFullYear(), m0 = nowL.getUTCMonth() + 1;
+    let [y, m] = /^\d{4}-\d\d$/.test(ym || '') ? ym.split('-').map(Number) : [y0, m0];
+    const ahead = (y - y0) * 12 + (m - m0), unlocked = (store.get('shUnlock', 0) || 0) > Date.now();
+    page(z.menu, `<p class="muted">${t('computing')}</p>`); await boot();
+    const ch = chartOf(rec), off = TZ.offsetAt(rec.place.tz, Date.UTC(y, m - 1, 15)), o = off / 1440, N = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const first = Date.UTC(y, m - 1, 1) / 86400000 + 2440587.5 - o;
+    const prev = m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`, next = m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`;
+    const tabs = SH_KEYS.map(k => `<a class="btn small${k === key ? ' on' : ' ghost'}" data-rep href="#/shubha/${k}/${y}-${pad(m)}">${z.kinds[k]}</a>`).join('');
+    const head = `<div class="btns">${tabs}</div><div class="card datebar">${ahead > 0 ? `<a class="btn small ghost" data-rep href="#/shubha/${key}/${prev}">‹</a>` : '<span></span>'}<b>${MN3[l][m - 1]} ${bnNum(String(y))}</b>${ahead < 12 ? `<a class="btn small ghost" data-rep href="#/shubha/${key}/${next}">›</a>` : '<span></span>'}</div>`;
+    if (ahead >= 3 && !unlocked) {
+      page(z.menu, `${head}<div class="card" style="text-align:center"><b>🔒 ${z.lockH}</b><p class="small">${z.lockN}</p><p class="btns"><button type="button" class="btn" id="unl">${z.lockB}</button></p><p class="small muted" id="unlmsg"></p></div>`);
+      view.querySelector('#unl').addEventListener('click', () => REWARD(() => { store.set('shUnlock', Date.now() + 86400000); routes.shubha(key, `${y}-${pad(m)}`); }, () => { view.querySelector('#unlmsg').textContent = z.notDone; }));
+      return;
+    }
+    page(z.menu, `${head}<p class="small muted">${z.sub}</p><div id="shout"><p class="muted small">${z.calc.replace('{n}', bnNum('0')).replace('{N}', bnNum(String(N)))}</p></div>`);
+    const out = view.querySelector('#shout'), ck = `${pkey(rec)}|${window.PANJIKA}|${key}|${y}-${m}`, cache = {}, live0 = location.hash;
+    const draw = res => {
+      const tm = jd => A.clock(jd, off), lg = a => a.map(RN).join(', ');
+      const pure = res.filter(r => r.out.length), near = res.filter(r => !r.out.length && r.near);
+      out.innerHTML = `<h2>${z.pure}</h2>${pure.length ? pure.map(r => `<a class="card win" style="display:block;text-decoration:none;color:inherit" href="#/dina/${r.dk}"><b>${A.dateStr(r.d0 + 0.5, off)}</b>${(l === 'bn' || window.PANJIKA !== 'drik') ? ` · <span class="small muted">${esc(banglaStr(ch, r.d0 + 0.5, off))}</span>` : ''}${r.out.map(w => `<br>${tm(w.a)} – ${tm(w.b)} · <span class="small">${z.lag}: ${lg(w.lagnas)}</span>`).join('')}</a>`).join('') : `<p class="small">${z.none}</p>`}
+        ${near.length ? `<h2>${z.nearH}</h2>${l !== 'bn' ? `<p class="small muted">${t('reasonsBn')}</p>` : ''}${near.map(r => `<div class="card win small"><b>${A.dateStr(r.d0 + 0.5, off)}</b> · ${tm(r.near.a)} – ${tm(r.near.b)}<br>${t('why')}: ${esc(A.soft(r.near.why[0].t))} ${A.srcBox(r.near.why[0].src || [])}</div>`).join('')}` : ''}`;
+      A.wireSrc();
+    };
+    if (shCache[ck]) { draw(shCache[ck]); return; }
+    const res = []; let i = 0;
+    const step = () => { if (location.hash !== live0) return; const t0 = Date.now();
+      while (i < N && Date.now() - t0 < 60) { const d0 = first + i, r = Muhurta.scanDay(ch, d0, key, {}, cache);
+        const nr = r.near.filter(x => x.n === 1 && x.why && x.why[0]); res.push({ d0, dk: `${y}-${pad(m)}-${pad(i + 1)}`, out: r.out, near: nr[0] || null }); i++; }
+      if (i < N) { out.innerHTML = `<p class="muted small">${z.calc.replace('{n}', bnNum(String(i))).replace('{N}', bnNum(String(N)))}</p>`; setTimeout(step, 0); return; }
+      shCache[ck] = res; draw(res); };
+    setTimeout(step, 0);
+  };
+  window.V122L.shubha = () => Z4().menu;
 
   // ---------------- the month's pañjikā ----------------
   const MN3 = { bn: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
@@ -313,14 +385,18 @@
     let pts = 0, tasks = 0, japa = 0, stotra = 0, full = 0, ek = 0, best = 0, run = 0, prev = null;
     const active = r => r.t >= 1 || r.j >= 108;
     for (const k of keys) { const r = me.days[k];
-      pts += r.t * 10 + Math.floor(r.j / 9) + r.s * 5; tasks += r.t; japa += r.j; stotra += r.s; if (r.n && r.t >= r.n) full++; if (r.ek && active(r)) ek++;
+      pts += r.t * 10 + Math.floor(r.j / 9) + r.s * 5 + (r.b || 0); tasks += r.t; japa += r.j; stotra += r.s; if (r.n && r.t >= r.n) full++; if (r.ek && active(r)) ek++;
       if (active(r)) { run = prev && dayDiff(prev, k) === 1 ? run + 1 : 1; prev = k; if (run > best) best = run;
         if (run === 7) pts += 70; if (run === 21) pts += 210; if (run === 40) pts += 400; if (run === 108) pts += 1080; } }
     const tk = todayKey(), cur = prev && (prev === tk || dayDiff(prev, tk) === 1) ? run : 0;
-    const today = me.days[tk] ? me.days[tk].t * 10 + Math.floor(me.days[tk].j / 9) + me.days[tk].s * 5 : 0;
+    const today = me.days[tk] ? me.days[tk].t * 10 + Math.floor(me.days[tk].j / 9) + me.days[tk].s * 5 + (me.days[tk].b || 0) : 0;
     return { pts, tasks, japa, stotra, full, ek, best, cur, today };
   }
 
+  // the last seven days from the ledger
+  function weekStats(rec) { const me = (ledgerAll()[pkey(rec)] || { days: {} }), tk = todayKey(); let t0 = 0, j = 0, d = 0; const bars = [];
+    for (let i = 6; i >= 0; i--) { const k = addDays(tk, -i), r = me.days[k] || { t: 0, j: 0 }; t0 += r.t; j += r.j; if (r.t >= 1 || r.j >= 108) d++; bars.push({ k, v: r.t * 10 + Math.floor(r.j / 9) }); }
+    return { t: t0, j, d, bars }; }
   window.RANK_CHIP = rec => {
     if (window.RANK_OFF()) return '';
     const s = stats(rec), L = levelOf(s.pts), z = Z().rk, nx = L < 26 ? thr(L + 1) : null, pc = nx ? Math.round((s.pts - thr(L)) / (nx - thr(L)) * 100) : 100;
@@ -331,6 +407,7 @@
   routes.rank = async () => {
     const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }
     const z = Z().rk, l = LANG();
+    await boot();
     if (window.RANK_OFF()) { page(z.h, `<p class="muted">${z.off}</p><p class="btns"><a class="btn" href="#/more">${t('more')}</a></p>`); return; }
     const s = stats(rec), L = levelOf(s.pts), nx = L < 26 ? thr(L + 1) : null, seen = store.get('rankSeen', {}), pk = pkey(rec), up = (seen[pk] || 0) < L;
     seen[pk] = Math.max(seen[pk] || 0, L); rawSet('rankSeen', seen);
@@ -341,11 +418,18 @@
         <div class="small">${esc(z.pts.replace('{n}', bnNum(s.pts.toLocaleString('en-IN'))))}${s.today ? ' · ' + esc(z.today.replace('{n}', '+' + bnNum(s.today))) : ''}</div>
         <div class="small muted">${nx ? z.next.replace('{r}', rankNameH(L + 1)).replace('{n}', esc(bnNum((nx - s.pts).toLocaleString('en-IN')))) : z.top}</div>
         ${s.cur ? `<div class="chip on" style="margin-top:8px;display:inline-block">🔥 ${esc(z.streak.replace('{n}', bnNum(s.cur)))}</div>` : ''}
-        <p class="btns"><button class="btn small" id="rshare">${z.share}</button></p><div id="rimg"></div></div>
+        <p class="btns"><button class="btn small" id="rshare">${z.share}</button> ${((ledgerAll()[pk] || { days: {} }).days[todayKey()] || {}).b ? `<span class="chip">${Z4().bonusDone}</span>` : `<button class="btn small ghost" id="rbonus">${Z4().bonus}</button>`}</p><div id="rimg"></div></div>
+      ${(() => { const w = weekStats(rec), mx = Math.max(10, ...w.bars.map(b => b.v)), z4 = Z4();
+        const rc = chartOf(rec), roff = TZ.offsetAt(rec.place.tz, Date.now()), rd0 = localD0(roff), nx7 = Vrata.list(rc, rec.place, roff, rd0, 7).filter(x => !['purnima', 'amavasya'].includes(x.k));
+        return `<h2>${z4.week}</h2><div class="card"><div class="wbars">${w.bars.map(b => `<div class="wb"><i style="height:${Math.round(b.v / mx * 100)}%"></i><span>${bnNum(String(+b.k.slice(8)))}</span></div>`).join('')}</div>
+          <p class="small" style="text-align:center">${z4.weekT.replace('{t}', bnNum(String(w.t))).replace('{j}', bnNum(String(w.j))).replace('{d}', bnNum(String(w.d)))}</p>
+          <p class="small"><b>${z4.ahead}:</b> ${nx7.length ? nx7.map(x => `${esc(nameOf(x, rc))} (${A.dateStr(x.d0 + 0.5, roff).split(',')[0]})`).join(' · ') : z4.nothing}</p></div>`; })()}
       <h2>${z.trophies}</h2><div class="trophies">${TROPHY.map(([id, nm, how, ok]) => { const got = ok(s);
         return `<div class="tro${got ? ' got' : ''}">${medal(TICON(id))}<b>${esc(nm[l])}</b><span class="small muted">${esc(got ? how[l] : z.locked + ' · ' + how[l])}</span></div>`; }).join('')}</div>
       <h2>${z.ladder}</h2><div class="ladder">${RANKS.map((k, i) => `<div class="rung${i <= r ? ' got' : ''}${i === r ? ' cur' : ''}">${badge(i * 3 + (i < r ? 2 : i === r ? L % 3 : 0), 64, 'l' + i)}<div><b>${esc(RN9[l][k][0])}</b><div class="small">${bnNum(thr(i * 3).toLocaleString('en-IN'))}+</div></div></div>`).join('')}</div>
       <details class="card"><summary><b>${z.how}</b></summary><p class="small">${z.howT}</p></details>`);
+    const rb = view.querySelector('#rbonus'); if (rb) rb.addEventListener('click', () => REWARD(() => {
+      const all = ledgerAll(), me = all[pk] = all[pk] || { days: {} }, dk = todayKey(); me.days[dk] = { t: 0, j: 0, s: 0, n: 0, ...(me.days[dk] || {}), b: 50 }; rawSet('rank', all); routes.rank(); }));
     view.querySelector('#rshare').addEventListener('click', async () => {
       const svg = view.querySelector('.rb svg').outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
       const img = new Image(), c = document.createElement('canvas'); c.width = 720; c.height = 900;
@@ -423,6 +507,8 @@
   .mc b { font-size: 1.05rem; } .mc .bd { font-size: .62rem; color: #ffe7c0; white-space: nowrap; } .mc .ti { font-size: .66rem; opacity: .85; white-space: nowrap; }
   .mc .fe { font-size: .56rem; line-height: 1.1; color: #7ef6ff; text-align: center; max-height: 2.3em; overflow: hidden; } .mc.fest { border-color: rgba(126,246,255,.45); }
   .mc.today { border-color: rgba(255,207,107,.95); box-shadow: 0 0 14px -4px rgba(255,207,107,.9); }
+  .wbars { display: flex; gap: 6px; align-items: flex-end; height: 90px; padding: 0 4px; } .wb { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .wb i { display: block; width: 100%; min-height: 3px; border-radius: 6px 6px 2px 2px; background: var(--neon); background-size: 300% 100%; } .wb span { font-size: .65rem; margin-top: 3px; opacity: .8; }
   .gemsum { border-color: rgba(126,246,255,.5); } .gemsum ul { margin: 6px 0 4px; padding-left: 20px; } .gemline + .gemline { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); }
   `;
   document.head.appendChild(css);
