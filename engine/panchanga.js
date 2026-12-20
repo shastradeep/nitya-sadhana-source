@@ -99,7 +99,7 @@
   // Bengali solar date (বঙ্গাব্দ) of the local civil day containing jd. A month begins on the civil day after the
   // saṃkrānti (Bengal's rule: before midnight → the next day; after midnight → the day after the next, which with a
   // midnight-to-midnight count is again the day after the saṃkrānti's civil date). Month 0 = বৈশাখ (Sun in Meṣa).
-  // With the Guptapress option the saṃkrānti is the Sūryasiddhānta one.
+  // With the Sūryasiddhānta option the saṃkrānti is the Sūryasiddhānta one.
   function bangla(ch, jd, offsetMin = ch.tz.offset) {
     const off = offsetMin / 1440, civ = j => Math.floor(j + 0.5 + off);   // integer local date number
     const d0 = civ(jd) - 0.5 - off;                                         // local 00:00 of this date (UT JD)

@@ -14,7 +14,7 @@
   const DASHA_ORDER = ['ke', 've', 'su', 'mo', 'ma', 'ra', 'ju', 'sa', 'me'];
   const DASHA_YEARS = { ke: 7, ve: 20, su: 6, mo: 10, ma: 7, ra: 18, ju: 16, sa: 19, me: 17 };
   // mode = Swiss Ephemeris sidereal mode; nut = whether the ayanāṃśa carries nutation.
-  // 'drik': Lahiri (SE mode 44, "VP285") as a mean ayanāṃśa — matches drikpanchang to ±3″ (tests/drik_case*.json).
+  // 'drik': Lahiri (SE mode 44, "VP285") as a mean ayanāṃśa — checked to ±3″ against published dṛk ephemeris values.
   const AYANAMSA = { drik: { mode: 44, nut: false }, lahiri: { mode: C.SIDM_LAHIRI, nut: true }, truecitra: { mode: C.SIDM_TRUE_CITRA, nut: true } };
   const NAK_SPAN = 360 / 27;
 
@@ -52,7 +52,7 @@
 
   // opts: { ayanamsa:'lahiri'|'truecitra', node:'true'|'mean', clock:'auto'|..., dashaYear: days }
   function chart(input, opts = {}) {
-    const o = { ayanamsa: 'drik', node: 'mean', clock: 'auto', dashaYear: 365.256363, ...opts };   // defaults = drikpanchang's
+    const o = { ayanamsa: 'drik', node: 'mean', clock: 'auto', dashaYear: 365.256363, ...opts };   // defaults = the common dṛk convention
     const { date, place } = input;
     const tz = TZ.birthOffset(place, date, o.clock);
     const greg = (date.y > 1582 || (date.y === 1582 && (date.m > 10 || (date.m === 10 && date.d >= 15)))) ? 1 : 0;

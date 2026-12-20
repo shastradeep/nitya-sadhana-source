@@ -1,6 +1,6 @@
-// Sūryasiddhānta positions of the Sun and the Moon — for the Guptapress (adṛk) pañjikā option.
-// Bengal's two schools: Guptapress and the other old-style almanacs compute from the Sūryasiddhānta; the Viśuddhasiddhānta
-// pañjikā computes from modern observation (dṛk), as this app does by default. Only the Sun and the Moon are needed for
+// Sūryasiddhānta positions of the Sun and the Moon — for the Sūryasiddhānta (adṛk) pañjikā option.
+// Old-style almanacs compute from the Sūryasiddhānta; dṛk almanacs compute from modern observation, as this app does by
+// default. Only the Sun and the Moon are needed for
 // tithi, nakṣatra, yoga, karaṇa, month and saṃkrānti, so only they are given here.
 //
 // Constants, Sūryasiddhānta 1.29–34 and 2.38 (Burgess's translation):

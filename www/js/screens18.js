@@ -576,49 +576,88 @@
       t: { 'Soup': 'दोपहर के भोजन के आरम्भ में, चावल के साथ पहले कौर में एक छोटी कटोरी (लगभग आधा कप) गरम-गरम।', 'Thin gruel': 'दोपहर के भोजन के आरम्भ में आधा कप — हल्का, भूख जगाता है; फिर सामान्य भोजन।', 'Fresh juice': 'ताज़ा बनाकर भोजन से कम से कम आधा घण्टा पहले १–२ चम्मच; रखकर न छोड़ें।', 'Paste': 'भोजन से पहले आधा से एक चम्मच, थोड़े जल या मधु के साथ (योग में जैसा कहा है)।', 'Powder': 'भोजन के बाद आधा चम्मच, थोड़े गुनगुने जल के साथ।', 'Cold infusion': 'पिछली रात भिगोकर सुबह छानें; दोपहर भोजन के बाद आधा कप।', 'Hot water': 'भोजन के समय और बाद में घूँट-घूँट गरम जल — ठण्डे जल के स्थान पर।', def: 'दोपहर के भोजन के साथ थोड़ी मात्रा में।' } },
     en: { why: 'Why for you:', whyT: 'In the constitution worked out from your chart, {d} leads.', make: 'How to make it:', when: 'When and how much:',
       t: { 'Soup': 'At the start of the midday meal, a small bowl (about half a cup), hot, with the first helping of rice.', 'Thin gruel': 'Half a cup at the start of lunch — light, it wakes the appetite; then the usual meal.', 'Fresh juice': 'Freshly made, 1–2 teaspoons at least half an hour before the meal; do not keep it.', 'Paste': 'Half to one teaspoon before the meal, with a little water or honey (as the recipe says).', 'Powder': 'Half a teaspoon after the meal with a little warm water.', 'Cold infusion': 'Soak the night before, strain in the morning; half a cup after lunch.', 'Hot water': 'Sips of hot water with and after the meal, in place of cold water.', def: 'A small amount with the midday meal.' } } };
-  // Rudrākṣa (replaces the roots yantra: none of the 31 books prescribes wearing roots). Mukhī–graha pairs, mantras and
-  // the rules of wearing follow the Śiva Purāṇa as given on Drik Panchang's rudrākṣa page; the choice for this chart uses
-  // the inputs that page names (Moon sign, Rāhu–Ketu, kālasarpa, Saturn's 7½ years) with the running daśā added.
+  // Rudrākṣa. What the Śiva Purāṇa says (Vidyeśvarasaṃhitā 25 in J. L. Shastri's chapter division): the deity of each
+  // mukhī, the wearing mantras (v. 81), where some beads are worn, beads to reject (v. 22, 46), food to avoid (v. 43),
+  // everyone may wear it (v. 47). Checked against the text, Dec 2026. The Purāṇa does NOT pair mukhīs with grahas and does
+  // not choose beads by a chart: that pairing and this page's choice are current custom, and the page says so.
   const RMUKHI = { su: 1, mo: 2, ma: 3, me: 4, ju: 5, ve: 6, sa: 7, ra: 8, ke: 9 };
   const RMAN = { 1: 'ॐ ह्रीं नमः', 2: 'ॐ नमः', 3: 'ॐ क्लीं नमः', 4: 'ॐ ह्रीं नमः', 5: 'ॐ ह्रीं नमः', 6: 'ॐ ह्रीं हुं नमः', 7: 'ॐ हुं नमः', 8: 'ॐ हुं नमः', 9: 'ॐ ह्रीं हुं नमः', 12: 'ॐ क्रौं क्षौं रौं नमः' };
   const RUT = {
-    bn: { title: 'রুদ্রাক্ষ', intro: 'রুদ্রাক্ষ শিবের প্রসাদ বলে মানা হয়; মুখ অনুযায়ী মন্ত্র ও ধারণবিধি শিবপুরাণের; মুখের সঙ্গে গ্রহের জোড় (একমুখী–সূর্য … নবমুখী–কেতু) পুরাণে নেই, এটা প্রচলিত রীতি। আপনার চন্দ্ররাশি, চলতি দশা, শনি ও রাহু-কেতুর অবস্থা দেখে নিচের রুদ্রাক্ষগুলি বাছা হয়েছে।', mukhi: '{n}মুখী রুদ্রাক্ষ', why: { moon: 'চন্দ্ররাশির অধিপতি {g}', maha: 'চলতি মহাদশা {g}', antara: 'চলতি অন্তর্দশা {g}', sade: 'শনির সাড়ে সাতি বা অষ্টম শনি চলছে', ks: 'সব গ্রহ রাহু-কেতুর একদিকে (কালসর্প)', all: 'যে কেউ পরতে পারেন — শিবের প্রিয়' },
-      alt: 'একমুখী দুষ্প্রাপ্য; তার বদলে দ্বাদশমুখী (দ্বাদশ আদিত্য — সূর্যের রূপ) নিতে পারেন।', mantra: 'ধারণের মন্ত্র', jc: 'জপ শুরু করুন',
-      howH: 'কীভাবে পরবেন', how: ['আগের দিন রুদ্রাক্ষ ঘিয়ে ভিজিয়ে রাখুন।', 'পরদিন (সাধারণত সোমবার বা প্রদোষে) স্নান করে শিবের মতো পূজা করুন — জল ও দুধে অভিষেক, ফুল, ধূপ।', 'মুখ অনুযায়ী মন্ত্র ১০৮ বার জপ করে গলায় বা বাহুতে পরুন; শুধু গলায় পরলে "ওঁ" ও "ওঁ নমঃ শিবায়" বলে পবিত্র করুন।', 'লাল বা হলুদ রেশমি সুতো, কিংবা রুপো বা সোনায় গাঁথতে পারেন।'],
-      ruleH: 'নিয়ম', rules: ['ভাঙা, পোকায় কাটা বা চিড় ধরা রুদ্রাক্ষ পরবেন না।', 'অপরিষ্কার হাতে ছোঁবেন না; শিবলিঙ্গে রুদ্রাক্ষ ছোঁয়াবেন না।', 'দাম্পত্য সম্পর্কের সময় ও শ্মশানে খুলে রাখুন; পরে শুদ্ধ হয়ে আবার পরুন।', 'পরলে মাংস, মদ, পেঁয়াজ-রসুন এড়িয়ে চলা বিধি।', 'প্রতিদিন শিবকে জল দিন; না পারলে অন্তত সোমবার বা প্রদোষে শিবপূজা।', 'বয়স, নারী-পুরুষ, বর্ণ নির্বিশেষে যে কেউ পরতে পারেন।'],
-      src: 'সূত্র: শিবপুরাণ (বিদ্যেশ্বরসংহিতা) — Drik Panchang-এর রুদ্রাক্ষ পাতা অনুযায়ী', buy: 'আসল রুদ্রাক্ষ চেনা জরুরি — বিশ্বস্ত দোকান থেকে, পরীক্ষাপত্রসহ নিন।' },
-    hi: { title: 'रुद्राक्ष', intro: 'रुद्राक्ष शिव का प्रसाद माना जाता है; मुख के अनुसार मन्त्र और धारण-विधि शिवपुराण की है; मुख और ग्रह की जोड़ी (एकमुखी–सूर्य … नवमुखी–केतु) पुराण में नहीं, यह प्रचलित रीति है। आपकी चन्द्रराशि, चालू दशा, शनि और राहु-केतु की स्थिति देखकर नीचे के रुद्राक्ष चुने गए हैं।', mukhi: '{n}मुखी रुद्राक्ष', why: { moon: 'चन्द्रराशि के स्वामी {g}', maha: 'चालू महादशा {g}', antara: 'चालू अन्तर्दशा {g}', sade: 'शनि की साढ़ेसाती या अष्टम शनि चल रहा है', ks: 'सब ग्रह राहु-केतु के एक ओर (कालसर्प)', all: 'कोई भी पहन सकता है — शिव को प्रिय' },
-      alt: 'एकमुखी दुर्लभ है; उसके स्थान पर द्वादशमुखी (द्वादश आदित्य — सूर्य का रूप) ले सकते हैं।', mantra: 'धारण का मन्त्र', jc: 'जप आरम्भ करें',
-      howH: 'कैसे पहनें', how: ['एक दिन पहले रुद्राक्ष को घी में भिगोएँ।', 'अगले दिन (प्रायः सोमवार या प्रदोष) स्नान कर शिव की तरह पूजा करें — जल और दूध से अभिषेक, फूल, धूप।', 'मुख के अनुसार मन्त्र १०८ बार जपकर गले या बाँह में पहनें; केवल गले में पहनें तो "ॐ" और "ॐ नमः शिवाय" से पवित्र करें।', 'लाल या पीले रेशमी धागे, या चाँदी-सोने में पिरो सकते हैं।'],
-      ruleH: 'नियम', rules: ['टूटा, कीड़ा लगा या दरार वाला रुद्राक्ष न पहनें।', 'अशुद्ध हाथ से न छुएँ; शिवलिंग से रुद्राक्ष न छुआएँ।', 'दाम्पत्य सम्बन्ध के समय और श्मशान में उतार दें; बाद में शुद्ध होकर फिर पहनें।', 'पहनने पर मांस, मदिरा, प्याज़-लहसुन से बचना विधि है।', 'प्रतिदिन शिव को जल चढ़ाएँ; न हो सके तो कम से कम सोमवार या प्रदोष को शिवपूजा।', 'आयु, स्त्री-पुरुष, वर्ण का भेद नहीं — कोई भी पहन सकता है।'],
-      src: 'स्रोत: शिवपुराण (विद्येश्वरसंहिता) — Drik Panchang के रुद्राक्ष पृष्ठ के अनुसार', buy: 'असली रुद्राक्ष की पहचान ज़रूरी — विश्वसनीय दुकान से, परीक्षण-पत्र सहित लें।' },
-    en: { title: 'Rudrākṣa', intro: 'Rudrākṣa is held to be Śiva\'s grace; the mantra for each face (mukhī) and the rules of wearing are from the Śiva Purāṇa; the pairing of faces with grahas (one-mukhī–Sun … nine-mukhī–Ketu) is not in the Purāṇa, it is current custom. The beads below are chosen from your Moon sign, running daśā, Saturn and Rāhu–Ketu.', mukhi: '{n}-mukhī rudrākṣa', why: { moon: 'lord of the Moon sign: {g}', maha: 'running mahādaśā: {g}', antara: 'running antardaśā: {g}', sade: 'Saturn\'s 7½ years or eighth-house Saturn is running', ks: 'all grahas on one side of Rāhu–Ketu (kālasarpa)', all: 'anyone may wear it — dear to Śiva' },
-      alt: 'One-mukhī is rare; a twelve-mukhī (the twelve Ādityas, forms of the Sun) may be taken instead.', mantra: 'Mantra for wearing', jc: 'Start japa',
-      howH: 'How to wear', how: ['Soak the bead in ghee the day before.', 'Next day (usually a Monday or Pradoṣa), after bathing, worship it as Śiva — water and milk abhiṣeka, flowers, incense.', 'Chant its mantra 108 times and wear it at the neck or arm; if only at the neck, sanctify it with "Om" and "Om namaḥ śivāya".', 'String it on red or yellow silk, or in silver or gold.'],
-      ruleH: 'Rules', rules: ['Do not wear a broken, insect-bored or cracked bead.', 'Do not touch it with unclean hands; do not touch it to the Śivaliṅga.', 'Take it off for marital intimacy and at a cremation ground; wear it again after purification.', 'The rule is to avoid meat, alcohol, onion and garlic while wearing it.', 'Offer water to Śiva daily; if not, worship Śiva at least on Mondays or Pradoṣa.', 'Anyone may wear it, whatever the age, sex or varṇa.'],
-      src: 'Source: Śiva Purāṇa (Vidyeśvara Saṃhitā), as given on Drik Panchang\'s rudrākṣa page', buy: 'Genuine beads matter — buy from a trusted shop, with a test certificate.' } };
+    bn: { title: 'রুদ্রাক্ষ',
+      intro: 'শিবপুরাণে রুদ্রাক্ষকে শিবের অতি প্রিয় বলা হয়েছে। সেখানে প্রতিটি মুখের রুদ্রাক্ষের দেবতা আর ধারণের মন্ত্র দেওয়া আছে।',
+      custom: 'কোন রুদ্রাক্ষ কার জন্য — এই বাছাই শিবপুরাণের নয়। একমুখী–সূর্য, দ্বিমুখী–চন্দ্র … নবমুখী–কেতু, এই গ্রহের জোড় এখনকার প্রচলিত রীতি; অ্যাপ সেই রীতিতে আপনার কুণ্ডলী দেখে নিচের রুদ্রাক্ষগুলি বেছেছে।',
+      mukhi: '{n}মুখী রুদ্রাক্ষ', deityL: 'শিবপুরাণে দেবতা', whyL: 'কেন আপনার জন্য',
+      deity: { 1: 'সাক্ষাৎ শিব', 2: 'দেবদেবেশ', 3: 'দেবতার নাম নেই; বলা হয়েছে এর প্রভাবে সব বিদ্যা প্রতিষ্ঠিত হয়', 4: 'ব্রহ্মা', 5: 'কালাগ্নি রুদ্র', 6: 'কার্তিকেয়', 7: 'অনঙ্গ', 8: 'ভৈরব (বসুমূর্তি)', 9: 'ভৈরব, কপিল মুনি; অধিষ্ঠাত্রী দুর্গা', 12: 'দ্বাদশ আদিত্য' },
+      where: { 6: 'শিবপুরাণ: ডান বাহুতে পরতে বলা হয়েছে।', 9: 'শিবপুরাণ: বাঁ হাতে পরতে বলা হয়েছে।', 12: 'শিবপুরাণ: চুলে (মাথায়) পরতে বলা হয়েছে।' },
+      why: { moon: 'আপনার জন্মের সময় চাঁদ যে রাশিতে ছিল (চন্দ্ররাশি), তার অধিপতি {g}। চন্দ্ররাশি মনের রাশি, তাই প্রচলিত রীতিতে এর অধিপতির রুদ্রাক্ষ পরা হয়।',
+        maha: 'এখন আপনার {gg} মহাদশা চলছে, {d} পর্যন্ত। জীবনের এই পর্বে {g} প্রধান গ্রহ।', antara: 'মহাদশার ভেতরে এখন {gg} অন্তর্দশা চলছে, {d} পর্যন্ত।',
+        sade: 'এখন শনি আপনার চন্দ্ররাশি থেকে {h} নম্বর স্থানে — প্রচলিত কথায় {n}, যে সময়টাকে কঠিন বলে ধরা হয়।', sn: ['"সাড়ে সাতি"', '"অষ্টম শনি"'],
+        ks: 'আপনার কুণ্ডলীতে সব গ্রহ রাহু-কেতুর একই পাশে — প্রচলিত নাম "কালসর্প"; প্রচলিত রীতিতে তখন রাহু ও কেতুর রুদ্রাক্ষ পরা হয়।',
+        all: 'পঞ্চমুখী সবচেয়ে সহজলভ্য; গ্রহ না দেখেও যে কেউ শিবের রুদ্রাক্ষ হিসেবে পরতে পারেন।' },
+      alt: 'একমুখী খুব দুষ্প্রাপ্য। শিবপুরাণে দ্বাদশমুখীকে দ্বাদশ আদিত্যের (সূর্যের) রূপ বলা হয়েছে, তাই প্রচলিত রীতিতে অনেকে তার বদলে দ্বাদশমুখী নেন। দ্বাদশমুখীর মন্ত্র: {m}',
+      mantra: 'ধারণের মন্ত্র (শিবপুরাণ)', jc: 'জপ শুরু করুন',
+      howH: 'শিবপুরাণ যা বলে', how: ['ভক্তি ও শ্রদ্ধা নিয়ে, মন্ত্র বলে রুদ্রাক্ষ ধারণ করতে হয়; মন্ত্র ছাড়া ধারণকে শিবপুরাণে দোষ বলা হয়েছে।', 'পোকায় কাটা, ভাঙা, কাঁটা (দানা) না থাকা, চিড় ধরা বা গোল নয় এমন রুদ্রাক্ষ বাদ দিতে হয়; ছিদ্রহীন আর ছোলার মতো ছোট রুদ্রাক্ষও নয়।', 'রুদ্রাক্ষ যিনি পরেন, তাঁর মাংস, রসুন, পেঁয়াজ, শাকবিশেষ ও মদ বর্জনীয়।', 'সব বর্ণ ও আশ্রমের মানুষ, নারীরাও, রুদ্রাক্ষ পরতে পারেন।'],
+      src: 'সূত্র: শিবপুরাণ, বিদ্যেশ্বরসংহিতা, রুদ্রাক্ষমাহাত্ম্য অধ্যায় (জে. এল. শাস্ত্রী সংস্করণের ভাগে অধ্যায় ২৫; মন্ত্র শ্লোক ৮১)। সংস্করণভেদে অধ্যায়-সংখ্যা আলাদা হতে পারে।',
+      buy: 'অ্যাপের পরামর্শ: আসল রুদ্রাক্ষ চেনা জরুরি — বিশ্বস্ত দোকান থেকে নিন।' },
+    hi: { title: 'रुद्राक्ष',
+      intro: 'शिवपुराण में रुद्राक्ष को शिव का अत्यन्त प्रिय कहा गया है। वहाँ हर मुख के रुद्राक्ष का देवता और धारण का मन्त्र दिया है।',
+      custom: 'कौन-सा रुद्राक्ष किसके लिए — यह चुनाव शिवपुराण का नहीं। एकमुखी–सूर्य, द्विमुखी–चन्द्र … नवमुखी–केतु, यह ग्रह-जोड़ी आज की प्रचलित रीति है; ऐप ने उसी रीति से आपकी कुण्डली देखकर नीचे के रुद्राक्ष चुने हैं।',
+      mukhi: '{n}मुखी रुद्राक्ष', deityL: 'शिवपुराण में देवता', whyL: 'आपके लिए क्यों',
+      deity: { 1: 'साक्षात् शिव', 2: 'देवदेवेश', 3: 'देवता का नाम नहीं; कहा है इसके प्रभाव से सब विद्याएँ प्रतिष्ठित होती हैं', 4: 'ब्रह्मा', 5: 'कालाग्नि रुद्र', 6: 'कार्तिकेय', 7: 'अनंग', 8: 'भैरव (वसुमूर्ति)', 9: 'भैरव, कपिल मुनि; अधिष्ठात्री दुर्गा', 12: 'द्वादश आदित्य' },
+      where: { 6: 'शिवपुराण: दाहिनी भुजा में पहनने को कहा है।', 9: 'शिवपुराण: बाएँ हाथ में पहनने को कहा है।', 12: 'शिवपुराण: केशों (सिर) में पहनने को कहा है।' },
+      why: { moon: 'आपके जन्म के समय चन्द्रमा जिस राशि में था (चन्द्रराशि), उसके स्वामी {g} हैं। चन्द्रराशि मन की राशि है, इसलिए प्रचलित रीति में इसके स्वामी का रुद्राक्ष पहना जाता है।',
+        maha: 'अभी आपकी {g} की महादशा चल रही है, {d} तक। जीवन के इस दौर में {g} प्रधान ग्रह हैं।', antara: 'महादशा के भीतर अभी {g} की अन्तर्दशा चल रही है, {d} तक।',
+        sade: 'अभी शनि आपकी चन्द्रराशि से {h}वें स्थान में हैं — प्रचलित भाषा में {n}, जिसे कठिन समय माना जाता है।', sn: ['"साढ़े साती"', '"अष्टम शनि"'],
+        ks: 'आपकी कुण्डली में सब ग्रह राहु-केतु के एक ही ओर हैं — प्रचलित नाम "कालसर्प"; प्रचलित रीति में तब राहु और केतु के रुद्राक्ष पहने जाते हैं।',
+        all: 'पंचमुखी सबसे सुलभ है; ग्रह देखे बिना भी कोई भी शिव के रुद्राक्ष के रूप में पहन सकता है।' },
+      alt: 'एकमुखी बहुत दुर्लभ है। शिवपुराण में द्वादशमुखी को द्वादश आदित्यों (सूर्य) का रूप कहा है, इसलिए प्रचलित रीति में कई लोग उसकी जगह द्वादशमुखी लेते हैं। द्वादशमुखी का मन्त्र: {m}',
+      mantra: 'धारण-मन्त्र (शिवपुराण)', jc: 'जप आरम्भ करें',
+      howH: 'शिवपुराण क्या कहता है', how: ['भक्ति और श्रद्धा से, मन्त्र बोलकर रुद्राक्ष धारण करें; बिना मन्त्र धारण को शिवपुराण में दोष कहा है।', 'कीड़ा लगा, टूटा, काँटे (दाने) रहित, दरार वाला या गोल न हो — ऐसा रुद्राक्ष त्याज्य है; बिना छेद का और चने जितना छोटा भी नहीं।', 'रुद्राक्ष धारण करने वाले के लिए मांस, लहसुन, प्याज़, कुछ शाक और मदिरा वर्जित हैं।', 'सभी वर्णों और आश्रमों के लोग, स्त्रियाँ भी, रुद्राक्ष पहन सकते हैं।'],
+      src: 'स्रोत: शिवपुराण, विद्येश्वरसंहिता, रुद्राक्षमाहात्म्य अध्याय (जे. एल. शास्त्री संस्करण के विभाग में अध्याय २५; मन्त्र श्लोक ८१)। संस्करण के अनुसार अध्याय-संख्या भिन्न हो सकती है।',
+      buy: 'ऐप की सलाह: असली रुद्राक्ष की पहचान ज़रूरी — विश्वसनीय दुकान से लें।' },
+    en: { title: 'Rudrākṣa',
+      intro: 'The Śiva Purāṇa calls rudrākṣa very dear to Śiva. It gives the deity of each face (mukhī) and the mantra for wearing it.',
+      custom: 'Which bead suits whom is not from the Śiva Purāṇa. Pairing faces with grahas (one-mukhī–Sun, two-mukhī–Moon … nine-mukhī–Ketu) is current custom; the app follows that custom to choose the beads below from your chart.',
+      mukhi: '{n}-mukhī rudrākṣa', deityL: 'Deity in the Śiva Purāṇa', whyL: 'Why for you',
+      deity: { 1: 'Śiva himself', 2: 'the Lord of gods', 3: 'no deity named; it is said that by its power all learning becomes established', 4: 'Brahmā', 5: 'Kālāgni Rudra', 6: 'Kārttikeya', 7: 'Anaṅga', 8: 'Bhairava (Vasumūrti)', 9: 'Bhairava and the sage Kapila; Durgā presides', 12: 'the twelve Ādityas' },
+      where: { 6: 'Śiva Purāṇa: to be worn on the right arm.', 9: 'Śiva Purāṇa: to be worn on the left hand.', 12: 'Śiva Purāṇa: to be worn in the hair (on the head).' },
+      why: { moon: 'The sign the Moon was in at your birth (your Moon sign) is ruled by {g}. The Moon sign is the sign of the mind, so custom gives the bead of its lord.',
+        maha: 'You are now in the mahādaśā of {g}, until {d}. In this period of life {g} is the leading graha.', antara: 'Within it, the antardaśā of {g} is running, until {d}.',
+        sade: 'Saturn is now in house {h} from your Moon sign — popularly {n}, taken to be a hard time.', sn: ['"sāḍhe sātī"', '"eighth Saturn"'],
+        ks: 'All grahas in your chart lie on one side of Rāhu–Ketu — popularly "kālasarpa"; custom then gives the beads of Rāhu and Ketu.',
+        all: 'The five-mukhī is the easiest to find; anyone may wear it as Śiva\'s bead, without looking at grahas.' },
+      alt: 'One-mukhī is very rare. The Śiva Purāṇa calls the twelve-mukhī the form of the twelve Ādityas (the Sun), so by custom many take it instead. Its mantra: {m}',
+      mantra: 'Wearing mantra (Śiva Purāṇa)', jc: 'Start japa',
+      howH: 'What the Śiva Purāṇa says', how: ['Wear the bead with devotion and faith, saying its mantra; the Purāṇa faults wearing it without the mantra.', 'Reject beads that are worm-eaten, broken, without their thorny grains, cracked or not round; also beads without a hole and beads as small as a gram.', 'One who wears rudrākṣa should avoid meat, garlic, onion, certain greens and liquor.', 'People of every varṇa and āśrama, women too, may wear rudrākṣa.'],
+      src: 'Source: Śiva Purāṇa, Vidyeśvara Saṃhitā, the chapter on the greatness of rudrākṣa (ch. 25 in J. L. Shastri\'s edition; mantras in v. 81). Chapter numbers can differ between editions.',
+      buy: 'The app\'s advice: genuine beads matter — buy from a trusted shop.' } };
   routes.rudra = async () => {
     const rec = active(); if (!rec) { location.hash = '#/'; return; }
     await boot(); const l = LANG(), Z = RUT[l], ch = chartOf(rec), jd = jdNow(), pos = {}; for (const g of ch.grahas) pos[g.key] = g;
+    const off = TZ.offsetAt(rec.place.tz, Date.now()), dd = j => dateStr(j, off).split(',')[0];
+    const GEN = { su: 'সূর্যের', mo: 'চন্দ্রের', ma: 'মঙ্গলের', me: 'বুধের', ju: 'বৃহস্পতির', ve: 'শুক্রের', sa: 'শনির', ra: 'রাহুর', ke: 'কেতুর' };
+    const gg = k => l === 'bn' ? GEN[k] : GN(k), fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, x) => v[x] !== undefined ? v[x] : '');
     const LORDS = ['ma', 've', 'me', 'mo', 'su', 'me', 've', 'ma', 'ju', 'sa', 'sa', 'ju'];
     const md = ch.dasha.maha.find(x => x.start <= jd && jd < x.end), ad = md && Dasha5.subs(md).find(x => x.start <= jd && jd < x.end);
     const TR = Transit.today(ch, jd), sah = (TR.find(x => x.k === 'sa') || {}).h;
     const ra = pos.ra.lon, side = k => ((pos[k].lon - ra + 360) % 360) < 180;
     const ks = ['su', 'mo', 'ma', 'me', 'ju', 've', 'sa'].every(k => side(k)) || ['su', 'mo', 'ma', 'me', 'ju', 've', 'sa'].every(k => !side(k));
     const want = new Map(), add = (k, why) => { const n = RMUKHI[k]; if (!want.has(n)) want.set(n, []); want.get(n).push(why); };
-    add(LORDS[pos.mo.rashi], Z.why.moon.replace('{g}', GN(LORDS[pos.mo.rashi])));
-    if (md) add(md.lord, Z.why.maha.replace('{g}', GN(md.lord)));
-    if (ad) add(ad.lord, Z.why.antara.replace('{g}', GN(ad.lord)));
-    if ([12, 1, 2, 8].includes(sah)) add('sa', Z.why.sade);
+    add(LORDS[pos.mo.rashi], fill(Z.why.moon, { g: GN(LORDS[pos.mo.rashi]) }));
+    if (md) add(md.lord, fill(Z.why.maha, { g: GN(md.lord), gg: gg(md.lord), d: dd(md.end) }));
+    if (ad) add(ad.lord, fill(Z.why.antara, { g: GN(ad.lord), gg: gg(ad.lord), d: dd(ad.end) }));
+    if ([12, 1, 2, 8].includes(sah)) add('sa', fill(Z.why.sade, { h: bnNum(sah), n: Z.why.sn[sah === 8 ? 1 : 0] }));
     if (ks) { add('ra', Z.why.ks); add('ke', Z.why.ks); }
     if (!want.has(5)) want.set(5, [Z.why.all]);
-    page(Z.title, `<p class="small muted">${Z.intro}</p>
-      ${[...want.entries()].map(([n, why]) => { const m = RMAN[n] || 'ॐ नमः शिवाय', ms = l === 'en' ? Translit.toIAST(m) : l === 'bn' ? Translit.render(m, 'bn') : m;
-        return `<div class="card"><b>${esc(Z.mukhi.replace('{n}', bnNum(n)))}</b><ul class="small" style="margin:6px 0 0;padding-left:18px">${[...new Set(why)].map(w => `<li>${esc(w)}</li>`).join('')}</ul>
-        ${n === 1 ? `<p class="small muted" style="margin:4px 0 0">${Z.alt}</p>` : ''}
+    const mtxt = m => l === 'en' ? Translit.toIAST(m) : l === 'bn' ? Translit.render(m, 'bn') : m;
+    page(Z.title, `<p class="small muted">${Z.intro}</p><div class="card small"><span class="caution">${esc(Z.custom)}</span></div>
+      ${[...want.entries()].map(([n, why]) => { const m = RMAN[n] || 'ॐ नमः शिवाय', ms = mtxt(m);
+        return `<div class="card"><b>${esc(fill(Z.mukhi, { n: bnNum(n) }))}</b>
+        <p class="small" style="margin:6px 0 2px">${Z.deityL}: <b>${esc(Z.deity[n] || '—')}</b></p>${Z.where[n] ? `<p class="small muted" style="margin:2px 0">${esc(Z.where[n])}</p>` : ''}
+        <p class="small" style="margin:8px 0 2px"><b>${Z.whyL}</b></p>${[...new Set(why)].map(w => `<p class="small" style="margin:2px 0">${esc(w)}</p>`).join('')}
+        ${n === 1 ? `<p class="small muted" style="margin:4px 0 0">${esc(fill(Z.alt, { m: mtxt(RMAN[12]) }))}</p>` : ''}
         <p style="margin:8px 0 0">${Z.mantra}: <b>${esc(ms)}</b></p><a class="btn small" href="#/jc/${encodeURIComponent(m)}/108">${Z.jc}</a></div>`; }).join('')}
-      <div class="card"><b>${Z.howH}</b><ol class="small" style="margin:6px 0 0;padding-left:18px">${Z.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-      <div class="card"><b>${Z.ruleH}</b><ul class="small" style="margin:6px 0 0;padding-left:18px">${Z.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="card"><b>${Z.howH}</b><ul class="small" style="margin:6px 0 0;padding-left:18px">${Z.how.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <p class="small muted">${Z.buy}</p><p class="small muted">${Z.src}</p>`);
   };
   // ---- my record: how regularly the day's tasks were done (green ≥ 70 %, yellow 40–69 %, red < 40 %) ----
@@ -890,7 +929,7 @@
       agami: ['আগামী দিনগুলির পূর্বাভাস — তারাবল, চন্দ্রবল ও বিশেষ তিথি।', 'আগে থেকে পরিকল্পনা করতে।', 'যে দিনটি দরকার তাতে চাপুন।'],
       ratna: ['কুণ্ডলী অনুযায়ী উপযুক্ত রত্ন ও উপরত্ন।', 'শাস্ত্রে কোন গ্রহের জন্য কোন রত্ন বলা আছে তা জানতে।', 'রত্ন কেনার আগে আসল কিনা পরীক্ষা করিয়ে নিন; ধারণের দিন ও আঙুল কার্ডে লেখা।'],
       ayurveda: ['আপনার প্রকৃতি (দোষ) অনুযায়ী আহার ও দিনচর্যা।', 'শরীর-মন ভালো রাখার অভ্যাস গড়তে — এটি চিকিৎসা নয়।', 'অসুখ থাকলে চিকিৎসকের পরামর্শই আগে।'],
-      rudra: ['কুণ্ডলী অনুযায়ী কোন মুখী রুদ্রাক্ষ আপনার জন্য।', 'শিবপুরাণের বিধিতে রুদ্রাক্ষ ধারণ করে সংশ্লিষ্ট গ্রহকে প্রসন্ন রাখতে।', 'ধারণের মন্ত্র ও নিয়ম কার্ডে আছে; "জপ শুরু করুন" দিয়ে মন্ত্র গুনতে পারেন।'],
+      rudra: ['কুণ্ডলী অনুযায়ী কোন মুখী রুদ্রাক্ষ আপনার জন্য।', 'মুখ অনুযায়ী দেবতা ও মন্ত্র শিবপুরাণ থেকে; কুণ্ডলী দেখে বাছাই প্রচলিত রীতিতে।', 'ধারণের মন্ত্র ও নিয়ম কার্ডে আছে; "জপ শুরু করুন" দিয়ে মন্ত্র গুনতে পারেন।'],
       naam: ['শিশুর নাম — জন্মনক্ষত্রের পাদ-অক্ষর অনুযায়ী।', 'শাস্ত্রসম্মত প্রথম অক্ষরে সুন্দর অর্থের নাম বাছতে।', 'শিশুর জন্মতারিখ, সময় ও স্থান দিন; ছেলে বা মেয়ে বাছুন।'],
       varsha: ['বর্ষফল — জন্মদিনে সূর্য ফিরে আসার মুহূর্তের কুণ্ডলী।', 'এই বছরটি কোন বিষয়ে সহায়ক তা জানতে।', 'আগের/পরের বছর বোতাম দিয়ে অন্য বছর দেখুন।'],
       prashna: ['প্রশ্নশাস্ত্র — প্রশ্নের মুহূর্তের কুণ্ডলী থেকে উত্তর।', 'জন্মকুণ্ডলী ছাড়াই একটি নির্দিষ্ট প্রশ্নের দিশা পেতে।', 'ভূমিকাটি পড়ে "প্রবেশ করুন" চাপুন।'],
@@ -918,7 +957,7 @@
       agami: ['आने वाले दिनों का पूर्वानुमान — ताराबल, चन्द्रबल और विशेष तिथि।', 'पहले से योजना बनाने के लिए।', 'जिस दिन की ज़रूरत हो उस पर दबाएँ।'],
       ratna: ['कुण्डली के अनुसार उपयुक्त रत्न और उपरत्न।', 'शास्त्र में किस ग्रह के लिए कौन रत्न कहा है, जानने के लिए।', 'खरीदने से पहले असली होने की जाँच कराएँ; धारण का दिन और अँगुली कार्ड में।'],
       ayurveda: ['आपकी प्रकृति (दोष) के अनुसार आहार और दिनचर्या।', 'तन-मन ठीक रखने की आदत बनाने के लिए — यह चिकित्सा नहीं।', 'रोग हो तो पहले चिकित्सक की सलाह।'],
-      rudra: ['कुण्डली के अनुसार कौन-मुखी रुद्राक्ष आपके लिए।', 'शिवपुराण की विधि से रुद्राक्ष धारण कर सम्बन्धित ग्रह को प्रसन्न रखने के लिए।', 'धारण-मन्त्र और नियम कार्ड में; "जप शुरू करें" से गिनती।'],
+      rudra: ['कुण्डली के अनुसार कौन-मुखी रुद्राक्ष आपके लिए।', 'मुख के अनुसार देवता और मन्त्र शिवपुराण से; कुण्डली देखकर चुनाव प्रचलित रीति से।', 'धारण-मन्त्र और नियम कार्ड में; "जप शुरू करें" से गिनती।'],
       naam: ['शिशु का नाम — जन्मनक्षत्र के पाद-अक्षर से।', 'शास्त्रसम्मत पहले अक्षर पर सुन्दर अर्थ वाला नाम चुनने के लिए।', 'शिशु की जन्मतिथि, समय, स्थान दें; बालक या बालिका चुनें।'],
       varsha: ['वर्षफल — जन्मदिन पर सूर्य के लौटने के क्षण की कुण्डली।', 'यह वर्ष किन विषयों में सहायक है, जानने के लिए।', 'पिछला/अगला वर्ष बटन से दूसरे वर्ष देखें।'],
       prashna: ['प्रश्नशास्त्र — प्रश्न के क्षण की कुण्डली से उत्तर।', 'जन्मकुण्डली के बिना किसी एक प्रश्न की दिशा पाने के लिए।', 'भूमिका पढ़कर "प्रवेश करें" दबाएँ।'],
@@ -946,7 +985,7 @@
       agami: ['A forecast for the coming days — tārābala, candrabala and special tithis.', 'To plan ahead.', 'Tap the day you need.'],
       ratna: ['Suitable gems and substitutes for your chart.', 'To know which gem the texts give for which graha.', 'Have a gem tested before buying; the day and finger are on the card.'],
       ayurveda: ['Food and daily routine by your constitution (doṣa).', 'To build habits that keep body and mind well — this is not treatment.', 'With any illness, a doctor\'s advice comes first.'],
-      rudra: ['Which mukhī rudrākṣa suits your chart.', 'Wearing rudrākṣa by the Śiva Purāṇa\'s rule to keep the related graha pleased.', 'Mantra and rules are on the card; "Start japa" counts the mantra.'],
+      rudra: ['Which mukhī rudrākṣa suits your chart.', 'Deity and mantra of each face from the Śiva Purāṇa; the choice from your chart follows current custom.', 'Mantra and rules are on the card; "Start japa" counts the mantra.'],
       naam: ['A baby\'s name from the syllable of its birth nakṣatra pāda.', 'To choose a name with a fine meaning on the syllable the texts give.', 'Enter the baby\'s date, time and place; choose boy or girl.'],
       varsha: ['Varṣaphala — the chart of the moment the Sun returns on your birthday.', 'To see what this year supports.', 'Use the previous/next buttons for other years.'],
       prashna: ['Praśna — answers from the chart of the moment of asking.', 'To get direction on one question without a birth chart.', 'Read the introduction, then tap "Enter".'],

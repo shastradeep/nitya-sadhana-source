@@ -184,7 +184,7 @@
   // ---- positions at any moment (sidereal; the chart's ayanāṃśa carried by the precession rate) ----
   const IPL = { su: 0, mo: 1, me: 2, ve: 3, ma: 4, ju: 5, sa: 6 };
   function lonAt(ch, k, jd) {
-    // the Guptapress pañjikā option: Sun and Moon from the Sūryasiddhānta (see engine/panchanga.js)
+    // the Sūryasiddhānta pañjikā option: Sun and Moon from the Sūryasiddhānta (see engine/panchanga.js)
     if ((k === 'su' || k === 'mo') && root.PANJIKA === 'gupta') { const S = root.Surya || require('./surya.js'); return k === 'su' ? S.sun(jd) : S.moon(jd); }
     // the chart's own ayanāṃśa mode is still set (Jyotish.chart sets it); the offset keeps the nutation choice of the chart
     if (ch._ayOff === undefined) ch._ayOff = ch.ayanamsa - SWE().ayanamsa(ch.jd, 2 | 65536);

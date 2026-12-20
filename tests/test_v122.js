@@ -1,4 +1,4 @@
-// node tests/test_v122.js — v1.22: the Sūryasiddhānta (Guptapress) option, the Bengali date, the vrata calendar.
+// node tests/test_v122.js — v1.22: the Sūryasiddhānta option, the Bengali date, the vrata calendar.
 const fs = require('fs'), path = require('path');
 const E = path.join(__dirname, '..', 'engine');
 const SWE = require(path.join(E, 'swe.js')), J = require(path.join(E, 'jyotish.js')), P = require(path.join(E, 'panchanga.js'));
@@ -41,7 +41,7 @@ const ok = (c, m) => { if (c) console.log('  ✓', m); else { fails++; console.l
   const sk = L.find(x => x.k === 'sankranti' && x.sign === 9);
   ok(sk && ds(sk.d0) === '2026-01-14' && sk.ends === 8, 'Makara saṃkrānti 14 January 2026 ends Pauṣ');
 
-  console.log('the Guptapress option');
+  console.log('the Sūryasiddhānta option');
   globalThis.PANJIKA = 'gupta';
   const G = V.list(ch, kol, 330, day(2026, 1, 1), 365);
   ok(G.length >= 70, `the calendar still forms (${G.length} days)`);
