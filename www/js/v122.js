@@ -518,22 +518,51 @@
       nica: '{g} is in its sign of debility, {r}, and so is weak.', asta: '{g} is too close to the Sun ({d}°) — combust, unable to give its own results.', weak: 'By Bṛhajjātaka 20.11, {g} has very little strength.',
       house: '{g} is in house {h} from the lagna, in {r}; it rules house(s) {lords}.', lagnaLord: '{g} is your lagna lord — strengthening it matters most.',
       care: '{g} also rules the 6th, 8th or 12th house — ask an experienced astrologer before wearing it.', rule: 'The rule: a gem gives strength to a graha that is weak in itself (debilitated, combust or without strength). Details — finger, metal, day, how long — are in the cards below.', bh: 'house' } };
+  // why this gem: how weak the graha is (in plain words), what it stands for, which bhāvas it rules — and care
+  const GEN = { bn: { su: 'সূর্যের', mo: 'চন্দ্রের', ma: 'মঙ্গলের', me: 'বুধের', ju: 'বৃহস্পতির', ve: 'শুক্রের', sa: 'শনির', ra: 'রাহুর', ke: 'কেতুর' } };
+  const KARAKA = {
+    bn: { su: 'বাবা, সম্মান, আত্মবিশ্বাস, নেতৃত্ব ও প্রাণশক্তি', mo: 'মা, মন, মানসিক শান্তি ও সুখ', ma: 'সাহস, উদ্যম, ভাইবোন ও জমি-বাড়ি', me: 'বুদ্ধি, বিদ্যা, কথা বলার ক্ষমতা, ব্যবসা ও বন্ধু', ju: 'গুরু, জ্ঞান, ধর্ম, সন্তান ও সৌভাগ্য', ve: 'দাম্পত্য, প্রেম, সুখ-স্বাচ্ছন্দ্য, শিল্পকলা ও বাহন', sa: 'পরিশ্রম, ধৈর্য, শৃঙ্খলা ও দীর্ঘস্থায়ী কাজ', ra: 'উচ্চাকাঙ্ক্ষা ও নতুন পথ', ke: 'অধ্যাত্ম ও বৈরাগ্য' },
+    hi: { su: 'पिता, सम्मान, आत्मविश्वास, नेतृत्व और प्राणशक्ति', mo: 'माता, मन, मानसिक शान्ति और सुख', ma: 'साहस, उत्साह, भाई-बहन और भूमि-भवन', me: 'बुद्धि, विद्या, वाणी, व्यापार और मित्र', ju: 'गुरु, ज्ञान, धर्म, सन्तान और सौभाग्य', ve: 'दाम्पत्य, प्रेम, सुख-सुविधा, कला और वाहन', sa: 'परिश्रम, धैर्य, अनुशासन और स्थायी कार्य', ra: 'महत्त्वाकांक्षा और नए मार्ग', ke: 'अध्यात्म और वैराग्य' },
+    en: { su: 'father, honour, self-confidence, leadership and vitality', mo: 'mother, mind, peace of mind and happiness', ma: 'courage, drive, siblings and land or home', me: 'intellect, learning, speech, trade and friends', ju: 'teachers, knowledge, dharma, children and good fortune', ve: 'married life, love, comforts, the arts and vehicles', sa: 'hard work, patience, discipline and lasting work', ra: 'ambition and new paths', ke: 'the inner life and detachment' } };
+  const BHAVA = {
+    bn: ['', 'নিজের শরীর ও ব্যক্তিত্ব', 'ধন, পরিবার ও কথা', 'সাহস, ভাইবোন ও নিজের চেষ্টা', 'মা, বাড়ি, বাহন ও মনের শান্তি', 'সন্তান, বিদ্যা ও বুদ্ধি', 'দৈনন্দিন কাজ, চাকরি ও প্রতিযোগিতা', 'বিবাহ, জীবনসঙ্গী ও অংশীদারি', 'আকস্মিক পরিবর্তন, উত্তরাধিকার ও গবেষণা', 'ভাগ্য, ধর্ম, বাবা ও গুরু', 'কর্মজীবন, পদ ও খ্যাতি', 'আয়, লাভ ও ইচ্ছাপূরণ', 'খরচ, বিদেশ ও আধ্যাত্মিকতা'],
+    hi: ['', 'अपना शरीर और व्यक्तित्व', 'धन, परिवार और वाणी', 'साहस, भाई-बहन और अपना प्रयास', 'माता, घर, वाहन और मन की शान्ति', 'सन्तान, विद्या और बुद्धि', 'दैनिक कार्य, नौकरी और प्रतिस्पर्धा', 'विवाह, जीवनसाथी और साझेदारी', 'अचानक बदलाव, विरासत और शोध', 'भाग्य, धर्म, पिता और गुरु', 'करियर, पद और प्रतिष्ठा', 'आय, लाभ और इच्छापूर्ति', 'व्यय, विदेश और आध्यात्मिकता'],
+    en: ['', 'your own body and personality', 'wealth, family and speech', 'courage, siblings and your own effort', 'mother, home, vehicles and peace of mind', 'children, learning and intellect', 'daily work, service and competition', 'marriage, spouse and partnership', 'sudden change, inheritance and research', 'fortune, dharma, father and teachers', 'career, position and reputation', 'income, gains and wishes fulfilled', 'expenses, foreign lands and the spiritual life'] };
+  const GX = {
+    bn: { why: 'কেন {gem}?', weakIs: '{g} আপনার কুণ্ডলীতে দুর্বল।', nica: '{g} নিজের নীচরাশি {r}-এ আছেন — এই রাশিতে গ্রহ সবচেয়ে দুর্বল থাকে।', asta: '{g} সূর্যের খুব কাছে ({d}°) — অস্তমিত গ্রহ নিজের ফল ঠিকমতো দিতে পারে না।', weak: 'বৃহজ্জাতক ২০.১১-এর হিসাবে {gg} বল পূর্ণমানের মাত্র {p}%।',
+      kar: 'জ্যোতিষে {g} এই বিষয়গুলোর কারক: {k}।', lord: 'আপনার কুণ্ডলীতে {g} {n} নম্বর ভাবের অধিপতি — {m}।', lagna: 'আর {g} আপনার লগ্নেশ — নিজের শরীর ও ব্যক্তিত্বের গ্রহ, তাই তাঁকে বল দেওয়া বিশেষ জরুরি।',
+      so: 'রত্ন দুর্বল গ্রহকে বল দেয় — এটাই শাস্ত্রের কথা। তাই {gem} পরার উদ্দেশ্য: {gg} শুভ প্রভাব বাড়ানো, বিশেষ করে {areas} — এই দিকগুলোয়।', care: '{g} আছেন {h} নম্বর ভাবে — ৬, ৮ ও ১২ নম্বর ভাবে থাকা গ্রহের রত্ন নিয়ে জ্যোতিষীদের মধ্যে মতভেদ আছে; ধারণের আগে একজন অভিজ্ঞ জ্যোতিষীর মত নিন।', careL: '{g} ৬, ৮ বা ১২ নম্বর ভাবেরও অধিপতি — ধারণের আগে একজন অভিজ্ঞ জ্যোতিষীর মত নিন।',
+      sub: 'সামর্থ্য না থাকলে বিকল্প (মুহূর্তচিন্তামণি ৪.১১): {s}', and: ' ও ' },
+    hi: { why: '{gem} क्यों?', weakIs: '{g} आपकी कुण्डली में दुर्बल हैं।', nica: '{g} अपनी नीच राशि {r} में हैं — इस राशि में ग्रह सबसे दुर्बल रहता है।', asta: '{g} सूर्य के बहुत निकट ({d}°) हैं — अस्त ग्रह अपना फल ठीक से नहीं दे पाता।', weak: 'बृहज्जातक २०.११ के अनुसार {g} का बल पूर्ण का केवल {p}% है।',
+      kar: 'ज्योतिष में {g} इन विषयों के कारक हैं: {k}।', lord: 'आपकी कुण्डली में {g} {n} भाव के स्वामी हैं — {m}।', lagna: 'और {g} आपके लग्नेश हैं — अपने शरीर और व्यक्तित्व के ग्रह, इसलिए उन्हें बल देना विशेष आवश्यक है।',
+      so: 'रत्न दुर्बल ग्रह को बल देता है — यही शास्त्र की बात है। इसलिए {gem} पहनने का उद्देश्य: {g} का शुभ प्रभाव बढ़ाना, विशेषकर {areas} — इन क्षेत्रों में।', care: '{g} {h} भाव में हैं — ६, ८ और १२ भाव में स्थित ग्रह के रत्न पर ज्योतिषियों में मतभेद है; पहनने से पहले किसी अनुभवी ज्योतिषी की राय लें।', careL: '{g} ६, ८ या १२ भाव के भी स्वामी हैं — पहनने से पहले किसी अनुभवी ज्योतिषी की राय लें।',
+      sub: 'सामर्थ्य न हो तो विकल्प (मुहूर्तचिन्तामणि ४.११): {s}', and: ' और ' },
+    en: { why: 'Why {gem}?', weakIs: '{g} is weak in your chart.', nica: '{g} is in its sign of debility, {r} — the sign where a graha is weakest.', asta: '{g} is too close to the Sun ({d}°) — a combust graha cannot give its own results well.', weak: 'By Bṛhajjātaka 20.11, {g} has only {p}% of its full strength.',
+      kar: 'In jyotiṣa {g} stands for {k}.', lord: 'In your chart {g} rules house {n} — {m}.', lagna: 'And {g} is your lagna lord — the graha of your own body and person, so strengthening it matters most.',
+      so: 'A gem gives strength to a weak graha — so the śāstras say. The purpose of wearing {gem} is to raise {g}\'s good influence, above all in {areas}.', care: '{g} sits in house {h} — astrologers differ on gems for a graha placed in the 6th, 8th or 12th; ask an experienced astrologer before wearing it.', careL: '{g} also rules the 6th, 8th or 12th house — ask an experienced astrologer before wearing it.',
+      sub: 'If it cannot be afforded, the alternative (Muhūrtacintāmaṇi 4.11): {s}', and: ' and ' } };
   const origRatna = routes.ratna;
   routes.ratna = async (...a) => {
     await origRatna(...a);
     try {
-      const rec = active(); if (!rec || !window.Ratna) return; const ch = chartOf(rec), c = Ctx.context(ch), mine = Ratna.forNative(ch), l = LANG(), w = GW[l] || GW.bn;
+      const rec = active(); if (!rec || !window.Ratna) return; const ch = chartOf(rec), c = Ctx.context(ch), mine = Ratna.forNative(ch), l = LANG(), w = GW[l] || GW.bn, x2 = GX[l] || GX.bn;
       const lords = k => Array.from({ length: 12 }, (_, i) => i + 1).filter(n => c.lordOf(n) === k);
       const sep = k => { const d = Math.abs(((c.g[k].lon - c.g.su.lon) % 360 + 360) % 360); return Math.min(d, 360 - d); };
       const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, x) => v[x] !== undefined ? v[x] : '');
       const box = document.createElement('div'); box.className = 'card gemsum';
-      box.innerHTML = `<h3 style="margin-top:0">${w.h}</h3>` + (mine.length ? mine.map(x => { const k = x.k, ls = lords(k);
-        const lines = x.why.map(y => fill(w[y], { g: GN(k), r: RN(c.g[k].rashi), d: bnNum(sep(k).toFixed(1)) }));
-        lines.push(fill(w.house, { g: GN(k), h: bnNum(c.H(k)), r: RN(c.g[k].rashi), lords: ls.map(n => bnNum(n)).join(', ') || '—' }));
-        if (ls.includes(1)) lines.push(fill(w.lagnaLord, { g: GN(k) }));
-        if (ls.some(n => [6, 8, 12].includes(n)) && !ls.includes(1)) lines.push(fill(w.care, { g: GN(k) }));
-        return `<div class="gemline"><div class="gemname">💎 <b>${esc(Ratna.GEM[l][k])}</b> <span class="chip">${esc(GN(k))}</span></div><div class="small muted">${t('sub')}: ${esc(Ratna.SUB[l][k])}</div>
-          <ul class="small">${lines.map(z => `<li>${esc(z)}</li>`).join('')}</ul></div>`; }).join('') + `<p class="small muted">${w.rule}</p>` : `<p class="small">${w.none}</p>`);
+      box.innerHTML = `<h3 style="margin-top:0">${w.h}</h3>` + (mine.length ? mine.map(x => { const k = x.k, ls = lords(k), gem = Ratna.GEM[l][k].split(' (')[0];
+        const v = { g: GN(k), gg: (GEN[l] || {})[k] || GN(k), r: RN(c.g[k].rashi), d: bnNum(sep(k).toFixed(1)), p: bnNum(String(Math.max(1, Math.round((c.strength(k) || 0) * 100)))), gem, h: bnNum(String(c.H(k))), k: KARAKA[l][k] };
+        const P = [];
+        P.push(x.why.map(y => fill(x2[y], v)).join(' '));
+        P.push(fill(x2.kar, v));
+        if (ls.length) P.push(fill(x2.lord, { ...v, n: ls.map(n => bnNum(String(n))).join(x2.and), m: ls.map(n => BHAVA[l][n]).join('; ') }));
+        if (ls.includes(1)) P.push(fill(x2.lagna, v));
+        const areas = [KARAKA[l][k]].concat(ls.filter(n => ![6, 8, 12].includes(n)).map(n => BHAVA[l][n])).join('; ');
+        P.push(fill(x2.so, { ...v, areas }));
+        const care = [6, 8, 12].includes(c.H(k)) ? fill(x2.care, v) : (ls.some(n => [6, 8, 12].includes(n)) && !ls.includes(1)) ? fill(x2.careL, v) : '';
+        return `<div class="gemline"><div class="gemname">💎 <b>${esc(Ratna.GEM[l][k])}</b> <span class="chip">${esc(GN(k))}</span></div>
+          <p style="margin:8px 0 4px"><b>${esc(fill(x2.why, v))}</b></p>${P.map(z => `<p class="small" style="margin:4px 0">${esc(z)}</p>`).join('')}
+          ${care ? `<span class="caution">${esc(care)}</span>` : ''}<p class="small muted" style="margin:6px 0 0">${esc(fill(x2.sub, { s: Ratna.SUB[l][k] }))}</p></div>`; }).join('') + `<p class="small muted">${w.rule}</p>` : `<p class="small">${w.none}</p>`);
       view.insertBefore(box, view.firstChild);
     } catch (e) { /* the page below still stands */ }
   };
