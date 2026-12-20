@@ -135,6 +135,25 @@
     return out;
   }
 
+  // Pāraṇa — breaking the ekādaśī fast on the next civil day: after sunrise, never in hari-vāsara (the first quarter
+  // of dvādaśī), and before dvādaśī ends; best in prātaḥkāla (the first fifth of the daylight); if hari-vāsara covers
+  // prātaḥkāla, after madhyāhna (the middle fifth). If dvādaśī is over before sunrise, soon after sunrise.
+  // fast: the ekādaśī item (its d0 = local midnight of the fasting day); returns UT JDs.
+  function parana(ch, place, off, fast) {
+    const el = j => norm(P().lonAt(ch, 1, j) - P().lonAt(ch, 0, j));
+    const sr = P().sunrise(place, off, fast.d0 + 1.5), rise = sr.rise, set = sr.set, part = (set - rise) / 5;
+    const ek = fast.paksha === 'k' ? 'k' : 's';   // the four named ekādaśīs are all of the bright fortnight
+    const t11 = ek === 'k' ? 300 : 120;    // the start of ekādaśī, in degrees of elongation; dvādaśī starts 12° later
+    let dvS = P().solve(el, t11 + 12, rise - 0.5), dvE = P().solve(el, t11 + 24, dvS + 0.9);
+    if (dvS > rise + 1) { dvS = P().solve(el, t11 + 12, rise - 1.2); dvE = P().solve(el, t11 + 24, dvS + 0.9); }
+    const hv = dvS + (dvE - dvS) / 4;
+    let a, b;
+    if (dvE <= rise) { a = rise; b = rise + part; }
+    else if (Math.max(rise, hv) < Math.min(rise + part, dvE)) { a = Math.max(rise, hv); b = Math.min(rise + part, dvE); }
+    else { a = Math.max(hv, rise + 3 * part); b = Math.min(dvE, set); if (b <= a) { a = Math.max(rise, hv); b = dvE; } }
+    return { a, b, hv, dvE, rise };
+  }
+
   // Gauḍīya month (purṇimānta: a month ends at the full moon; 0 = Viṣṇu = Caitra) and Gaurābda year of the civil day.
   // The Gaurābda count starts from Śrī Caitanya's appearance on Phālguna pūrṇimā 1486; a year opens with Viṣṇu month.
   function gaura(ch, jd, place, off) {
@@ -143,7 +162,7 @@
     const g = new Date((Math.floor(jd + 0.5 + off / 1440) - 2440588) * 86400000), gy = g.getUTCFullYear(), gm = g.getUTCMonth() + 1;
     return { month: vm, adhika: lu.adhika, paksha: t < 15 ? 's' : 'k', year: vm >= 9 && gm <= 5 ? gy - 1487 : gy - 1486 };
   }
-  const Vrata = { list, tithiAt, lunations, gaura, ANNUAL, VAISHNAVA };
+  const Vrata = { list, tithiAt, lunations, gaura, parana, ANNUAL, VAISHNAVA };
   root.Vrata = Vrata;
   if (typeof module !== 'undefined') module.exports = Vrata;
 })(typeof window !== 'undefined' ? window : globalThis);

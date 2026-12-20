@@ -284,7 +284,7 @@
       <h2>${t('script')}</h2>${['bn', 'deva', 'iast'].map(x => radio('script', x, t('scripts.' + x), s.script === x)).join('')}
       <h2>${t('remind')}</h2>
       <label><input type="checkbox" name="on" ${s.remind.on ? 'checked' : ''} style="display:inline;width:auto"> ${t('remindOn')}</label>
-      ${['good', 'bad', 'task'].map(k => `<label style="padding-left:22px"><input type="checkbox" name="r_${k}" ${s.remind[k] !== false ? 'checked' : ''} style="display:inline;width:auto"> ${t('remind_' + k)}</label>`).join('')}
+      ${['good', 'bad', 'task', 'vrata'].map(k => `<label style="padding-left:22px"><input type="checkbox" name="r_${k}" ${s.remind[k] !== false ? 'checked' : ''} style="display:inline;width:auto"> ${k === 'vrata' && window.VRATA_REMIND_LABEL ? window.VRATA_REMIND_LABEL() : t('remind_' + k)}</label>`).join('')}
       <p class="muted small" id="rstate"></p>${window.PANJIKA_SETTINGS ? window.PANJIKA_SETTINGS(s, radio) : ''}</form>
       <p class="btns"><a class="btn ghost" href="#/profiles">${t('profilesLink')}</a></p>
       <h2>${t('about')}</h2>
@@ -294,7 +294,7 @@
     state.textContent = bridge ? '' : t('remindApp');
     f.addEventListener('change', e => {
       if (e.target.name === 'lang') { setLang(f.lang.value, true); return; }
-      const x = { ...settings(), sound: false, script: f.script.value, remind: { on: f.on.checked, good: f.r_good.checked, bad: f.r_bad.checked, task: f.r_task.checked } };
+      const x = { ...settings(), sound: false, script: f.script.value, remind: { on: f.on.checked, good: f.r_good.checked, bad: f.r_bad.checked, task: f.r_task.checked, vrata: f.r_vrata ? f.r_vrata.checked : true } };
       if (f.panjika) x.panjika = f.panjika.value;
       if (f.rank) x.rank = f.rank.checked;
       store.set('settings', x); window.PANJIKA = x.panjika || 'drik';

@@ -17,6 +17,9 @@
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
     </activity>
+    <!-- serves only the picture being shared (cache/share/), read-only, to the app the user picks -->
+    <provider android:name=".ShareProvider" android:authorities="in.shastradeep.nityasadhana.share"
+        android:exported="false" android:grantUriPermissions="true"/>
     <receiver android:name=".ReminderReceiver" android:exported="false"/>
     <receiver android:name=".BootReceiver" android:exported="true">
       <intent-filter>

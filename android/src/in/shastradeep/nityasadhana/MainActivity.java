@@ -68,6 +68,25 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void interstitial() { runOnUiThread(new Runnable() { public void run() { ads.start(); ads.interstitial(); } }); }
 
+        /** shares a PNG the page drew (data: URL) with a line of text, through Android's share sheet */
+        @JavascriptInterface
+        public void shareImage(String dataUrl, final String text) {
+            try {
+                byte[] png = android.util.Base64.decode(dataUrl.substring(dataUrl.indexOf(',') + 1), android.util.Base64.DEFAULT);
+                java.io.File dir = new java.io.File(getCacheDir(), ShareProvider.DIR);
+                dir.mkdirs();
+                java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(dir, "nitya-sadhana.png"));
+                try { out.write(png); } finally { out.close(); }
+                final Uri uri = Uri.parse("content://" + getPackageName() + ".share/nitya-sadhana.png");
+                runOnUiThread(new Runnable() { public void run() {
+                    Intent send = new Intent(Intent.ACTION_SEND).setType("image/png")
+                            .putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_TEXT, text)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(Intent.createChooser(send, null));
+                } });
+            } catch (Exception e) { /* nothing to share */ }
+        }
+
         @JavascriptInterface
         public boolean canNotify() {
             return Build.VERSION.SDK_INT < 33 || checkSelfPermission(NOTIFY) == PackageManager.PERMISSION_GRANTED;

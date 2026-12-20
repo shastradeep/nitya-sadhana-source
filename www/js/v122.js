@@ -34,6 +34,20 @@
         how: 'How to rise', howT: 'Each task ticked in today\'s sādhanā gives 10, every 9 japa give 1 (12 a mālā), a stotra reading 5 more. Keeping sādhanā 7, 21, 40 and 108 days running adds a bonus. It counts only your own habit — never anyone\'s devotion. Everything stays on this phone.',
         streak: '{n} days running', share: 'Share the badge', up: 'A new step opened!', saveImg: 'Press and hold the picture to save or share it.', off: 'Ranks are off — turn them on in Settings.', today: 'today {n}' } },
   };
+  const W3 = {
+    bn: { parana: 'পারণ (উপবাস ভাঙা)', paranaT: '{d}, {a} – {b}', remind: 'ব্রত-পূজার আগের দিন সন্ধ্যায় মনে করান (একাদশীতে পারণের সময়ও)', tom: 'কাল {n}', paranaN: 'পারণের সময় শুরু', paranaB: 'এখন উপবাস ভাঙতে পারেন — {a} থেকে {b}-এর মধ্যে।', fast: 'উপবাস', share: 'আজকের পঞ্জিকা শেয়ার করুন', shareT: 'আজকের পঞ্জিকা — নিত্য সাধনা অ্যাপ: ', vrataH: 'আজকের ব্রত-পূজা', menuMasa: 'মাসের পঞ্জিকা', wk: ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'], pk: ['শু', 'কৃ'], list: 'এই মাসের ব্রত-পূজা', tap: 'যে কোনো দিনে চাপলে সেই দিনের পুরো পঞ্চাঙ্গ খুলবে।' },
+    hi: { parana: 'पारण (उपवास खोलना)', paranaT: '{d}, {a} – {b}', remind: 'व्रत-पूजा से पहले की शाम याद दिलाएँ (एकादशी पर पारण का समय भी)', tom: 'कल {n}', paranaN: 'पारण का समय आरम्भ', paranaB: 'अब उपवास खोल सकते हैं — {a} से {b} के बीच।', fast: 'उपवास', share: 'आज का पञ्चाङ्ग साझा करें', shareT: 'आज का पञ्चाङ्ग — नित्य साधना ऐप: ', vrataH: 'आज के व्रत-पूजा', menuMasa: 'मास का पञ्चाङ्ग', wk: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'], pk: ['शु', 'कृ'], list: 'इस मास के व्रत-पूजा', tap: 'किसी भी दिन पर दबाने से उस दिन का पूरा पञ्चाङ्ग खुलेगा।' },
+    en: { parana: 'Pāraṇa (breaking the fast)', paranaT: '{d}, {a} – {b}', remind: 'Remind me the evening before a vrata or pūjā (and the pāraṇa time after an ekādaśī)', tom: 'Tomorrow: {n}', paranaN: 'Pāraṇa time begins', paranaB: 'You may break the fast now — between {a} and {b}.', fast: 'Fast', share: 'Share today\'s pañjikā', shareT: 'Today\'s pañjikā — Nitya Sadhana app: ', vrataH: 'Today\'s vrata and pūjā', menuMasa: 'Month pañjikā', wk: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], pk: ['Ś', 'K'], list: 'Vratas and pūjās this month', tap: 'Tap any day to open its full pañcāṅga.' } };
+  const Z3 = () => W3[LANG()] || W3.bn;
+  const PLAY = 'https://play.google.com/store/apps/details?id=in.shastradeep.nityasadhana';
+  // share a canvas: the app's own share sheet (Android), the browser's, or the picture shown to long-press
+  async function shareCanvas(c, text, holder, hint) {
+    const url = c.toDataURL('image/png'), br = window.SadhanaAndroid;
+    if (br && br.shareImage) { br.shareImage(url, text); return; }
+    try { const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'nitya-sadhana.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; } } catch (e) { /* fall back to the picture */ }
+    if (holder) holder.innerHTML = `<img src="${url}" alt="" style="width:100%;max-width:360px;border-radius:18px;margin-top:10px"><p class="small muted">${hint}</p>`;
+  }
   const Z = () => W[LANG()] || W.bn;
   window.V122L = { vrata: () => Z().menu.vrata, rank: () => Z().menu.rank };
 
@@ -42,6 +56,7 @@
     return `<h2>${z.pj.h}</h2>${['drik', 'vishuddha', 'gupta', 'vaishnava'].map(k => radio('panjika', k, z.pj[k], cur === k)).join('')}<p class="small muted">${z.pj.note}</p><p class="small muted">${z.pj.vnote}</p>
       <h2>${z.rk.h}</h2><label><input type="checkbox" name="rank" ${s.rank !== false ? 'checked' : ''} style="display:inline;width:auto"> ${z.rk.on}</label>`; };
   window.RANK_OFF = () => settings().rank === false;
+  window.VRATA_REMIND_LABEL = () => Z3().remind;
 
   // ---------------- pictures ----------------
   const MOTIF = {
@@ -109,13 +124,16 @@
     return { L: cacheList[key], off, d0 };
   }
   const when = (x, d0) => { const v = VT().ui, n = Math.round(x.d0 - d0); return n === 0 ? v.today : n === 1 ? v.tomorrow : v.inDays.replace('{n}', bnNum(n)); };
-  const vcard = (x, ch, off, d0, open) => { const v = VT(), u = v.ui, tx = v.v[x.k], l = LANG(), n = Math.round(x.d0 - d0);
+  const isEk = x => x.k === 'ekadashi' || ['nirjala', 'shayani', 'utthana', 'mokshada'].includes(x.k);
+  const paranaOf = (ch, place, off, x) => { try { const p = Vrata.parana(ch, place, off, x); return { ...p, s: Z3().paranaT.replace('{d}', A.dateStr(p.a, off)).replace('{a}', A.clock(p.a, off)).replace('{b}', A.clock(p.b, off)) }; } catch (e) { return null; } };
+  const vcard = (x, ch, off, d0, open, place) => { const v = VT(), u = v.ui, tx = v.v[x.k], l = LANG(), n = Math.round(x.d0 - d0);
+    const pr = place && isEk(x) ? paranaOf(ch, place, off, x) : null;
     const tm = A.clock(x.at, off);
     const sub = x.k === 'sankranti' ? u.sankrantiAt.replace('{t}', tm) : `${LMONTH[l][x.masa]} · ${u.kala[x.kala]}`;
     return `<details class="card vr${n === 0 ? ' now' : ''}"${open ? ' open' : ''}><summary><div class="vrow">${motif(x.img, 58)}<div class="vmain"><b>${esc(nameOf(x, ch))}</b>
       <div class="small">${A.dateStr(x.d0 + 0.5, off)}${l === 'bn' || window.PANJIKA !== 'drik' ? ` · <span class="muted">${esc(banglaStr(ch, x.d0 + 0.5, off))}</span>` : ''}</div>
       <div class="small muted">${esc(sub)} · <span class="chip">${u.kind[x.kind]}</span> <span class="chip on">${esc(when(x, d0))}</span></div></div></div></summary>
-      <dl class="kv small vdl"><dt>${u.what}</dt><dd>${esc(tx[1])}</dd><dt>${u.why}</dt><dd>${esc(tx[2])}</dd><dt>${u.who}</dt><dd>${esc(tx[3])}</dd><dt>${u.phala}</dt><dd>${esc(tx[4])}</dd></dl></details>`; };
+      <dl class="kv small vdl"><dt>${u.what}</dt><dd>${esc(tx[1])}</dd><dt>${u.why}</dt><dd>${esc(tx[2])}</dd><dt>${u.who}</dt><dd>${esc(tx[3])}</dd><dt>${u.phala}</dt><dd>${esc(tx[4])}</dd>${pr ? `<dt>${Z3().parana}</dt><dd><b>${esc(pr.s)}</b></dd>` : ''}</dl></details>`; };
 
   routes.vrata = async (filter) => {
     const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }
@@ -132,7 +150,7 @@
     const tab = (k, label) => `<a class="btn small${f === k ? ' on' : ' ghost'}" data-rep href="#/vrata/${k}">${label}</a>`;
     page(u.title, `<div class="day"><b>${u.title}</b><div class="small">${u.sub}</div><div class="small muted">${z.pj.h}: ${z.pj.short[window.PANJIKA] || z.pj.short.drik}</div></div>
       <div class="btns">${tab('main', u.main)}${tab('monthly', u.monthly)}${tab('all', u.all)}</div>
-      ${groups.map(g => `<h2>${MN[l][g.d.getUTCMonth()]} ${bnNum(String(g.d.getUTCFullYear()))}</h2>${g.items.map((x, i) => vcard(x, ch, off, d0, false)).join('')}`).join('')}
+      ${groups.map(g => `<h2>${MN[l][g.d.getUTCMonth()]} ${bnNum(String(g.d.getUTCFullYear()))}</h2>${g.items.map((x, i) => vcard(x, ch, off, d0, false, rec.place)).join('')}`).join('')}
       <p class="small muted">${esc(u.note.replace('{p}', z.pj.short[window.PANJIKA] || z.pj.short.drik))} <a href="#/more">${t('more')}</a></p>`);
   };
 
@@ -144,10 +162,75 @@
       const L = Vrata.list(ch, rec.place, off, d0, 1).filter(x => Math.round(x.d0 - d0) === 0);
       const bd = l === 'bn' || window.PANJIKA !== 'drik' ? `<div class="small"><b>${u.bangla}:</b> ${esc(banglaStr(ch, d0 + 0.5, off))}</div>` : '';
       const gd = window.PANJIKA === 'vaishnava' ? `<div class="small"><b>${l === 'en' ? 'Vaiṣṇava date' : l === 'hi' ? 'वैष्णव तिथि' : 'বৈষ্ণব তারিখ'}:</b> ${esc(gauraStr(ch, d0 + 0.5, rec.place, off))}</div>` : '';
-      return `<div class="card small">${bd}${gd}<div class="muted">${z.pj.h}: ${z.pj.short[window.PANJIKA] || z.pj.short.drik} · <a href="#/more">${t('more')}</a></div></div>
-        ${L.length ? `<h3>${u.todayCard}</h3>${L.map(x => vcard(x, ch, off, d0, true)).join('')}` : ''}<p class="btns"><a class="btn small ghost" href="#/vrata">${u.see}</a></p>`;
+      return `<div class="card small pjcard">${bd}${gd}<div class="muted">${z.pj.h}: ${z.pj.short[window.PANJIKA] || z.pj.short.drik} · <a href="#/more">${t('more')}</a></div></div>
+        <div class="vtoday">${L.length ? `<h3>${u.todayCard}</h3>${L.map(x => vcard(x, ch, off, d0, true, rec.place)).join('')}` : ''}</div>
+        <p class="btns"><a class="btn small ghost" href="#/vrata">${u.see}</a> <a class="btn small ghost" href="#/masa/${dk.slice(0, 7)}">${Z3().menuMasa}</a> <button type="button" class="btn small" data-pshare="${dk}">📤 ${Z3().share}</button></p><div id="pshareimg"></div>`;
     } catch (e) { return ''; }
   };
+
+  // reminders: the evening before (7 pm) each vrata in the next ten days; for an ekādaśī also when pāraṇa opens
+  window.VRATA_EVENTS = (rec, ch, now) => {
+    const off = TZ.offsetAt(rec.place.tz, now), d0 = localD0(off), L = Vrata.list(ch, rec.place, off, d0, 11), z = Z3(), u = VT().ui, ev = [], ms = jd => Math.round((jd - 2440587.5) * 86400000);
+    const seen = new Set();
+    for (const x of L) {
+      const nm = nameOf(x, ch), at = x.d0 - 5 / 24;          // 19:00 local on the day before
+      if (!seen.has(x.d0 + nm)) { seen.add(x.d0 + nm);
+        const pr = isEk(x) ? paranaOf(ch, rec.place, off, x) : null;
+        ev.push({ t: ms(at), title: z.tom.replace('{n}', nm), body: (x.kind === 'upavasa' ? z.fast + ' · ' : '') + (pr ? `${z.parana}: ${pr.s}` : VT().v[x.k][1]) });
+        if (pr) ev.push({ t: ms(pr.a), title: z.paranaN, body: z.paranaB.replace('{a}', A.clock(pr.a, off)).replace('{b}', A.clock(pr.b, off)) }); }
+    }
+    return ev.filter(e => e.t > now + 60000);
+  };
+
+  // today's pañjikā as a picture to share (read from the page, so it is in the reader's language)
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pshare]'); if (!b) return;
+    const z = Z3(), rows = [...view.querySelectorAll('.card dl.kv')].slice(0, 1).flatMap(dl => [...dl.querySelectorAll('dt')].slice(0, 6).map(dt => [dt.textContent.trim(), (dt.nextElementSibling || {}).textContent || '']));
+    const extra = [...view.querySelectorAll('.pjcard > div.small')].map(d => d.textContent.trim()).filter(s => s && !/:\s*$/.test(s)).slice(0, 2);
+    const vr = [...view.querySelectorAll('.vtoday summary b')].map(x => x.textContent.trim());
+    const dk = b.dataset.pshare, [y, m, d] = dk.split('-').map(Number), title = A.dateStr(Date.UTC(y, m - 1, d, 12) / 86400000 + 2440587.5, 0);
+    const c = document.createElement('canvas'), W0 = 1080, H0 = 1350; c.width = W0; c.height = H0; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, H0); gr.addColorStop(0, '#b0001c'); gr.addColorStop(1, '#1a0003'); g.fillStyle = gr; g.fillRect(0, 0, W0, H0);
+    g.strokeStyle = 'rgba(255,207,107,.7)'; g.lineWidth = 4; g.strokeRect(40, 40, W0 - 80, H0 - 80); g.strokeStyle = 'rgba(126,246,255,.35)'; g.lineWidth = 2; g.strokeRect(56, 56, W0 - 112, H0 - 112);
+    const F = (w, px) => `${w} ${px}px "Baloo Da 2","Baloo 2",sans-serif`, fit = (s, max) => { s = String(s); while (g.measureText(s).width > max && s.length > 3) s = s.slice(0, -2) + '…'; return s; };
+    g.textAlign = 'center'; g.fillStyle = '#ffe7c0'; g.font = F(700, 44); g.fillText(LANG() === 'en' ? 'Nitya Sadhana' : LANG() === 'hi' ? 'नित्य साधना' : 'নিত্য সাধনা', W0 / 2, 140);
+    g.fillStyle = '#fff'; g.font = F(700, 64); g.fillText(fit(title, W0 - 160), W0 / 2, 230);
+    g.font = F(400, 36); g.fillStyle = '#ffe7c0'; extra.forEach((s, i) => g.fillText(fit(s, W0 - 160), W0 / 2, 290 + i * 48));
+    let yy = 420; g.textAlign = 'left';
+    for (const [k, v] of rows) { g.fillStyle = 'rgba(255,231,192,.85)'; g.font = F(600, 38); g.fillText(fit(k, 300), 110, yy); g.fillStyle = '#fff'; g.font = F(500, 40); g.fillText(fit(v.replace(/\s+/g, ' ').trim(), W0 - 480), 400, yy); yy += 74; }
+    if (vr.length) { yy += 20; g.textAlign = 'center'; g.fillStyle = '#7ef6ff'; g.font = F(700, 42); g.fillText(fit(z.vrataH + ': ' + vr.join(', '), W0 - 160), W0 / 2, yy); }
+    g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.8)'; g.font = F(400, 30); g.fillText('Nitya Sadhana: Astro Remedies — Google Play', W0 / 2, H0 - 100);
+    shareCanvas(c, z.shareT + PLAY, view.querySelector('#pshareimg'), Z().rk.saveImg);
+  });
+
+  // ---------------- the month's pañjikā ----------------
+  const MN3 = { bn: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
+    hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितम्बर', 'अक्टूबर', 'नवम्बर', 'दिसम्बर'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+  routes.masa = async (ym) => {
+    const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }
+    const z = Z3(), l = LANG(), now = new Date(Date.now() + TZ.offsetAt(rec.place.tz, Date.now()) * 60000);
+    let [y, m] = /^\d{4}-\d\d$/.test(ym || '') ? ym.split('-').map(Number) : [now.getUTCFullYear(), now.getUTCMonth() + 1];
+    page(z.menuMasa, `<p class="muted">${t('computing')}</p>`); await boot();
+    const ch = chartOf(rec), off = TZ.offsetAt(rec.place.tz, Date.UTC(y, m - 1, 15)), o = off / 1440, N = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const first = Date.UTC(y, m - 1, 1) / 86400000 + 2440587.5 - o, L = Vrata.list(ch, rec.place, off, first, N), tk = todayKey();
+    const pad = n => String(n).padStart(2, '0'), cells = [], showB = l === 'bn' || window.PANJIKA !== 'drik';
+    let bmonths = [];
+    for (let i = 0; i < N; i++) {
+      const d0 = first + i, rise = Panchanga.sunrise(rec.place, off, d0 + 0.5).rise, ti = Vrata.tithiAt(ch, rise), b = showB ? Panchanga.bangla(ch, d0 + 0.5, off) : null;
+      if (b && !bmonths.includes(BMONTH[l][b.month])) bmonths.push(BMONTH[l][b.month]);
+      const fest = L.filter(x => Math.round(x.d0 - d0) === 0), key = `${y}-${pad(m)}-${pad(i + 1)}`;
+      const tl = ti === 14 ? '🌕' : ti === 29 ? '🌑' : `${z.pk[ti < 15 ? 0 : 1]} ${bnNum(String(ti % 15 + 1))}`;
+      cells.push(`<a class="mc${key === tk ? ' today' : ''}${fest.length ? ' fest' : ''}" href="#/dina/${key}"><b>${bnNum(String(i + 1))}</b>${b ? `<span class="bd">${bnNum(String(b.day))}${b.day === 1 ? ' ' + esc(BMONTH[l][b.month]) : ''}</span>` : ''}<span class="ti">${tl}</span>${fest.length ? `<span class="fe">${esc(nameOf(fest[0], ch))}</span>` : ''}</a>`);
+    }
+    const wd0 = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), prev = m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`, next = m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`;
+    const by = showB ? Panchanga.bangla(ch, first + 0.5, off).year : null;
+    page(z.menuMasa, `<div class="card datebar"><a class="btn small ghost" data-rep href="#/masa/${prev}">‹</a><div style="text-align:center"><b>${MN3[l][m - 1]} ${bnNum(String(y))}</b>${showB ? `<div class="small muted">${esc(bmonths.join(' – '))} ${bnNum(String(by))}</div>` : ''}</div><a class="btn small ghost" data-rep href="#/masa/${next}">›</a></div>
+      <div class="mgrid">${z.wk.map(w => `<div class="mh">${w}</div>`).join('')}${'<div></div>'.repeat(wd0)}${cells.join('')}</div>
+      <p class="small muted">${z.tap}</p>
+      ${L.length ? `<h2>${z.list}</h2>${L.map(x => vcard(x, ch, off, localD0(off), false, rec.place)).join('')}` : ''}`);
+  };
+  window.V122L.masa = () => Z3().menuMasa;
 
   // ---------------- ranks and trophies ----------------
   const RANKS = ['akshaya', 'parijata', 'soma', 'syamantaka', 'kaustubha', 'panchajanya', 'kalpataru', 'amrita', 'chintamani'];
@@ -271,10 +354,7 @@
         g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 56px Orbitron,"Baloo Da 2","Baloo 2",sans-serif'; g.fillText(rankName(L), 360, 640);
         g.font = '400 32px "Baloo Da 2","Baloo 2",sans-serif'; g.fillStyle = '#ffe7c0'; g.fillText(z.pts.replace('{n}', bnNum(s.pts.toLocaleString('en-IN'))), 360, 700);
         g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '400 28px "Baloo Da 2","Baloo 2",sans-serif'; g.fillText('Nitya Sadhana: Astro Remedies', 360, 820);
-        const url = c.toDataURL('image/png');
-        try { const blob = await (await fetch(url)).blob(), file = new File([blob], 'nitya-sadhana-rank.png', { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: rankName(L) }); return; } } catch (e) { /* fall back to the picture */ }
-        view.querySelector('#rimg').innerHTML = `<img src="${url}" alt="" style="width:100%;max-width:360px;border-radius:18px;margin-top:10px"><p class="small muted">${z.saveImg}</p>`; };
+        shareCanvas(c, rankName(L) + ' — ' + Z3().shareT + PLAY, view.querySelector('#rimg'), z.saveImg); };
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
   };
@@ -338,6 +418,11 @@
   .nhero { text-align: center; } .bigsyl { font-size: 3.2rem; margin: 2px 0 6px; line-height: 1.2; }
   .nm .nmact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .star { background: none; border: none; color: var(--gold); font-size: 1.6rem; cursor: pointer; padding: 0 4px; line-height: 1; }
   .favchip { cursor: pointer; display: inline-block; margin: 4px 2px; } .babyc .form { margin-top: 10px; }
+  .mgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; } .mh { text-align: center; font-size: .72rem; color: var(--gold); padding: 4px 0; }
+  .mc { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 76px; padding: 4px 2px; border-radius: 10px; background: var(--glass); border: 1px solid rgba(255,255,255,.08); text-decoration: none; color: inherit; overflow: hidden; }
+  .mc b { font-size: 1.05rem; } .mc .bd { font-size: .62rem; color: #ffe7c0; white-space: nowrap; } .mc .ti { font-size: .66rem; opacity: .85; white-space: nowrap; }
+  .mc .fe { font-size: .56rem; line-height: 1.1; color: #7ef6ff; text-align: center; max-height: 2.3em; overflow: hidden; } .mc.fest { border-color: rgba(126,246,255,.45); }
+  .mc.today { border-color: rgba(255,207,107,.95); box-shadow: 0 0 14px -4px rgba(255,207,107,.9); }
   .gemsum { border-color: rgba(126,246,255,.5); } .gemsum ul { margin: 6px 0 4px; padding-left: 20px; } .gemline + .gemline { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); }
   `;
   document.head.appendChild(css);
