@@ -1,0 +1,52 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'in.shastradeep.nityasadhana'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'in.shastradeep.nityasadhana'
+        minSdk 24
+        targetSdk 36
+        versionCode 23
+        versionName "1.22"
+    }
+    // sources live in ../ (shared with tools/build_test_apk.sh); web assets come from build/www
+    sourceSets.main {
+        manifest.srcFile '../AndroidManifest.xml'
+        java.srcDirs = ['../src', '../src-ads']
+        res.srcDirs = ['../res']
+        assets.srcDirs = ['../../build/assets']
+    }
+    // signed on CI only when the upload-key secrets exist; otherwise unsigned (signed by hand afterwards)
+    def ks = System.getenv('UPLOAD_KEYSTORE')
+    def signed = ks != null && file(ks).exists() && file(ks).length() > 0
+    signingConfigs {
+        if (signed) {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv('UPLOAD_STORE_PASSWORD')
+                keyAlias System.getenv('UPLOAD_KEY_ALIAS')
+                keyPassword System.getenv('UPLOAD_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signed) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources { noCompress += ['wasm', 'se1'] }
+}
+
+dependencies {
+    // same versions as the publisher's other app (Samudrik Darpan), which builds on CI with them
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.1.0'
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.fragment:fragment:1.8.5'
+}

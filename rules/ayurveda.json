@@ -1,0 +1,931 @@
+{
+ "_about": "Diet and conduct by doṣa, from Bhaiṣajyaratnāvalī (Govinda Dāsa Sena). The book gives these lists for disorders: vāta — vātavyādhi (26.576–595); pitta — raktapitta (13.167–177), dāha (23.19–23), amlapitta (56.151–156, 'kapha-pitta-hara'); kapha — medoroga (39.63–70). The app applies each list to the doṣa it pacifies (prayoga). Our own wording; only food and conduct — the book's procedures (vamana, virecana, basti, nasya, blood-letting, cautery), medicines and metals, alcohol, and the long lists of meats and fish are left out (one line says the verse also names them).",
+ "dosha": {
+  "vata": {
+   "name": {
+    "bn": "বাত",
+    "hi": "वात",
+    "en": "Vāta"
+   },
+   "groups": [
+    {
+     "k": "food",
+     "src": [
+      "bhr 26.578-586"
+     ],
+     "bn": [
+      "স্নিগ্ধ ও উষ্ণ খাবার",
+      "মধুর, টক ও নোনতা স্বাদ",
+      "ঘি ও তেল",
+      "নতুন তিল ও গম",
+      "এক বছরের পুরোনো মাষকলাই (উড়দ)",
+      "শালি ও ষাটি চালের ভাত",
+      "কুলত্থ কলাইয়ের যূষ",
+      "দুধ ও দুধের ছানা-জাতীয় খাবার",
+      "পটোল, সজনে, বেগুন, রসুন",
+      "মিষ্টি ও টক ডালিম, পাকা তাল, আম, ফালসা",
+      "জামির লেবু, কুল, আঙুর, কমলা",
+      "কাঁজি ও তেঁতুল",
+      "পান"
+     ],
+     "hi": [
+      "स्निग्ध और गरम भोजन",
+      "मधुर, खट्टा और नमकीन स्वाद",
+      "घी और तेल",
+      "नये तिल और गेहूँ",
+      "एक वर्ष पुराना उड़द",
+      "शालि और साठी चावल का भात",
+      "कुलथी का यूष",
+      "दूध और छेना-जैसे दूध के पदार्थ",
+      "परवल, सहजन, बैंगन, लहसुन",
+      "मीठा और खट्टा अनार, पका ताड़, आम, फालसा",
+      "जम्बीरी नींबू, बेर, अंगूर, संतरा",
+      "काँजी और इमली",
+      "पान"
+     ],
+     "en": [
+      "Unctuous, warm food",
+      "Sweet, sour and salty tastes",
+      "Ghee and oil",
+      "New sesame and wheat",
+      "Urad (māṣa) a year old",
+      "Śāli and ṣaṣṭika rice",
+      "Horse-gram (kulattha) soup",
+      "Milk and milk curds",
+      "Pointed gourd, drumstick, aubergine, garlic",
+      "Sweet and sour pomegranate, ripe palm fruit, mango, phalsa",
+      "Citron-lime, jujube, grapes, orange",
+      "Rice-water sour gruel (kāñjī) and tamarind",
+      "Betel leaf"
+     ]
+    },
+    {
+     "k": "conduct",
+     "src": [
+      "bhr 26.576-577",
+      "bhr 26.587"
+     ],
+     "bn": [
+      "তেল মালিশ ও গা টেপা",
+      "উষ্ণ সেঁক ও গরম জলে অবগাহন",
+      "গা ঢেকে রাখা, হাওয়া এড়ানো",
+      "রোদ পোহানো",
+      "স্নান, বিশ্রাম ও শুয়ে থাকা",
+      "গায়ে স্নিগ্ধ ও উষ্ণ প্রলেপ"
+     ],
+     "hi": [
+      "तेल मालिश और अंग दबाना",
+      "गरम सेंक और गुनगुने जल में अवगाहन",
+      "शरीर ढँककर रखना, हवा से बचना",
+      "धूप सेंकना",
+      "स्नान, विश्राम और लेटना",
+      "शरीर पर स्निग्ध, गरम लेप"
+     ],
+     "en": [
+      "Oil massage and pressing of the limbs",
+      "Warm fomentation and a warm bath",
+      "Keeping covered, keeping out of wind",
+      "Sitting in the sun",
+      "Bathing, rest and lying down",
+      "Warm, unctuous paste on the body"
+     ]
+    },
+    {
+     "k": "avoid",
+     "src": [
+      "bhr 26.591-595"
+     ],
+     "bn": [
+      "দুশ্চিন্তা ও রাত জাগা",
+      "মল-মূত্র ইত্যাদির বেগ চেপে রাখা",
+      "অতিশ্রম ও উপোস",
+      "ছোলা, মটর, রাজমা, মুগ, যব",
+      "কোদো, শ্যামা, কাঙনি, নীবার ইত্যাদি তৃণধান্য",
+      "জাম, কসেরু, সুপারি, মৃণাল, শালুক, কচি তাল, শিম, পাতাশাক, ডুমুর",
+      "ঠান্ডা জল, পুকুর-নদীর জল",
+      "বিরুদ্ধ খাদ্য, ক্ষার, মধু",
+      "কষা, ঝাল ও তেতো স্বাদ",
+      "বেশি হাঁটা ও যানবাহনে বেশি ঝাঁকুনি",
+      "দূষিত জলে স্নান"
+     ],
+     "hi": [
+      "चिन्ता और रात्रि-जागरण",
+      "मल-मूत्र आदि के वेग रोकना",
+      "अधिक श्रम और उपवास",
+      "चना, मटर, राजमा, मूँग, जौ",
+      "कोदो, साँवा, कँगनी, नीवार आदि तृणधान्य",
+      "जामुन, कसेरू, सुपारी, कमलनाल, शालूक, कच्चा ताड़, सेम, पत्तों का शाक, गूलर",
+      "ठंडा जल, तालाब-नदी का जल",
+      "विरुद्ध भोजन, क्षार, मधु",
+      "कसैला, कटु और तिक्त स्वाद",
+      "अधिक चलना और वाहन के झटके",
+      "दूषित जल में स्नान"
+     ],
+     "en": [
+      "Worry and staying up at night",
+      "Holding back natural urges",
+      "Overwork and fasting",
+      "Chickpea, peas, rajmā, mung, barley",
+      "Kodo, sāmā, foxtail and wild grass-grains",
+      "Jamun, kaseru, areca, lotus stalk, water-lily root, unripe palm, beans, leafy greens, cluster fig",
+      "Cold water, pond and river water",
+      "Incompatible foods, alkalis, honey",
+      "Astringent, pungent and bitter tastes",
+      "Much walking and jolting rides",
+      "Bathing in foul water"
+     ]
+    }
+   ],
+   "omit": {
+    "bn": "শ্লোকে নানা প্রাণীর মাংস ও মাছও পথ্য বলা আছে; বস্তি, নস্য, বমন-বিরেচন, রক্তমোক্ষণ, অগ্নিকর্ম এবং মদ — এগুলি চিকিৎসকের বিষয়, এখানে দেওয়া হয়নি।",
+    "hi": "श्लोक में अनेक पशुओं का मांस और मछली भी पथ्य कहे गये हैं; बस्ति, नस्य, वमन-विरेचन, रक्तमोक्षण, अग्निकर्म और मद्य — ये चिकित्सक के विषय हैं, यहाँ नहीं दिये गये।",
+    "en": "The verse also lists many meats and fish; enemas, nasal therapy, emesis and purging, blood-letting, cautery and liquor are for a physician and are not given here."
+   }
+  },
+  "pitta": {
+   "name": {
+    "bn": "পিত্ত",
+    "hi": "पित्त",
+    "en": "Pitta"
+   },
+   "groups": [
+    {
+     "k": "food",
+     "src": [
+      "bhr 13.167-172",
+      "bhr 23.19-22",
+      "bhr 56.152-154"
+     ],
+     "bn": [
+      "পুরোনো শালি ও ষাটি চাল, যব, গম",
+      "মুগ, মসুর, ছোলা, অড়হর",
+      "গরু ও ছাগলের দুধ, ঘি, মাখন",
+      "শসা, চালকুমড়ো, লাউ, পটোল, করলা, কাঁকরোল, মোচা, বেথুয়া শাক, নিমপাতা",
+      "সব তেতো খাবার",
+      "কলা, কাঁঠাল, পাকা তাল, মিষ্টি ডালিম, খেজুর, আমলকী, নারকেল, আঙুর, কয়েতবেল, ফালসা, তরমুজ",
+      "কসেরু, পানিফল, শালুক",
+      "খই ও ছাতু, চিনি, আখের রস, মধু",
+      "ধনে ও মৌরি",
+      "ঠান্ডা জল; অম্লতায় ফুটিয়ে ঠান্ডা করা জল"
+     ],
+     "hi": [
+      "पुराना शालि और साठी चावल, जौ, गेहूँ",
+      "मूँग, मसूर, चना, अरहर",
+      "गाय और बकरी का दूध, घी, मक्खन",
+      "खीरा, पेठा, लौकी, परवल, करेला, ककोड़ा, केले का फूल, बथुआ, नीम-पत्र",
+      "सभी तिक्त पदार्थ",
+      "केला, कटहल, पका ताड़, मीठा अनार, खजूर, आँवला, नारियल, अंगूर, कैथ, फालसा, तरबूज",
+      "कसेरू, सिंघाड़ा, शालूक",
+      "लाजा और सत्तू, चीनी, गन्ने का रस, मधु",
+      "धनिया और सौंफ",
+      "ठंडा जल; अम्लता में उबालकर ठंडा किया जल"
+     ],
+     "en": [
+      "Old śāli and ṣaṣṭika rice, barley, wheat",
+      "Mung, masoor, chickpea, pigeon pea",
+      "Cow's and goat's milk, ghee, butter",
+      "Cucumber, ash gourd, bottle gourd, pointed gourd, bitter gourd, spiny gourd, banana flower, bathua, neem leaves",
+      "All bitter foods",
+      "Banana, jackfruit, ripe palm, sweet pomegranate, dates, āmalakī, coconut, grapes, wood-apple, phalsa, watermelon",
+      "Kaseru, water chestnut, water-lily root",
+      "Puffed rice and sattu, sugar, sugarcane juice, honey",
+      "Coriander and fennel",
+      "Cool water; in acidity, water boiled and cooled"
+     ]
+    },
+    {
+     "k": "conduct",
+     "src": [
+      "bhr 13.173-176",
+      "bhr 23.23"
+     ],
+     "bn": [
+      "ঠান্ডা জল ঢালা ও জলে অবগাহন",
+      "গায়ে শীতল প্রলেপ, চন্দন",
+      "ঠান্ডা হাওয়া ও জ্যোৎস্না",
+      "মনের মতো নানা কথা ও গল্প",
+      "ঠান্ডা ঘর, শীতল বাগান",
+      "পদ্ম-পাতার শয্যা, লিনেন বা রেশমের পোশাক",
+      "সরোবর, নদী, ঝরনা ও চাঁদের বর্ণনা শোনা",
+      "বৈদূর্য, মুক্তা ও মণি ধারণ"
+     ],
+     "hi": [
+      "ठंडे जल का सिंचन और अवगाहन",
+      "शरीर पर शीतल लेप, चन्दन",
+      "ठंडी हवा और चाँदनी",
+      "मन के अनुकूल बातें और कथाएँ",
+      "ठंडा कमरा, शीतल उपवन",
+      "कमल-पत्र की शय्या, क्षौम (लिनेन/रेशम) वस्त्र",
+      "सरोवर, नदी, झरने और चन्द्रमा का वर्णन सुनना",
+      "वैदूर्य, मोती और मणि धारण"
+     ],
+     "en": [
+      "Pouring cool water and cool baths",
+      "Cooling paste on the body, sandal",
+      "Cool breeze and moonlight",
+      "Pleasant talk and stories",
+      "A cool room, a cool garden",
+      "A bed of lotus leaves, linen or silk clothes",
+      "Hearing of lakes, rivers, waterfalls and the moon",
+      "Wearing cat's-eye (vaidūrya), pearl and gems"
+     ]
+    },
+    {
+     "k": "avoid",
+     "src": [
+      "bhr 13.177",
+      "bhr 56.155-156"
+     ],
+     "bn": [
+      "ব্যায়াম, বেশি পথ চলা, কড়া রোদ",
+      "উত্তেজনা, রাগ, চপলতা, বেগ চেপে রাখা",
+      "ঘাম ঝরানো, ধূমপান",
+      "কুলত্থ, গুড়, বেগুন, তিল, মাষকলাই, সরষে, দই",
+      "রসুন, শিম, পান, মদ",
+      "ঝাল, টক, নোনতা ও জ্বালাকর খাবার",
+      "নতুন শস্য, তেলে ভাজা, গুরুপাক খাবার, কাঁজি, বিরুদ্ধ খাদ্য",
+      "কুয়োর জল"
+     ],
+     "hi": [
+      "व्यायाम, अधिक चलना, तेज धूप",
+      "उत्तेजना, क्रोध, चपलता, वेग रोकना",
+      "पसीना निकालना, धूम्रपान",
+      "कुलथी, गुड़, बैंगन, तिल, उड़द, सरसों, दही",
+      "लहसुन, सेम, पान, मद्य",
+      "कटु, खट्टा, नमकीन और जलन करने वाले पदार्थ",
+      "नया अन्न, तेल में तला, गरिष्ठ भोजन, काँजी, विरुद्ध भोजन",
+      "कुएँ का जल"
+     ],
+     "en": [
+      "Exercise, long walks, hard sun",
+      "Agitation, anger, restlessness, holding back urges",
+      "Sweating, smoking",
+      "Horse-gram, jaggery, aubergine, sesame, urad, mustard, curd",
+      "Garlic, beans, betel, liquor",
+      "Pungent, sour, salty and burning foods",
+      "New grain, fried and heavy food, kāñjī, incompatible foods",
+      "Well water"
+     ]
+    }
+   ],
+   "omit": {
+    "bn": "শ্লোকে কয়েকটি পাখি ও হরিণের মাংস, এবং বমন-বিরেচন-নিরূহ বস্তির কথাও আছে; সেগুলি এখানে দেওয়া হয়নি।",
+    "hi": "श्लोक में कुछ पक्षियों और हिरण का मांस, तथा वमन-विरेचन-निरूह बस्ति भी हैं; वे यहाँ नहीं दिये गये।",
+    "en": "The verses also name some birds' and deer meat, and emesis, purging and enemas; these are not given here."
+   }
+  },
+  "kapha": {
+   "name": {
+    "bn": "কফ",
+    "hi": "कफ",
+    "en": "Kapha"
+   },
+   "groups": [
+    {
+     "k": "food",
+     "src": [
+      "bhr 39.63",
+      "bhr 39.65-67"
+     ],
+     "bn": [
+      "পুরোনো চাল, যব, কোদো, শ্যামা, কাঙনি, নীবার",
+      "মুগ, মসুর, ছোলা, অড়হর, কুলত্থ",
+      "মধু ও খই",
+      "ঝাল, তেতো ও কষা স্বাদ",
+      "ঘোল (তক্র)",
+      "পোড়ানো বেগুন, পাতাশাক",
+      "শুকনো আদা-গোলমরিচ-পিপুল, এলাচ, সরষের তেল",
+      "রুক্ষ (কম তেল-ঘি) খাবার",
+      "গরম জল; খাওয়ার আগে জল"
+     ],
+     "hi": [
+      "पुराना चावल, जौ, कोदो, साँवा, कँगनी, नीवार",
+      "मूँग, मसूर, चना, अरहर, कुलथी",
+      "मधु और लाजा",
+      "कटु, तिक्त और कसैला स्वाद",
+      "मट्ठा (तक्र)",
+      "भुना बैंगन, पत्तों का शाक",
+      "सोंठ-काली मिर्च-पीपल, इलायची, सरसों का तेल",
+      "रूखा (कम घी-तेल) भोजन",
+      "गरम जल; भोजन से पहले जल"
+     ],
+     "en": [
+      "Old rice, barley, kodo, sāmā, foxtail millet, wild rice",
+      "Mung, masoor, chickpea, pigeon pea, horse-gram",
+      "Honey and puffed rice",
+      "Pungent, bitter and astringent tastes",
+      "Buttermilk (takra)",
+      "Roasted aubergine, leafy greens",
+      "Dry ginger, black pepper, long pepper; cardamom; mustard oil",
+      "Dry (little ghee or oil) food",
+      "Hot water; water before meals"
+     ]
+    },
+    {
+     "k": "conduct",
+     "src": [
+      "bhr 39.64",
+      "bhr 39.67"
+     ],
+     "bn": [
+      "পরিশ্রম ও হাঁটা",
+      "রাতে কম ঘুম (জাগরণ)",
+      "মানসিক শ্রম",
+      "শুকনো গুঁড়ো দিয়ে গা ঘষা (উদ্বর্তন)",
+      "হালকা উপোস (লঙ্ঘন)",
+      "রোদ",
+      "অগুরুর প্রলেপ"
+     ],
+     "hi": [
+      "परिश्रम और चलना",
+      "रात में कम सोना (जागरण)",
+      "मानसिक श्रम",
+      "सूखे चूर्ण से उबटन (उद्वर्तन)",
+      "हल्का उपवास (लंघन)",
+      "धूप",
+      "अगुरु का लेप"
+     ],
+     "en": [
+      "Exertion and walking",
+      "Less sleep at night (keeping awake)",
+      "Mental work",
+      "Dry-powder rub (udvartana)",
+      "Light fasting (laṅghana)",
+      "Sunshine",
+      "Agaru paste"
+     ]
+    },
+    {
+     "k": "avoid",
+     "src": [
+      "bhr 39.68-70"
+     ],
+     "bn": [
+      "দিনে ঘুম ও আরাম-প্রিয়তা",
+      "পেট ভরে খাওয়া; খাওয়ার পরে জল",
+      "মিষ্টি, দুধ ও আখের খাবার",
+      "গম, মাষকলাই",
+      "মাছ-মাংস",
+      "বেশি তেল-ঘি",
+      "ঠান্ডা খাবার ও ঠান্ডা জিনিস",
+      "স্নান-বিলাস, ফুলের মালা ও সুগন্ধি"
+     ],
+     "hi": [
+      "दिन में सोना और आरामपसन्दी",
+      "भरपेट खाना; भोजन के बाद जल",
+      "मीठा, दूध और गन्ने के पदार्थ",
+      "गेहूँ, उड़द",
+      "मछली-मांस",
+      "अधिक घी-तेल",
+      "ठंडा भोजन और ठंडी वस्तुएँ",
+      "स्नान-विलास, माला और सुगन्ध"
+     ],
+     "en": [
+      "Day sleep and ease",
+      "Eating to the full; water after meals",
+      "Sweets, milk and sugarcane products",
+      "Wheat, urad",
+      "Fish and meat",
+      "Much ghee or oil",
+      "Cold food and cold things",
+      "Luxurious baths, garlands and perfume"
+     ]
+    }
+   ],
+   "omit": {
+    "bn": "শ্লোকে লেখন বস্তি, বমন-বিরেচন, গুগ্গুল, শিলাজতু, লৌহ, ত্রিফলা, মদ ও মাছের কথাও আছে — ওষুধ ও চিকিৎসা-প্রক্রিয়া বলে এখানে দেওয়া হয়নি।",
+    "hi": "श्लोक में लेखन बस्ति, वमन-विरेचन, गुग्गुलु, शिलाजीत, लौह, त्रिफला, मद्य और मछली भी हैं — औषध और चिकित्सा-प्रक्रिया होने से यहाँ नहीं दिये गये।",
+    "en": "The verses also name scraping enemas, emesis and purging, guggulu, śilājatu, iron, triphalā, liquor and a fish — medicines and procedures, not given here."
+   }
+  }
+ },
+ "care": {
+  "bn": "এগুলি আয়ুর্বেদ-গ্রন্থের আহার-আচরণের নির্দেশ, চিকিৎসা নয়। গ্রন্থে তালিকাগুলি নির্দিষ্ট রোগ-প্রসঙ্গে বলা; অ্যাপ সেগুলি দোষ অনুযায়ী সাজিয়েছে। শরীর খারাপ থাকলে, গর্ভাবস্থায়, শিশু বা বয়স্কের ক্ষেত্রে, বা কোনো ওষুধ চললে আগে চিকিৎসকের পরামর্শ নিন।",
+  "hi": "ये आयुर्वेद-ग्रन्थ के आहार-आचरण के निर्देश हैं, चिकित्सा नहीं। ग्रन्थ में ये सूचियाँ विशेष रोगों के प्रसंग में हैं; ऐप ने इन्हें दोष के अनुसार सजाया है। अस्वस्थ होने पर, गर्भावस्था में, बच्चे या वृद्ध के लिए, या कोई दवा चल रही हो तो पहले चिकित्सक से सलाह लें।",
+  "en": "These are the Āyurvedic text's directions on food and conduct, not treatment. The book gives the lists for particular disorders; the app arranges them by doṣa. If unwell, pregnant, for a child or an elder, or if taking medicine, ask a doctor first."
+ },
+ "_ctx": {
+  "vata": "vātavyādhi",
+  "pitta": "raktapitta, dāha, amlapitta",
+  "kapha": "medoroga"
+ },
+ "ritu": {
+  "_src": [
+   "ssp 2.39-43"
+  ],
+  "by_sun_rashi": [
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5
+  ],
+  "names": {
+   "bn": [
+    "গ্রীষ্ম",
+    "প্রাবৃট্",
+    "বর্ষা",
+    "শরৎ",
+    "হেমন্ত",
+    "বসন্ত"
+   ],
+   "hi": [
+    "ग्रीष्म",
+    "प्रावृट्",
+    "वर्षा",
+    "शरद्",
+    "हेमन्त",
+    "वसन्त"
+   ],
+   "en": [
+    "Grīṣma (summer)",
+    "Prāvṛṭ (early rains)",
+    "Varṣā (rains)",
+    "Śarad (autumn)",
+    "Hemanta (winter)",
+    "Vasanta (spring)"
+   ]
+  },
+  "caya": {
+   "vata": 0,
+   "pitta": 2,
+   "kapha": 4
+  },
+  "kopa": {
+   "vata": 1,
+   "pitta": 3,
+   "kapha": 5
+  },
+  "shama": {
+   "vata": 3,
+   "pitta": 5,
+   "kapha": 1
+  }
+ },
+ "prakopa": {
+  "_src": {
+   "vata": [
+    "ssp 2.46-47"
+   ],
+   "pitta": [
+    "ssp 2.48-49"
+   ],
+   "kapha": [
+    "ssp 2.49-50"
+   ],
+   "rule": [
+    "ssp 2.45"
+   ]
+  },
+  "vata": {
+   "bn": [
+    "হালকা, রুক্ষ ও অল্প আহার",
+    "খুব ঠান্ডা",
+    "অতিশ্রম",
+    "সন্ধ্যাবেলা",
+    "কামনা ও শোক",
+    "ভয়, দুশ্চিন্তা, রাত জাগা",
+    "আঘাত",
+    "জলে বেশি অবগাহন",
+    "খাবার হজম হয়ে যাওয়ার পরে (খালি পেটে)",
+    "ধাতুক্ষয়"
+   ],
+   "hi": [
+    "हल्का, रूखा और कम आहार",
+    "अधिक ठंड",
+    "अधिक श्रम",
+    "सन्ध्या का समय",
+    "काम और शोक",
+    "भय, चिन्ता, रात्रि-जागरण",
+    "चोट",
+    "जल में अधिक अवगाहन",
+    "भोजन पच जाने के बाद (खाली पेट)",
+    "धातु-क्षय"
+   ],
+   "en": [
+    "Light, dry and scanty food",
+    "Much cold",
+    "Overwork",
+    "Evening twilight",
+    "Desire and grief",
+    "Fear, worry, staying up at night",
+    "Injury",
+    "Long immersion in water",
+    "After the meal is digested (empty stomach)",
+    "Depletion of the tissues"
+   ]
+  },
+  "pitta": {
+   "bn": [
+    "জ্বালাকর, ঝাল, টক ও গরম খাবার",
+    "অতিরিক্ত গরম (রোদ, আগুন)",
+    "মধ্যাহ্ন",
+    "ক্ষুধা-তৃষ্ণা চেপে রাখা",
+    "মাঝরাতে, খাবার হজম হওয়ার সময়"
+   ],
+   "hi": [
+    "जलन करने वाले, कटु, खट्टे और गरम भोजन",
+    "अधिक गर्मी (धूप, आग)",
+    "दोपहर",
+    "भूख-प्यास रोकना",
+    "आधी रात, भोजन पचने के समय"
+   ],
+   "en": [
+    "Burning, pungent, sour and hot food",
+    "Too much heat (sun, fire)",
+    "Midday",
+    "Holding back hunger and thirst",
+    "Midnight, while food is digesting"
+   ]
+  },
+  "kapha": {
+   "bn": [
+    "মিষ্টি, স্নিগ্ধ ও ঠান্ডা খাবার",
+    "দিনে ঘুম",
+    "মন্দ অগ্নি (হজমশক্তি কম)",
+    "সকালবেলা",
+    "খাওয়ার ঠিক পরে",
+    "পরিশ্রম না করা"
+   ],
+   "hi": [
+    "मीठा, चिकना और ठंडा भोजन",
+    "दिन में सोना",
+    "मन्द अग्नि (पाचन कमज़ोर)",
+    "प्रातःकाल",
+    "भोजन के तुरन्त बाद",
+    "श्रम न करना"
+   ],
+   "en": [
+    "Sweet, unctuous and cold food",
+    "Day sleep",
+    "Weak digestion",
+    "Early morning",
+    "Right after eating",
+    "No exertion"
+   ]
+  }
+ },
+ "prakriti": {
+  "_src": [
+   "ssp 6.63-67"
+  ],
+  "traits": {
+   "vata": {
+    "bn": [
+     "চুল কম",
+     "রোগা গড়ন",
+     "শরীর শুষ্ক",
+     "বেশি কথা বলেন",
+     "মন চঞ্চল",
+     "স্বপ্নে আকাশে চলেন বা ওড়েন"
+    ],
+    "hi": [
+     "बाल कम",
+     "दुबला शरीर",
+     "शरीर रूखा",
+     "अधिक बोलते हैं",
+     "मन चंचल",
+     "सपने में आकाश में चलते/उड़ते हैं"
+    ],
+    "en": [
+     "Little hair",
+     "Thin build",
+     "Dry body",
+     "Talkative",
+     "Restless mind",
+     "In dreams, moves through the sky"
+    ]
+   },
+   "pitta": {
+    "bn": [
+     "অকালে চুল পাকা",
+     "বুদ্ধিমান",
+     "বেশি ঘাম হয়",
+     "রাগী",
+     "স্বপ্নে আলো বা জ্যোতিষ্ক দেখেন"
+    ],
+    "hi": [
+     "असमय बाल पकना",
+     "बुद्धिमान",
+     "अधिक पसीना",
+     "क्रोधी",
+     "सपने में ज्योति या तारे देखते हैं"
+    ],
+    "en": [
+     "Early grey hair",
+     "Intelligent",
+     "Sweats much",
+     "Quick to anger",
+     "In dreams, sees lights or stars"
+    ]
+   },
+   "kapha": {
+    "bn": [
+     "গভীর বুদ্ধি",
+     "ভারী গড়ন",
+     "চুল স্নিগ্ধ",
+     "খুব বলবান",
+     "স্বপ্নে জলাশয় দেখেন"
+    ],
+    "hi": [
+     "गम्भीर बुद्धि",
+     "भारी शरीर",
+     "चिकने बाल",
+     "अधिक बलवान",
+     "सपने में जलाशय देखते हैं"
+    ],
+    "en": [
+     "Deep intellect",
+     "Heavy build",
+     "Glossy hair",
+     "Very strong",
+     "In dreams, sees lakes and waters"
+    ]
+   }
+  }
+ },
+ "yoga": [
+  {
+   "dosha": [
+    "vata",
+    "kapha"
+   ],
+   "sa": "सप्तमुष्टिकयूषः",
+   "form": {
+    "bn": "যূষ (ঝোল)",
+    "hi": "यूष",
+    "en": "Soup (yūṣa)"
+   },
+   "what": {
+    "bn": "কুলত্থ, যব, কুল, মুগ, মুলো, পিপুলমূল, শুকনো আদা ও ধনে — সমান মুঠো করে জলে সেদ্ধ করা ঝোল।",
+    "hi": "कुलथी, जौ, बेर, मूँग, मूली, पिपलामूल, सोंठ और धनिया — बराबर मुट्ठी भर, जल में पकाया यूष।",
+    "en": "Horse-gram, barley, jujube, mung, radish, long-pepper root, dry ginger and coriander — a handful each, cooked into a soup."
+   },
+   "says": {
+    "bn": "শ্লোকে কফ ও বাত দূর করে বলা হয়েছে।",
+    "hi": "श्लोक में कफ और वात हरने वाला कहा है।",
+    "en": "The verse calls it a remover of kapha and vāta."
+   },
+   "src": [
+    "ssm 2.155-156"
+   ]
+  },
+  {
+   "dosha": [
+    "vata"
+   ],
+   "sa": "रसोनकल्कः",
+   "form": {
+    "bn": "কল্ক (বাটা)",
+    "hi": "कल्क",
+    "en": "Paste (kalka)"
+   },
+   "what": {
+    "bn": "খোসা ছাড়ানো রসুন বাটা, তিলের তেলে মিশিয়ে।",
+    "hi": "छिला हुआ लहसुन पीसकर, तिल के तेल में मिलाकर।",
+    "en": "Peeled garlic ground to a paste, mixed with sesame oil."
+   },
+   "says": {
+    "bn": "শ্লোকে বাতের রোগে বলা হয়েছে।",
+    "hi": "श्लोक में वात-रोगों में कहा है।",
+    "en": "The verse gives it for vāta disorders."
+   },
+   "src": [
+    "ssm 5.7"
+   ]
+  },
+  {
+   "dosha": [
+    "vata"
+   ],
+   "sa": "आर्द्रकस्वरसः",
+   "form": {
+    "bn": "স্বরস (রস)",
+    "hi": "स्वरस",
+    "en": "Fresh juice (svarasa)"
+   },
+   "what": {
+    "bn": "কাঁচা আদার রস, মধু মিশিয়ে।",
+    "hi": "अदरक का रस, मधु मिलाकर।",
+    "en": "Fresh ginger juice with honey."
+   },
+   "says": {
+    "bn": "শ্লোকে বাত দূর করে, এবং শ্বাস, কাশি, অরুচি ও সর্দিতে বলা হয়েছে।",
+    "hi": "श्लोक में वात हरने वाला, और श्वास, खाँसी, अरुचि व जुकाम में कहा है।",
+    "en": "The verse says it removes vāta, and gives it for breathlessness, cough, loss of taste and cold."
+   },
+   "src": [
+    "ssm 1.13"
+   ]
+  },
+  {
+   "dosha": [
+    "kapha"
+   ],
+   "sa": "उष्णोदकम्",
+   "form": {
+    "bn": "গরম জল",
+    "hi": "गरम जल",
+    "en": "Hot water"
+   },
+   "what": {
+    "bn": "রাতে গরম জল পান।",
+    "hi": "रात में गरम जल पीना।",
+    "en": "Drinking hot water at night."
+   },
+   "says": {
+    "bn": "শ্লোকে কফ, আম ও মেদ নাশক এবং অগ্নিদীপক বলা হয়েছে।",
+    "hi": "श्लोक में कफ, आम और मेद नाशक तथा अग्निदीपक कहा है।",
+    "en": "The verse calls it a remover of kapha, āma and fat, and a kindler of digestion."
+   },
+   "src": [
+    "ssm 2.160"
+   ]
+  },
+  {
+   "dosha": [
+    "kapha"
+   ],
+   "sa": "त्र्यूषणचूर्णम् (त्रिकटु)",
+   "form": {
+    "bn": "চূর্ণ",
+    "hi": "चूर्ण",
+    "en": "Powder (cūrṇa)"
+   },
+   "what": {
+    "bn": "পিপুল, গোলমরিচ ও শুকনো আদা — সমান ভাগে গুঁড়ো।",
+    "hi": "पीपल, काली मिर्च और सोंठ — बराबर भाग चूर्ण।",
+    "en": "Long pepper, black pepper and dry ginger, equal parts, powdered."
+   },
+   "says": {
+    "bn": "শ্লোকে অগ্নিদীপক, কফ ও মেদ নাশক বলা হয়েছে।",
+    "hi": "श्लोक में अग्निदीपक, कफ और मेद नाशक कहा है।",
+    "en": "The verse calls it a kindler of digestion and a remover of kapha and fat."
+   },
+   "src": [
+    "ssm 6.12-13"
+   ]
+  },
+  {
+   "dosha": [
+    "kapha",
+    "pitta"
+   ],
+   "sa": "यवमण्डः (वाट्यमण्डः)",
+   "form": {
+    "bn": "মণ্ড (মাড়)",
+    "hi": "मण्ड",
+    "en": "Thin gruel (maṇḍa)"
+   },
+   "what": {
+    "bn": "ভালো করে কুটে ভাজা যবের মাড়।",
+    "hi": "अच्छी तरह कूटकर भुने जौ का मण्ड।",
+    "en": "Thin gruel of well-pounded, roasted barley."
+   },
+   "says": {
+    "bn": "শ্লোকে কফ ও পিত্ত দূর করে এবং কণ্ঠের হিতকর বলা হয়েছে।",
+    "hi": "श्लोक में कफ और पित्त हरने वाला तथा कण्ठ के लिए हितकर कहा है।",
+    "en": "The verse calls it a remover of kapha and pitta, good for the throat."
+   },
+   "src": [
+    "ssm 2.173"
+   ]
+  },
+  {
+   "dosha": [
+    "kapha",
+    "pitta"
+   ],
+   "sa": "लाजमण्डः",
+   "form": {
+    "bn": "মণ্ড (মাড়)",
+    "hi": "मण्ड",
+    "en": "Thin gruel (maṇḍa)"
+   },
+   "what": {
+    "bn": "খই বা ভাজা চালের মাড়।",
+    "hi": "लाजा या भुने चावल का मण्ड।",
+    "en": "Thin gruel of puffed or roasted rice."
+   },
+   "says": {
+    "bn": "শ্লোকে কফ ও পিত্ত দূর করে এবং তৃষ্ণা দূর করে বলা হয়েছে।",
+    "hi": "श्लोक में कफ और पित्त हरने वाला तथा प्यास बुझाने वाला कहा है।",
+    "en": "The verse calls it a remover of kapha and pitta, and of thirst."
+   },
+   "src": [
+    "ssm 2.174"
+   ]
+  },
+  {
+   "dosha": [
+    "kapha",
+    "pitta"
+   ],
+   "sa": "वासकस्वरसः",
+   "form": {
+    "bn": "স্বরস (রস)",
+    "hi": "स्वरस",
+    "en": "Fresh juice (svarasa)"
+   },
+   "what": {
+    "bn": "বাসক পাতার রস, মধু মিশিয়ে।",
+    "hi": "वासा (अडूसा) के पत्तों का रस, मधु मिलाकर।",
+    "en": "Juice of vāsaka (Malabar nut) leaves with honey."
+   },
+   "says": {
+    "bn": "শ্লোকে কফ ও পিত্ত নাশক, এবং কাশিতে বলা হয়েছে।",
+    "hi": "श्लोक में कफ और पित्त नाशक, तथा खाँसी में कहा है।",
+    "en": "The verse calls it a remover of kapha and pitta, and gives it for cough."
+   },
+   "src": [
+    "ssm 1.8"
+   ]
+  },
+  {
+   "dosha": [
+    "kapha",
+    "pitta"
+   ],
+   "sa": "निम्बपत्रकल्कः",
+   "form": {
+    "bn": "কল্ক (বাটা)",
+    "hi": "कल्क",
+    "en": "Paste (kalka)"
+   },
+   "what": {
+    "bn": "নিমপাতা বাটা, খাওয়ার জন্য।",
+    "hi": "नीम के पत्तों का कल्क, खाने के लिए।",
+    "en": "Ground neem leaves, taken internally."
+   },
+   "says": {
+    "bn": "শ্লোকে খেলে পিত্ত, কফ ও কৃমি দূর করে বলা হয়েছে।",
+    "hi": "श्लोक में खाने से पित्त, कफ और कृमि दूर करने वाला कहा है।",
+    "en": "The verse says, taken by mouth, it removes pitta, kapha and worms."
+   },
+   "src": [
+    "ssm 5.5"
+   ]
+  },
+  {
+   "dosha": [
+    "pitta"
+   ],
+   "sa": "शतावरीस्वरसः",
+   "form": {
+    "bn": "স্বরস (রস)",
+    "hi": "स्वरस",
+    "en": "Fresh juice (svarasa)"
+   },
+   "what": {
+    "bn": "শতমূলীর রস, মধু মিশিয়ে।",
+    "hi": "शतावरी का रस, मधु मिलाकर।",
+    "en": "Juice of śatāvarī with honey."
+   },
+   "says": {
+    "bn": "শ্লোকে পিত্তজ শূল দূর করে বলা হয়েছে।",
+    "hi": "श्लोक में पित्तज शूल हरने वाला कहा है।",
+    "en": "The verse gives it for pain from pitta."
+   },
+   "src": [
+    "ssm 1.15"
+   ]
+  },
+  {
+   "dosha": [
+    "pitta",
+    "vata"
+   ],
+   "sa": "नीलोत्पलादिहिमः",
+   "form": {
+    "bn": "হিম (ঠান্ডা ভিজানো জল)",
+    "hi": "हिम (शीत कषाय)",
+    "en": "Cold infusion (hima)"
+   },
+   "what": {
+    "bn": "নীলপদ্ম, বলা, আঙুর, মহুয়া, যষ্টিমধু, বেনার মূল, পদ্মক, গাম্ভারী ও ফালসা — রাতভর জলে ভিজিয়ে রাখা জল।",
+    "hi": "नीलकमल, बला, मुनक्का, महुआ, मुलेठी, खस, पद्मक, गम्भारी और फालसा — रात भर जल में भिगोकर।",
+    "en": "Blue lotus, balā, grapes, mahua, liquorice, vetiver, padmaka, gambhārī and phalsa, steeped overnight in water."
+   },
+   "says": {
+    "bn": "শ্লোকে বাত-পিত্তজ জ্বর এবং তৃষ্ণা, বমিভাব ও মাথা ঘোরায় বলা হয়েছে।",
+    "hi": "श्लोक में वात-पित्तज ज्वर तथा प्यास, वमन और भ्रम में कहा है।",
+    "en": "The verse gives it for vāta-pitta fever, thirst, nausea and giddiness."
+   },
+   "src": [
+    "ssm 4.4-5"
+   ]
+  }
+ ],
+ "yoga_note": {
+  "bn": "এগুলি শার্ঙ্গধরসংহিতার (মধ্যমখণ্ড) সরল যোগ — রান্নাঘরের বা সহজলভ্য উদ্ভিজ্জ দ্রব্য। ওষুধ হিসেবে নিয়মিত খাওয়ার আগে বৈদ্যের পরামর্শ নিন; মাত্রা ও কতদিন — বৈদ্য ঠিক করবেন। গর্ভাবস্থায়, শিশুর ক্ষেত্রে, মধুমেহ (মধু, গুড়) বা কোনো ওষুধ চললে বিশেষ সাবধান।",
+  "hi": "ये शार्ङ्गधरसंहिता (मध्यमखण्ड) के सरल योग हैं — रसोई के या सुलभ वनस्पति-द्रव्य। औषध के रूप में नियमित लेने से पहले वैद्य की सलाह लें; मात्रा और अवधि वैद्य तय करेंगे। गर्भावस्था, बच्चों, मधुमेह (मधु, गुड़) या कोई दवा चल रही हो तो विशेष सावधानी।",
+  "en": "These are simple preparations from the Śārṅgadhara-saṃhitā (Madhyamakhaṇḍa), of kitchen or easily found plants. Before taking them regularly as medicine, ask a vaidya, who will set the dose and the length of use. Take special care in pregnancy, for children, with diabetes (honey, jaggery) or if on any medicine."
+ }
+}

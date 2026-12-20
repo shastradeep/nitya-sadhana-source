@@ -1,0 +1,62 @@
+# Builds the Play upload (AAB, target API 36) and an installable APK.
+# Repository secrets needed (Settings → Secrets and variables → Actions):
+#   UPLOAD_KEYSTORE_BASE64   base64 of the upload keystore (.jks)
+#   UPLOAD_STORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD
+name: android
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Tests (engine, rules, daily tasks in three languages)
+        run: |
+          node tests/test_engine.js
+          node tests/test_rules.js
+          node tests/test_sadhana.js
+          node tests/test_v122.js
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - name: Web assets
+        run: sh tools/build_www.sh
+      - name: Upload key (only if the secrets are set)
+        env:
+          KS_B64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"; fi
+      - name: Build AAB and APK
+        working-directory: android
+        env:
+          UPLOAD_KEYSTORE: ${{ runner.temp }}/upload.jks
+          UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace bundleRelease assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log"; exit ${PIPESTATUS[0]}
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nitya-sadhana
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
+      - name: Publish the result to the 'builds' branch (AAB, APK, info)
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"; cp "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/out/" 2>/dev/null || true
+          find android/app/build/outputs -name '*.aab' -exec cp {} "$RUNNER_TEMP/out/" \; 2>/dev/null || true
+          find android/app/build/outputs -name '*.apk' -exec cp {} "$RUNNER_TEMP/out/" \; 2>/dev/null || true
+          printf 'commit=%s\nrun=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_NUMBER" > "$RUNNER_TEMP/out/info.txt"; date -u >> "$RUNNER_TEMP/out/info.txt"
+          cd "$RUNNER_TEMP/out" && git init -q -b builds && git config user.name build-bot && git config user.email build-bot@users.noreply.github.com
+          git add -A && git commit -q -m "build $GITHUB_RUN_NUMBER" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds:builds
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"

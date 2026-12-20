@@ -1,0 +1,344 @@
+// v1.22 screens: the vrata calendar, ranks and trophies, the pañjikā option in Settings, the gem page's opening summary.
+(() => {
+  'use strict';
+  const A = window.App, { routes, store, esc, t, bnNum, settings, todayKey, pkey, active, boot, chartOf, jdNow, page, RN, NKN, VN, GN, addDays, dayDiff } = A;
+  const LANG = () => A.l0();
+  const view = document.getElementById('view');
+  window.PANJIKA = settings().panjika || 'drik';
+  const pad = n => String(n).padStart(2, '0');
+
+  // ---------------- words ----------------
+  const W = {
+    bn: { menu: { vrata: 'ব্রত ও পূজা', rank: 'র‍্যাঙ্ক ও ট্রফি' },
+      pj: { h: 'পঞ্জিকা-মত', drik: 'দৃক্‌সিদ্ধ — আধুনিক গণনা (ডিফল্ট)', vishuddha: 'বিশুদ্ধসিদ্ধান্ত — দৃক্‌-গণিত, বাংলার রীতি', gupta: 'গুপ্তপ্রেস — সূর্যসিদ্ধান্ত মতে', vaishnava: 'বৈষ্ণব (গৌড়ীয়) — হরিভক্তিবিলাস মতে',
+        short: { drik: 'দৃক্‌সিদ্ধ', vishuddha: 'বিশুদ্ধসিদ্ধান্ত', gupta: 'গুপ্তপ্রেস', vaishnava: 'বৈষ্ণব' },
+        vnote: 'বৈষ্ণব মতে গণনা আধুনিক (দৃক্‌), কিন্তু একাদশী হরিভক্তিবিলাসের নিয়মে: অরুণোদয়ে (সূর্যোদয়ের ৯৬ মিনিট আগে) দশমী থাকলে সেই একাদশী "বিদ্ধা", উপবাস পরের দিন। মাসের নাম বিষ্ণুর নামে (বিষ্ণু, মধুসূদন … গোবিন্দ), পূর্ণিমায় মাস শেষ; বছর গৌরাব্দ। মহাদ্বাদশীর বিশেষ নিয়মগুলি অ্যাপে ধরা হয়নি — সেগুলির জন্য মঠ বা মন্দিরের পঞ্জিকা দেখুন।',
+        note: 'তিথি, নক্ষত্র, যোগ, করণ, মাস, সংক্রান্তি, ব্রতের দিন ও মুহূর্ত এই মত অনুযায়ী হিসাব হয়; জন্মকুণ্ডলী সব সময় আধুনিক গণনায়। দৃক্‌সিদ্ধ ও বিশুদ্ধসিদ্ধান্ত দুটিই আধুনিক জ্যোতির্বিজ্ঞানের গণনা, তাই তিথির সময় একই থাকে; বিশুদ্ধসিদ্ধান্তে বাংলা তারিখ ও বাংলার রীতি সামনে থাকে। গুপ্তপ্রেস সূর্যসিদ্ধান্তের সূত্রে গণনা করে — তিথি-নক্ষত্রের সময় কয়েক ঘণ্টা আগে-পরে হয়, কখনো ব্রতের দিনও এক দিন সরে যায়। অ্যাপের গুপ্তপ্রেস-গণনা সূর্যসিদ্ধান্তের মূল সূত্রে করা, তাই ছাপা পঞ্জিকার সঙ্গে কয়েক মিনিট তফাত থাকতে পারে।' },
+      rk: { h: 'র‍্যাঙ্ক ও ট্রফি', on: 'সাধনার অভ্যাসের র‍্যাঙ্ক ও ট্রফি দেখান', title: 'সাধনার ধাপ', pts: '{n} পুণ্যাঙ্ক', next: 'পরের ধাপ {r} — আর {n}', top: 'সর্বোচ্চ ধাপে পৌঁছেছেন', ladder: 'ধাপের সিঁড়ি', trophies: 'ট্রফি', locked: 'এখনো খোলেনি',
+        how: 'কীভাবে এগোবেন', howT: 'আজকের সাধনার প্রতিটি কাজে টিক দিলে ১০, প্রতি ৯ বার জপে ১ (এক মালায় ১২), স্তোত্রপাঠে আরও ৫ পুণ্যাঙ্ক। টানা ৭, ২১, ৪০ ও ১০৮ দিন সাধনা করলে বাড়তি পুণ্যাঙ্ক। এটি কেবল নিজের অভ্যাসের হিসাব — কারও ভক্তির মাপ নয়। সব তথ্য এই ফোনেই থাকে।',
+        streak: 'টানা {n} দিন', share: 'ব্যাজ শেয়ার করুন', up: 'নতুন ধাপ খুলেছে!', saveImg: 'ছবিটি চেপে ধরে রাখুন — সেভ বা শেয়ার করা যাবে।', off: 'র‍্যাঙ্ক বন্ধ আছে — সেটিংস থেকে চালু করতে পারেন।', today: 'আজ {n}' } },
+    hi: { menu: { vrata: 'व्रत और पूजा', rank: 'रैंक और ट्रॉफ़ी' },
+      pj: { h: 'पञ्चाङ्ग-मत', drik: 'दृक्-सिद्ध — आधुनिक गणना (डिफ़ॉल्ट)', vishuddha: 'विशुद्धसिद्धान्त — दृक्-गणित, बंगाल की रीति', gupta: 'गुप्तप्रेस — सूर्यसिद्धान्त के अनुसार', vaishnava: 'वैष्णव (गौड़ीय) — हरिभक्तिविलास के अनुसार',
+        short: { drik: 'दृक्-सिद्ध', vishuddha: 'विशुद्धसिद्धान्त', gupta: 'गुप्तप्रेस', vaishnava: 'वैष्णव' },
+        vnote: 'वैष्णव मत में गणना आधुनिक (दृक्) है, पर एकादशी हरिभक्तिविलास के नियम से: अरुणोदय (सूर्योदय से ९६ मिनट पहले) में दशमी हो तो वह एकादशी "विद्धा" है, उपवास अगले दिन। मासों के नाम विष्णु के नामों पर (विष्णु, मधुसूदन … गोविन्द), पूर्णिमा पर मास समाप्त; वर्ष गौराब्द। महाद्वादशी के विशेष नियम ऐप में नहीं हैं — उनके लिए मठ या मन्दिर का पञ्चाङ्ग देखें।',
+        note: 'तिथि, नक्षत्र, योग, करण, मास, संक्रान्ति, व्रत के दिन और मुहूर्त इसी मत से गिने जाते हैं; जन्मकुण्डली सदा आधुनिक गणना से। दृक्-सिद्ध और विशुद्धसिद्धान्त दोनों आधुनिक खगोल-गणना हैं, इसलिए तिथि का समय एक ही रहता है; विशुद्धसिद्धान्त में बांग्ला तिथि और बंगाल की रीति सामने रहती है। गुप्तप्रेस सूर्यसिद्धान्त के सूत्रों से गणना करता है — तिथि-नक्षत्र का समय कुछ घण्टे आगे-पीछे होता है, कभी व्रत का दिन भी एक दिन खिसकता है। ऐप की गुप्तप्रेस-गणना सूर्यसिद्धान्त के मूल सूत्रों से है, इसलिए छपे पञ्चाङ्ग से कुछ मिनट का अन्तर हो सकता है।' },
+      rk: { h: 'रैंक और ट्रॉफ़ी', on: 'साधना के अभ्यास की रैंक और ट्रॉफ़ी दिखाएँ', title: 'साधना की सीढ़ी', pts: '{n} पुण्यांक', next: 'अगली सीढ़ी {r} — और {n}', top: 'सर्वोच्च सीढ़ी पर पहुँच गए', ladder: 'सीढ़ियाँ', trophies: 'ट्रॉफ़ी', locked: 'अभी नहीं खुली',
+        how: 'कैसे आगे बढ़ें', howT: 'आज की साधना के हर कार्य पर टिक करने से १०, हर ९ जप पर १ (एक माला पर १२), स्तोत्रपाठ पर और ५ पुण्यांक। लगातार ७, २१, ४० और १०८ दिन साधना पर अतिरिक्त पुण्यांक। यह केवल अपने अभ्यास का हिसाब है — किसी की भक्ति का माप नहीं। सारी जानकारी इसी फ़ोन में रहती है।',
+        streak: 'लगातार {n} दिन', share: 'बैज साझा करें', up: 'नई सीढ़ी खुली!', saveImg: 'चित्र को दबाकर रखें — सहेज या साझा कर सकते हैं।', off: 'रैंक बन्द है — सेटिंग्स से चालू कर सकते हैं।', today: 'आज {n}' } },
+    en: { menu: { vrata: 'Vratas & pūjās', rank: 'Rank & trophies' },
+      pj: { h: 'Pañjikā (almanac)', drik: 'Dṛk-siddha — modern computation (default)', vishuddha: 'Viśuddhasiddhānta — dṛk computation, Bengal\'s customs', gupta: 'Guptapress — by the Sūryasiddhānta', vaishnava: 'Vaiṣṇava (Gauḍīya) — by the Hari-bhakti-vilāsa',
+        short: { drik: 'Dṛk-siddha', vishuddha: 'Viśuddhasiddhānta', gupta: 'Guptapress', vaishnava: 'Vaiṣṇava' },
+        vnote: 'The Vaiṣṇava option computes in the modern (dṛk) way, but ekādaśī follows the Hari-bhakti-vilāsa: if daśamī is present at aruṇodaya (96 minutes before sunrise) that ekādaśī is "viddha" and the fast moves to the next day. Months bear Viṣṇu\'s names (Viṣṇu, Madhusūdana … Govinda) and end at the full moon; years are Gaurābda. The special mahādvādaśī rules are not applied — for those, see your maṭha\'s or temple\'s calendar.',
+        note: 'Tithi, nakṣatra, yoga, karaṇa, month, saṃkrānti, vrata days and muhūrtas follow this choice; the birth chart always uses modern computation. Dṛk-siddha and Viśuddhasiddhānta are both modern astronomy, so tithi times agree; Viśuddhasiddhānta puts the Bengali date and Bengal\'s customs in front. Guptapress computes from the Sūryasiddhānta — tithi and nakṣatra times shift by some hours, and a vrata day now and then moves by a day. The app\'s Guptapress figures come from the Sūryasiddhānta\'s own formulas, so they may differ from the printed almanac by a few minutes.' },
+      rk: { h: 'Rank & trophies', on: 'Show ranks and trophies for the sādhanā habit', title: 'Steps of sādhanā', pts: '{n} puṇya points', next: 'Next: {r} — {n} to go', top: 'You have reached the highest step', ladder: 'The ladder', trophies: 'Trophies', locked: 'Not yet opened',
+        how: 'How to rise', howT: 'Each task ticked in today\'s sādhanā gives 10, every 9 japa give 1 (12 a mālā), a stotra reading 5 more. Keeping sādhanā 7, 21, 40 and 108 days running adds a bonus. It counts only your own habit — never anyone\'s devotion. Everything stays on this phone.',
+        streak: '{n} days running', share: 'Share the badge', up: 'A new step opened!', saveImg: 'Press and hold the picture to save or share it.', off: 'Ranks are off — turn them on in Settings.', today: 'today {n}' } },
+  };
+  const Z = () => W[LANG()] || W.bn;
+  window.V122L = { vrata: () => Z().menu.vrata, rank: () => Z().menu.rank };
+
+  // ---------------- Settings: pañjikā and ranks ----------------
+  window.PANJIKA_SETTINGS = (s, radio) => { const z = Z(), cur = s.panjika || 'drik';
+    return `<h2>${z.pj.h}</h2>${['drik', 'vishuddha', 'gupta', 'vaishnava'].map(k => radio('panjika', k, z.pj[k], cur === k)).join('')}<p class="small muted">${z.pj.note}</p><p class="small muted">${z.pj.vnote}</p>
+      <h2>${z.rk.h}</h2><label><input type="checkbox" name="rank" ${s.rank !== false ? 'checked' : ''} style="display:inline;width:auto"> ${z.rk.on}</label>`; };
+  window.RANK_OFF = () => settings().rank === false;
+
+  // ---------------- pictures ----------------
+  const MOTIF = {
+    crown: '<circle cx="32" cy="34" r="22" opacity=".35"/><path d="M14 44h36l4-22-11 9-11-15-11 15-11-9z"/><circle cx="32" cy="14" r="2.5"/><path d="M14 50h36"/>',
+    flag: '<path d="M20 58V6"/><path d="M20 8l28 8-28 10z"/><path d="M12 58h16"/>',
+    kalasha: '<path d="M20 30h24c0 14-4 22-12 22s-12-8-12-22z"/><path d="M24 30q8-4 16 0"/><ellipse cx="32" cy="22" rx="7" ry="6"/><path d="M25 24l-9-6M39 24l9-6M28 18l-6-10M36 18l6-10"/><path d="M22 56h20"/>',
+    pillar: '<rect x="24" y="18" width="16" height="34"/><path d="M19 18h26M19 52h26M29 18v34M35 18v34"/><path d="M32 4v8M18 8l5 7M46 8l-5 7M10 18l7 3M54 18l-7 3"/>',
+    tree: '<path d="M32 58V30"/><path d="M32 42q-10-2-15 6M32 38q10-2 15 6"/><circle cx="32" cy="20" r="13"/><circle cx="19" cy="27" r="9"/><circle cx="45" cy="27" r="9"/><path d="M17 36v16M47 36v16"/>',
+    river: '<path d="M32 4c-7 10 7 16 0 28"/><path d="M6 42q6-5 13 0t13 0 13 0 13 0M6 50q6-5 13 0t13 0 13 0 13 0M6 58q6-5 13 0t13 0 13 0 13 0"/>',
+    tulasi: '<path d="M20 42h24l-3 15H23z"/><path d="M32 42V12"/><path d="M32 32q-11-1-13-10q11 0 13 10M32 26q11-1 13-10q-11 0-13 10M32 19q-7-4-7-11q7 2 7 11"/>',
+    chariot: '<circle cx="21" cy="48" r="9"/><circle cx="21" cy="48" r="2"/><path d="M21 39v18M12 48h18"/><circle cx="45" cy="48" r="9"/><circle cx="45" cy="48" r="2"/><path d="M45 39v18M36 48h18"/><path d="M12 38h42v-10H12z"/><path d="M16 28l17-18 17 18"/><path d="M33 10V4l7 3-7 3"/>',
+    book: '<rect x="8" y="28" width="48" height="9" rx="4.5"/><rect x="8" y="40" width="48" height="9" rx="4.5"/><path d="M32 28v21"/><path d="M32 8q-6 8 0 13q6-5 0-13z"/><path d="M26 24h12"/>',
+    swing: '<path d="M8 8h48"/><path d="M18 8v32M46 8v32"/><path d="M13 40h38l-4 8H17z"/><circle cx="27" cy="33" r="3.5"/><circle cx="37" cy="33" r="3.5"/><path d="M8 58q24-6 48 0"/>',
+    flute: '<path d="M8 52L52 22" stroke-width="3.6"/><circle cx="19" cy="44.5" r="1.3"/><circle cx="26" cy="39.8" r="1.3"/><circle cx="33" cy="35" r="1.3"/><path d="M42 6q14 4 10 22q-12-6-10-22z"/><circle cx="47" cy="16" r="3.2"/><circle cx="47" cy="16" r="1.2"/>',
+    modak: '<path d="M10 54h44"/><path d="M14 54c0-9 4-13 9-15l1-4 1 4c5 2 9 6 9 15"/><path d="M30 54c0-9 4-13 9-15l1-4 1 4c5 2 9 6 9 15"/><path d="M22 36c0-9 4-13 9-15l1-5 1 5c5 2 9 6 9 15"/>',
+    tarpan: '<path d="M10 22h24c0 12-4 18-12 18s-12-6-12-18z"/><path d="M34 26l10 4"/><path d="M46 31c2 8 2 16 0 25M42 33c1 8 1 14-1 23"/><path d="M6 58h52"/><path d="M22 22c0-6 3-10 0-14"/>',
+    durga: '<path d="M32 56c-10-6-15-14-13-23 7 2 11 9 13 23z M32 56c10-6 15-14 13-23-7 2-11 9-13 23z M32 56c-5-10-5-21 0-29 5 8 5 19 0 29z"/><path d="M18 15q14-11 28 0q-14 11-28 0z"/><circle cx="32" cy="15" r="3.4"/>',
+    lotus: '<path d="M32 50c-12-4-19-12-19-21 9 0 15 7 19 21z M32 50c12-4 19-12 19-21-9 0-15 7-19 21z M32 50c-5-10-5-22 0-32 5 10 5 22 0 32z"/><path d="M12 55h40"/><circle cx="20" cy="10" r="3"/><circle cx="44" cy="10" r="3"/><circle cx="32" cy="6" r="3"/>',
+    lamp: '<path d="M10 40q22 16 44 0z"/><path d="M50 38l9-5"/><path d="M32 36c-7-8-2-16 0-27 2 11 7 19 0 27z"/><path d="M20 56h24"/>',
+    veena: '<circle cx="14" cy="47" r="10"/><circle cx="14" cy="47" r="4"/><circle cx="50" cy="14" r="6"/><path d="M21 40L45 18M18 37L42 15M24 43L48 21"/><path d="M27 31l4 4M32 27l4 4M37 22l4 4"/><path d="M54 8l4-4"/>',
+    linga: '<ellipse cx="32" cy="47" rx="22" ry="6"/><path d="M54 47l7 2"/><path d="M22 47V29a10 10 0 0 1 20 0v18"/><path d="M26 31h12M26 35h12M26 39h12"/><path d="M32 17q-8-5-8-12q8 2 8 12zM32 17q8-5 8-12q-8 2-8 12zM32 17V5"/>',
+    colors: '<circle cx="22" cy="24" r="9" fill="rgba(255,61,110,.45)"/><circle cx="42" cy="24" r="9" fill="rgba(255,207,107,.45)"/><circle cx="32" cy="40" r="9" fill="rgba(126,246,255,.4)"/><circle cx="13" cy="50" r="3" fill="rgba(183,140,255,.6)"/><circle cx="52" cy="48" r="4" fill="rgba(157,255,176,.5)"/><circle cx="45" cy="58" r="2"/>',
+    fullmoon: '<circle cx="32" cy="28" r="19" fill="rgba(255,255,255,.22)"/><circle cx="26" cy="23" r="3"/><circle cx="37" cy="32" r="2.4"/><path d="M6 56q26-9 52 0"/>',
+    newmoon: '<circle cx="32" cy="28" r="19" stroke-dasharray="3 4"/><path d="M18 56q14 6 28 0"/><path d="M32 52c-4-4-1-8 0-12 1 4 4 8 0 12z"/>',
+    conch: '<path d="M18 52c-6-16 4-34 22-38 10-2 16 5 14 12-2 9-12 10-17 7 7 0 10-5 7-9-5-5-17 2-19 12-1 9 2 14 5 17z"/><path d="M18 52l-5 5M23 54q14 0 21-9"/>',
+    hill: '<path d="M4 56l18-30 8 10 10-18 20 38z"/><path d="M36 10v8M30 12h12"/><path d="M14 46q8-4 12 2M38 44q8-4 12 2"/>',
+    sun: '<circle cx="32" cy="34" r="9"/><path d="M32 18v-6M32 56v-6M16 34h-6M54 34h-6M21 23l-4-4M43 23l4-4M21 45l-4 4M43 45l4 4"/><path d="M4 58q28-34 56 0" stroke-dasharray="2 3"/>',
+  };
+  const motif = (k, size = 64) => `<svg class="vimg" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ef6ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#ffcf6b"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="rgba(255,255,255,.05)" stroke="rgba(255,207,107,.35)" stroke-width=".8"/><g transform="translate(6 6) scale(.8125)" fill="none" stroke="url(#vg)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${MOTIF[k] || MOTIF.lotus}</g></svg>`;
+
+  // ---------------- the vrata calendar ----------------
+  const BMONTH = { bn: ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'],
+    hi: ['वैशाख', 'ज्येष्ठ', 'आषाढ़', 'श्रावण', 'भाद्र', 'आश्विन', 'कार्तिक', 'अग्रहायण', 'पौष', 'माघ', 'फाल्गुन', 'चैत्र'],
+    en: ['Baiśākh', 'Jyaiṣṭha', 'Āṣāṛh', 'Śrābaṇ', 'Bhādra', 'Āśvin', 'Kārtik', 'Agrahāyaṇ', 'Pauṣ', 'Māgh', 'Phālgun', 'Caitra'] };
+  const LMONTH = { bn: ['চৈত্র', 'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন'],
+    hi: ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ़', 'श्रावण', 'भाद्रपद', 'आश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'],
+    en: ['Caitra', 'Vaiśākha', 'Jyeṣṭha', 'Āṣāḍha', 'Śrāvaṇa', 'Bhādrapada', 'Āśvina', 'Kārttika', 'Mārgaśīrṣa', 'Pauṣa', 'Māgha', 'Phālguna'] };
+  const VMONTH = { bn: ['বিষ্ণু', 'মধুসূদন', 'ত্রিবিক্রম', 'বামন', 'শ্রীধর', 'হৃষীকেশ', 'পদ্মনাভ', 'দামোদর', 'কেশব', 'নারায়ণ', 'মাধব', 'গোবিন্দ'],
+    hi: ['विष्णु', 'मधुसूदन', 'त्रिविक्रम', 'वामन', 'श्रीधर', 'हृषीकेश', 'पद्मनाभ', 'दामोदर', 'केशव', 'नारायण', 'माधव', 'गोविन्द'],
+    en: ['Viṣṇu', 'Madhusūdana', 'Trivikrama', 'Vāmana', 'Śrīdhara', 'Hṛṣīkeśa', 'Padmanābha', 'Dāmodara', 'Keśava', 'Nārāyaṇa', 'Mādhava', 'Govinda'] };
+  const VREN = { bn: { dol: 'গৌরপূর্ণিমা (দোলযাত্রা)', jhulan: 'ঝুলন পূর্ণিমা — বলরাম পূর্ণিমা' }, hi: { dol: 'गौर पूर्णिमा (दोलयात्रा)', jhulan: 'झूलन पूर्णिमा — बलराम पूर्णिमा' }, en: { dol: 'Gaura Pūrṇimā (Dol Yātrā)', jhulan: 'Jhūlan Pūrṇimā — Balarāma Pūrṇimā' } };
+  const ADH = { bn: ' (অধিমাস)', hi: ' (अधिमास)', en: ' (adhika)' };
+  const gauraStr = (ch, jd, place, off) => { const g = Vrata.gaura(ch, jd, place, off), l = LANG(), mo = VMONTH[l][g.month] + (g.adhika ? ADH[l] : '');
+    return l === 'en' ? `${mo} month, Gaurābda ${g.year}` : l === 'hi' ? `${mo} मास, गौराब्द ${bnNum(String(g.year))}` : `${mo} মাস, গৌরাব্দ ${bnNum(String(g.year))}`; };
+  const PAKSHA = { bn: { s: 'শুক্লা', k: 'কৃষ্ণা' }, hi: { s: 'शुक्ल', k: 'कृष्ण' }, en: { s: 'śukla', k: 'kṛṣṇa' } };
+  const VT = () => window.VRATA_TEXT[LANG()] || window.VRATA_TEXT.bn;
+  const banglaStr = (ch, jd, off) => { const b = Panchanga.bangla(ch, jd, off), l = LANG();
+    return l === 'en' ? `${b.day} ${BMONTH.en[b.month]} ${b.year} BS` : bnNum(`${b.day}`) + ' ' + BMONTH[l][b.month] + ' ' + bnNum(`${b.year}`) + (l === 'bn' ? ' বঙ্গাব্দ' : ' बंगाब्द'); };
+  const nameOf = (x, ch) => { const v = VT(), l = LANG();
+    if (x.k === 'sankranti') { const sk = v.sk;
+      if (sk.bySign) return sk.special[x.sign] || sk.name.replace('{s}', RN(x.sign));
+      return sk.special[x.ends] || sk.name.replace('{m}', BMONTH.bn[x.ends]); }
+    const base = window.PANJIKA === 'vaishnava' && VREN[l][x.k] ? VREN[l][x.k] : v.v[x.k][0];
+    // Vaiṣṇava months are pūrṇimānta: the dark fortnight belongs to the next month's name
+    const vm = window.PANJIKA === 'vaishnava' ? VMONTH[l][(x.k === 'ekadashi' && x.paksha === 'k') || x.k === 'amavasya' ? (x.masa + 1) % 12 : x.masa] : LMONTH[l][x.masa];
+    if (x.k === 'ekadashi') return `${vm} ${PAKSHA[l][x.paksha]} ${base}`;
+    if (x.k === 'purnima' || x.k === 'amavasya') return `${vm} ${base}`;
+    return base; };
+  const MONTHLY = new Set(['ekadashi', 'purnima', 'amavasya', 'sankranti']);
+  const localD0 = off => { const o = off / 1440; return Math.floor(jdNow() + 0.5 + o) - 0.5 - o; };
+  const cacheList = {};
+  function vlist(rec, ch, days = 380) {
+    const off = TZ.offsetAt(rec.place.tz, Date.now()), d0 = localD0(off), key = pkey(rec) + '|' + window.PANJIKA + '|' + d0;
+    if (!cacheList[key]) cacheList[key] = Vrata.list(ch, rec.place, off, d0, days);
+    return { L: cacheList[key], off, d0 };
+  }
+  const when = (x, d0) => { const v = VT().ui, n = Math.round(x.d0 - d0); return n === 0 ? v.today : n === 1 ? v.tomorrow : v.inDays.replace('{n}', bnNum(n)); };
+  const vcard = (x, ch, off, d0, open) => { const v = VT(), u = v.ui, tx = v.v[x.k], l = LANG(), n = Math.round(x.d0 - d0);
+    const tm = A.clock(x.at, off);
+    const sub = x.k === 'sankranti' ? u.sankrantiAt.replace('{t}', tm) : `${LMONTH[l][x.masa]} · ${u.kala[x.kala]}`;
+    return `<details class="card vr${n === 0 ? ' now' : ''}"${open ? ' open' : ''}><summary><div class="vrow">${motif(x.img, 58)}<div class="vmain"><b>${esc(nameOf(x, ch))}</b>
+      <div class="small">${A.dateStr(x.d0 + 0.5, off)}${l === 'bn' || window.PANJIKA !== 'drik' ? ` · <span class="muted">${esc(banglaStr(ch, x.d0 + 0.5, off))}</span>` : ''}</div>
+      <div class="small muted">${esc(sub)} · <span class="chip">${u.kind[x.kind]}</span> <span class="chip on">${esc(when(x, d0))}</span></div></div></div></summary>
+      <dl class="kv small vdl"><dt>${u.what}</dt><dd>${esc(tx[1])}</dd><dt>${u.why}</dt><dd>${esc(tx[2])}</dd><dt>${u.who}</dt><dd>${esc(tx[3])}</dd><dt>${u.phala}</dt><dd>${esc(tx[4])}</dd></dl></details>`; };
+
+  routes.vrata = async (filter) => {
+    const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }
+    const u = VT().ui, z = Z();
+    page(u.title, `<p class="muted">${t('computing')}</p>`); await boot();
+    const ch = chartOf(rec), { L, off, d0 } = vlist(rec, ch), f = filter === 'all' || filter === 'monthly' ? filter : 'main', l = LANG();
+    const shown = L.filter(x => f === 'all' ? true : f === 'monthly' ? MONTHLY.has(x.k) : !MONTHLY.has(x.k));
+    // group by the Gregorian month of the day
+    const groups = []; for (const x of shown) { const d = A.localOf(x.d0 + 0.5, off), key = `${d.getUTCFullYear()}-${d.getUTCMonth()}`;
+      let g = groups[groups.length - 1]; if (!g || g.key !== key) { g = { key, d, items: [] }; groups.push(g); } g.items.push(x); }
+    const MN = { bn: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
+      hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितम्बर', 'अक्टूबर', 'नवम्बर', 'दिसम्बर'],
+      en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+    const tab = (k, label) => `<a class="btn small${f === k ? ' on' : ' ghost'}" data-rep href="#/vrata/${k}">${label}</a>`;
+    page(u.title, `<div class="day"><b>${u.title}</b><div class="small">${u.sub}</div><div class="small muted">${z.pj.h}: ${z.pj.short[window.PANJIKA] || z.pj.short.drik}</div></div>
+      <div class="btns">${tab('main', u.main)}${tab('monthly', u.monthly)}${tab('all', u.all)}</div>
+      ${groups.map(g => `<h2>${MN[l][g.d.getUTCMonth()]} ${bnNum(String(g.d.getUTCFullYear()))}</h2>${g.items.map((x, i) => vcard(x, ch, off, d0, false)).join('')}`).join('')}
+      <p class="small muted">${esc(u.note.replace('{p}', z.pj.short[window.PANJIKA] || z.pj.short.drik))} <a href="#/more">${t('more')}</a></p>`);
+  };
+
+  // today's vratas on the "today" page (and the Bengali date, and which pañjikā)
+  window.VRATA_TODAY = (rec, dk) => {
+    try {
+      const ch = chartOf(rec), off = TZ.offsetAt(rec.place.tz, Date.now()), z = Z(), u = VT().ui, l = LANG();
+      const [y, m, d] = dk.split('-').map(Number), o = off / 1440, d0 = (Date.UTC(y, m - 1, d) / 86400000 + 2440587.5) - o;
+      const L = Vrata.list(ch, rec.place, off, d0, 1).filter(x => Math.round(x.d0 - d0) === 0);
+      const bd = l === 'bn' || window.PANJIKA !== 'drik' ? `<div class="small"><b>${u.bangla}:</b> ${esc(banglaStr(ch, d0 + 0.5, off))}</div>` : '';
+      const gd = window.PANJIKA === 'vaishnava' ? `<div class="small"><b>${l === 'en' ? 'Vaiṣṇava date' : l === 'hi' ? 'वैष्णव तिथि' : 'বৈষ্ণব তারিখ'}:</b> ${esc(gauraStr(ch, d0 + 0.5, rec.place, off))}</div>` : '';
+      return `<div class="card small">${bd}${gd}<div class="muted">${z.pj.h}: ${z.pj.short[window.PANJIKA] || z.pj.short.drik} · <a href="#/more">${t('more')}</a></div></div>
+        ${L.length ? `<h3>${u.todayCard}</h3>${L.map(x => vcard(x, ch, off, d0, true)).join('')}` : ''}<p class="btns"><a class="btn small ghost" href="#/vrata">${u.see}</a></p>`;
+    } catch (e) { return ''; }
+  };
+
+  // ---------------- ranks and trophies ----------------
+  const RANKS = ['akshaya', 'parijata', 'soma', 'syamantaka', 'kaustubha', 'panchajanya', 'kalpataru', 'amrita', 'chintamani'];
+  const RN9 = {
+    bn: { akshaya: ['অক্ষয়পাত্র', 'সূর্যদেবের দেওয়া পাত্র — যার অন্ন কখনো ফুরোয় না।'], parijata: ['পারিজাত', 'সমুদ্রমন্থনে ওঠা স্বর্গের ফুল।'], soma: ['সোমকলস', 'দেবতাদের সোমরসের পাত্র।'],
+      syamantaka: ['স্যমন্তক', 'সূর্যের দেওয়া মণি, যা থেকে রোজ সোনা ঝরত।'], kaustubha: ['কৌস্তুভ', 'বিষ্ণুর বুকে থাকা মণি।'], panchajanya: ['পাঞ্চজন্য', 'শ্রীকৃষ্ণের শঙ্খ।'],
+      kalpataru: ['কল্পতরু', 'যে গাছ সব ইচ্ছা পূরণ করে।'], amrita: ['অমৃতকুম্ভ', 'সমুদ্রমন্থনে ওঠা অমৃতের কলস।'], chintamani: ['চিন্তামণি', 'মনে ভাবলেই যা চাওয়া তা দেয় — সর্বোচ্চ ধাপ।'] },
+    hi: { akshaya: ['अक्षयपात्र', 'सूर्यदेव का दिया पात्र — जिसका अन्न कभी समाप्त नहीं होता।'], parijata: ['पारिजात', 'समुद्रमन्थन से निकला स्वर्ग का पुष्प।'], soma: ['सोमकलश', 'देवताओं के सोमरस का पात्र।'],
+      syamantaka: ['स्यमन्तक', 'सूर्य की दी मणि, जिससे प्रतिदिन सोना झरता था।'], kaustubha: ['कौस्तुभ', 'विष्णु के वक्ष की मणि।'], panchajanya: ['पाञ्चजन्य', 'श्रीकृष्ण का शंख।'],
+      kalpataru: ['कल्पतरु', 'सब इच्छाएँ पूरी करने वाला वृक्ष।'], amrita: ['अमृतकुम्भ', 'समुद्रमन्थन से निकला अमृत का कलश।'], chintamani: ['चिन्तामणि', 'मन में सोचते ही इच्छित देने वाली मणि — सर्वोच्च सीढ़ी।'] },
+    en: { akshaya: ['Akṣayapātra', 'The Sun\'s gift: a vessel whose food never runs out.'], parijata: ['Pārijāta', 'The heavenly flower that rose from the churning of the ocean.'], soma: ['Somakalaśa', 'The gods\' vessel of soma.'],
+      syamantaka: ['Syamantaka', 'The Sun\'s jewel that shed gold every day.'], kaustubha: ['Kaustubha', 'The jewel on Viṣṇu\'s breast.'], panchajanya: ['Pāñcajanya', 'Śrī Kṛṣṇa\'s conch.'],
+      kalpataru: ['Kalpataru', 'The tree that grants every wish.'], amrita: ['Amṛtakumbha', 'The pot of nectar from the churning of the ocean.'], chintamani: ['Cintāmaṇi', 'The jewel that gives whatever is thought of — the highest step.'] } };
+  const TIER = ['I', 'II', 'III'];
+  const RCOL = [['#ffd98a', '#ff9a3d'], ['#ffffff', '#ff9ad5'], ['#c9f2ff', '#b78cff'], ['#ffe27a', '#ff5a3d'], ['#7ef6ff', '#3d7bff'], ['#ffffff', '#ffcf6b'], ['#9dffb0', '#ffcf6b'], ['#ffd98a', '#7ef6ff'], ['#ffffff', '#ff3d6e']];
+  const OBJ = {
+    akshaya: '<path d="M24 54h52c0 15-12 23-26 23s-26-8-26-23z"/><path d="M30 54q20-12 40 0"/><path d="M40 46v-8M50 44v-14M60 46v-8"/><circle cx="44" cy="58" r="1.6"/><circle cx="52" cy="60" r="1.6"/><circle cx="58" cy="57" r="1.6"/>',
+    parijata: [0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="34" rx="8" ry="15" transform="rotate(${a} 50 50)"/>`).join('') + '<circle cx="50" cy="50" r="6"/><circle cx="50" cy="50" r="2" fill="#fff"/>',
+    soma: '<path d="M34 52h32c0 15-6 24-16 24s-16-9-16-24z"/><path d="M30 52h40"/><path d="M43 52v-6h14v6"/><path d="M60 20a12 12 0 1 1-13 17a9 9 0 1 0 13-17z"/>',
+    syamantaka: '<path d="M50 30l17 11v18l-17 11-17-11V41z"/><path d="M33 41h34M50 30v40M33 59l17-7 17 7"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M50 22v-8" transform="rotate(${a} 50 50)"/>`).join(''),
+    kaustubha: '<path d="M20 24q30 42 60 0"/><path d="M50 50l11 12-11 15-11-15z"/><path d="M39 62h22"/><circle cx="50" cy="44" r="4"/>',
+    panchajanya: '<path d="M30 72c-6-20 6-40 26-44 12-2 18 6 16 14-2 10-14 12-20 8 8 0 12-6 8-10-6-6-20 2-22 14-2 10 2 16 6 20z"/><path d="M30 72l-6 6M36 74q16 0 24-10"/>',
+    kalpataru: '<path d="M50 80V46"/><path d="M50 60q-12-2-18 8M50 56q12-2 18 8"/><circle cx="50" cy="34" r="16"/><circle cx="34" cy="42" r="9"/><circle cx="66" cy="42" r="9"/><path d="M44 30l3 4-3 4-3-4zM58 36l3 4-3 4-3-4zM50 22l3 4-3 4-3-4z" fill="#fff"/>',
+    amrita: '<path d="M32 50h36c0 17-8 27-18 27s-18-10-18-27z"/><path d="M28 50h44"/><path d="M50 42q-5-9 0-16q5 7 0 16z"/><path d="M38 42q-3-7 2-11M62 42q3-7-2-11"/><circle cx="30" cy="62" r="1.8"/><circle cx="70" cy="64" r="1.8"/>',
+    chintamani: '<path d="M50 20l21 23-21 35-21-35z"/><path d="M29 43h42M41 43l9 35M59 43l-9 35M41 43l9-23 9 23"/><path d="M50 10q-8 6-4 12M50 10q8 6 4 12M28 30q-6 2-6 8M72 30q6 2 6 8" opacity=".8"/>',
+  };
+  function badge(level, size = 120, id = 'b') {
+    const r = Math.min(8, Math.floor(level / 3)), tr = level % 3, [c1, c2] = RCOL[r], g = `${id}${r}`;
+    const pips = Array.from({ length: tr + 1 }, (_, i) => { const x = 50 + (i - tr / 2) * 12; return `<path d="M${x} 88l4 4-4 4-4-4z" fill="${c1}"/>`; }).join('');
+    return `<svg class="badge" viewBox="0 0 100 100" width="${size}" height="${size}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+      <radialGradient id="${g}r"><stop offset="0" stop-color="${c2}" stop-opacity=".45"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="50" cy="50" r="48" fill="url(#${g}r)"/><path d="M50 4L90 27V73L50 96L10 73V27Z" fill="rgba(40,2,8,.75)" stroke="url(#${g})" stroke-width="2.4"/><path d="M50 10L85 30V70L50 90L15 70V30Z" fill="none" stroke="url(#${g})" stroke-width=".8" opacity=".6"/>
+      <g fill="none" stroke="url(#${g})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${OBJ[RANKS[r]]}</g>${pips}</svg>`;
+  }
+  const thr = L => L <= 0 ? 0 : Math.round(100 * Math.pow(L, 1.7) / 10) * 10;   // points needed for level L (0–26)
+  const levelOf = p => { let L = 0; while (L < 26 && p >= thr(L + 1)) L++; return L; };
+  const rankName = L => `${RN9[LANG()][RANKS[Math.floor(L / 3)]][0]} ${TIER[L % 3]}`;
+  const rankNameH = L => `${esc(RN9[LANG()][RANKS[Math.floor(L / 3)]][0])} <span class="tier">${TIER[L % 3]}</span>`;
+
+  const TROPHY = [
+    ['first', { bn: 'প্রথম পদক্ষেপ', hi: 'पहला क़दम', en: 'First step' }, { bn: 'প্রথম কাজে টিক', hi: 'पहले कार्य पर टिक', en: 'First task ticked' }, s => s.tasks >= 1],
+    ['mala1', { bn: 'প্রথম মালা', hi: 'पहली माला', en: 'First mālā' }, { bn: '১০৮ বার জপ', hi: '१०८ जप', en: '108 japa' }, s => s.japa >= 108],
+    ['japa1k', { bn: 'সহস্র জপ', hi: 'सहस्र जप', en: 'A thousand japa' }, { bn: 'মোট ১,০০০ জপ', hi: 'कुल १,००० जप', en: '1,000 japa in all' }, s => s.japa >= 1000],
+    ['japa10k', { bn: 'অযুত জপ', hi: 'अयुत जप', en: 'Ten thousand japa' }, { bn: 'মোট ১০,০০০ জপ', hi: 'कुल १०,००० जप', en: '10,000 japa in all' }, s => s.japa >= 10000],
+    ['japalakh', { bn: 'লক্ষ জপ', hi: 'लक्ष जप', en: 'A lakh of japa' }, { bn: 'মোট ১,০০,০০০ জপ', hi: 'कुल १,००,००० जप', en: '100,000 japa in all' }, s => s.japa >= 100000],
+    ['full', { bn: 'সম্পূর্ণ দিন', hi: 'सम्पूर्ण दिन', en: 'A full day' }, { bn: 'এক দিনের সব কাজ সম্পূর্ণ', hi: 'एक दिन के सब कार्य पूरे', en: 'Every task of a day done' }, s => s.full >= 1],
+    ['st7', { bn: 'সপ্তাহের সাধক', hi: 'सप्ताह का साधक', en: 'A week' }, { bn: 'টানা ৭ দিন', hi: 'लगातार ७ दिन', en: '7 days running' }, s => s.best >= 7],
+    ['st21', { bn: 'একুশ দিনের ব্রত', hi: 'इक्कीस दिन का व्रत', en: 'Twenty-one days' }, { bn: 'টানা ২১ দিন', hi: 'लगातार २१ दिन', en: '21 days running' }, s => s.best >= 21],
+    ['st40', { bn: 'চল্লিশ দিনের মণ্ডল', hi: 'चालीस दिन का मण्डल', en: 'A forty-day maṇḍala' }, { bn: 'টানা ৪০ দিন', hi: 'लगातार ४० दिन', en: '40 days running' }, s => s.best >= 40],
+    ['st108', { bn: 'অষ্টোত্তরশত দিন', hi: 'अष्टोत्तरशत दिन', en: '108 days' }, { bn: 'টানা ১০৮ দিন', hi: 'लगातार १०८ दिन', en: '108 days running' }, s => s.best >= 108],
+    ['stotra21', { bn: 'স্তোত্রপাঠী', hi: 'स्तोत्रपाठी', en: 'Reciter' }, { bn: '২১ বার স্তোত্রপাঠ', hi: '२१ बार स्तोत्रपाठ', en: '21 stotra readings' }, s => s.stotra >= 21],
+    ['stotra108', { bn: 'স্তোত্রসিদ্ধ', hi: 'स्तोत्रसिद्ध', en: 'Steadfast reciter' }, { bn: '১০৮ বার স্তোত্রপাঠ', hi: '१०८ बार स्तोत्रपाठ', en: '108 stotra readings' }, s => s.stotra >= 108],
+    ['ekadashi', { bn: 'একাদশীর সাধক', hi: 'एकादशी साधक', en: 'Ekādaśī keeper' }, { bn: 'একাদশীর দিনে সাধনা', hi: 'एकादशी के दिन साधना', en: 'Sādhanā on an ekādaśī' }, s => s.ek >= 1],
+    ['ekadashi24', { bn: 'বর্ষব্রতী', hi: 'वर्षव्रती', en: 'A year of ekādaśīs' }, { bn: '২৪টি একাদশীতে সাধনা', hi: '२४ एकादशियों पर साधना', en: 'Sādhanā on 24 ekādaśīs' }, s => s.ek >= 24],
+  ];
+  const medal = k => `<svg viewBox="0 0 64 80" width="52" height="65" aria-hidden="true"><defs><linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs>
+    <path d="M18 2l10 20M46 2L36 22" stroke="#ff3d6e" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="48" r="27" fill="rgba(60,4,14,.9)" stroke="url(#md)" stroke-width="2.4"/><circle cx="32" cy="48" r="22" fill="none" stroke="url(#md)" stroke-width=".8" stroke-dasharray="2 2.5"/>
+    <g transform="translate(15 31) scale(.53)" fill="none" stroke="url(#md)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${MOTIF[k]}</g></svg>`;
+  const TICON = id => id.startsWith('japa') || id === 'mala1' ? 'flute' : id.startsWith('st') && !id.startsWith('stotra') ? 'sun' : id.startsWith('stotra') ? 'book' : id.startsWith('ekadashi') ? 'tulasi' : id === 'full' ? 'lotus' : 'lamp';
+
+  // the ledger: one line per day per profile, kept for good (the other stores are trimmed)
+  const ledgerAll = () => store.get('rank', {});
+  function snapshot(rec) {
+    if (!rec) return; const pk = pkey(rec), dk = todayKey();
+    const done = ((store.get('done', {})[pk] || {})[dk]) || [];
+    const jc = ((store.get('jc', {})[pk] || {})[dk]) || {};
+    const jl = (store.get('japa', {})[pk] || []).reduce((s, j) => s + (((j.log || {})[dk]) || 0), 0);
+    const tot = ((store.get('tot', {})[pk] || {})[dk]) || 0;
+    const all = ledgerAll(), me = all[pk] = all[pk] || { days: {} }, prev = me.days[dk] || {};
+    const row = { t: done.length, j: Object.values(jc).reduce((a, b) => a + b, 0) + jl, s: done.filter(x => /^stotra\.|^nava$/.test(x)).length, n: tot, ek: prev.ek };
+    if (row.ek === undefined) try { const ch = chartOf(rec), j0 = jdNow(), P = Panchanga.at(ch, j0, rec.place, TZ.offsetAt(rec.place.tz, Date.now()));
+      const ti = Vrata.tithiAt(ch, P.rise); row.ek = ti === 10 || ti === 25 ? 1 : 0; } catch (e) { row.ek = 0; }
+    me.days[dk] = row; all[pk] = me; rawSet('rank', all);
+  }
+  const rawSet = store.set.bind(store);
+  store.set = (k, v) => { rawSet(k, v); if (k === 'done' || k === 'jc' || k === 'japa' || k === 'tot') { try { snapshot(active()); } catch (e) { /* the ledger is best-effort */ } } };
+
+  function stats(rec) {
+    const me = (ledgerAll()[pkey(rec)] || { days: {} }), keys = Object.keys(me.days).sort();
+    let pts = 0, tasks = 0, japa = 0, stotra = 0, full = 0, ek = 0, best = 0, run = 0, prev = null;
+    const active = r => r.t >= 1 || r.j >= 108;
+    for (const k of keys) { const r = me.days[k];
+      pts += r.t * 10 + Math.floor(r.j / 9) + r.s * 5; tasks += r.t; japa += r.j; stotra += r.s; if (r.n && r.t >= r.n) full++; if (r.ek && active(r)) ek++;
+      if (active(r)) { run = prev && dayDiff(prev, k) === 1 ? run + 1 : 1; prev = k; if (run > best) best = run;
+        if (run === 7) pts += 70; if (run === 21) pts += 210; if (run === 40) pts += 400; if (run === 108) pts += 1080; } }
+    const tk = todayKey(), cur = prev && (prev === tk || dayDiff(prev, tk) === 1) ? run : 0;
+    const today = me.days[tk] ? me.days[tk].t * 10 + Math.floor(me.days[tk].j / 9) + me.days[tk].s * 5 : 0;
+    return { pts, tasks, japa, stotra, full, ek, best, cur, today };
+  }
+
+  window.RANK_CHIP = rec => {
+    if (window.RANK_OFF()) return '';
+    const s = stats(rec), L = levelOf(s.pts), z = Z().rk, nx = L < 26 ? thr(L + 1) : null, pc = nx ? Math.round((s.pts - thr(L)) / (nx - thr(L)) * 100) : 100;
+    return `<a class="rankchip" href="#/rank">${badge(L, 54, 'c')}<span class="rk"><b>${rankNameH(L)}</b><span class="bar"><i style="width:${pc}%"></i></span>
+      <span class="small muted">${esc(z.pts.replace('{n}', bnNum(s.pts.toLocaleString('en-IN'))))}${s.cur ? ' · 🔥 ' + esc(z.streak.replace('{n}', bnNum(s.cur))) : ''}</span></span></a>`;
+  };
+
+  routes.rank = async () => {
+    const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }
+    const z = Z().rk, l = LANG();
+    if (window.RANK_OFF()) { page(z.h, `<p class="muted">${z.off}</p><p class="btns"><a class="btn" href="#/more">${t('more')}</a></p>`); return; }
+    const s = stats(rec), L = levelOf(s.pts), nx = L < 26 ? thr(L + 1) : null, seen = store.get('rankSeen', {}), pk = pkey(rec), up = (seen[pk] || 0) < L;
+    seen[pk] = Math.max(seen[pk] || 0, L); rawSet('rankSeen', seen);
+    const pc = nx ? Math.round((s.pts - thr(L)) / (nx - thr(L)) * 100) : 100, r = Math.floor(L / 3);
+    page(z.h, `<div class="rankhero${up ? ' up' : ''}">${up ? `<div class="uptext">${z.up}</div>` : ''}<div class="rb">${badge(L, 180, 'h')}</div>
+        <div class="name">${rankNameH(L)}</div>
+        <div class="bar big"><i style="width:${pc}%"></i></div>
+        <div class="small">${esc(z.pts.replace('{n}', bnNum(s.pts.toLocaleString('en-IN'))))}${s.today ? ' · ' + esc(z.today.replace('{n}', '+' + bnNum(s.today))) : ''}</div>
+        <div class="small muted">${nx ? z.next.replace('{r}', rankNameH(L + 1)).replace('{n}', esc(bnNum((nx - s.pts).toLocaleString('en-IN')))) : z.top}</div>
+        ${s.cur ? `<div class="chip on" style="margin-top:8px;display:inline-block">🔥 ${esc(z.streak.replace('{n}', bnNum(s.cur)))}</div>` : ''}
+        <p class="btns"><button class="btn small" id="rshare">${z.share}</button></p><div id="rimg"></div></div>
+      <h2>${z.trophies}</h2><div class="trophies">${TROPHY.map(([id, nm, how, ok]) => { const got = ok(s);
+        return `<div class="tro${got ? ' got' : ''}">${medal(TICON(id))}<b>${esc(nm[l])}</b><span class="small muted">${esc(got ? how[l] : z.locked + ' · ' + how[l])}</span></div>`; }).join('')}</div>
+      <h2>${z.ladder}</h2><div class="ladder">${RANKS.map((k, i) => `<div class="rung${i <= r ? ' got' : ''}${i === r ? ' cur' : ''}">${badge(i * 3 + (i < r ? 2 : i === r ? L % 3 : 0), 64, 'l' + i)}<div><b>${esc(RN9[l][k][0])}</b><div class="small">${bnNum(thr(i * 3).toLocaleString('en-IN'))}+</div></div></div>`).join('')}</div>
+      <details class="card"><summary><b>${z.how}</b></summary><p class="small">${z.howT}</p></details>`);
+    view.querySelector('#rshare').addEventListener('click', async () => {
+      const svg = view.querySelector('.rb svg').outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+      const img = new Image(), c = document.createElement('canvas'); c.width = 720; c.height = 900;
+      img.onload = async () => { const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 900); gr.addColorStop(0, '#a3001a'); gr.addColorStop(1, '#1a0003');
+        g.fillStyle = gr; g.fillRect(0, 0, 720, 900); g.drawImage(img, 120, 80, 480, 480);
+        g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 56px Orbitron,"Baloo Da 2","Baloo 2",sans-serif'; g.fillText(rankName(L), 360, 640);
+        g.font = '400 32px "Baloo Da 2","Baloo 2",sans-serif'; g.fillStyle = '#ffe7c0'; g.fillText(z.pts.replace('{n}', bnNum(s.pts.toLocaleString('en-IN'))), 360, 700);
+        g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '400 28px "Baloo Da 2","Baloo 2",sans-serif'; g.fillText('Nitya Sadhana: Astro Remedies', 360, 820);
+        const url = c.toDataURL('image/png');
+        try { const blob = await (await fetch(url)).blob(), file = new File([blob], 'nitya-sadhana-rank.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: rankName(L) }); return; } } catch (e) { /* fall back to the picture */ }
+        view.querySelector('#rimg').innerHTML = `<img src="${url}" alt="" style="width:100%;max-width:360px;border-radius:18px;margin-top:10px"><p class="small muted">${z.saveImg}</p>`; };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+  };
+
+  // ---------------- the gem page opens with the answer: which gems, and why ----------------
+  const GW = {
+    bn: { h: 'এই প্রোফাইলের জন্য রত্ন', wear: '{gem} ({g})', why: 'কেন', none: 'এই কুণ্ডলীতে কোনো গ্রহ নীচস্থ, অস্তমিত বা খুব বলহীন নয় — তাই আলাদা করে কোনো রত্ন ধারণের দরকার দেখা যাচ্ছে না। নিচে নয় গ্রহের রত্নের তালিকা আছে।',
+      nica: '{g} নিজের নীচরাশি {r}-এ আছেন, তাই দুর্বল।', asta: '{g} সূর্যের খুব কাছে ({d}°) থাকায় অস্তমিত — নিজের ফল দিতে পারেন না।', weak: 'বৃহজ্জাতক ২০.১১-এর হিসাবে এই গ্রহ ({g}) খুব বলহীন।',
+      house: '{g} আছেন লগ্ন থেকে {h} নম্বর ভাবে, {r} রাশিতে; তিনি {lords} ভাবের অধিপতি।', lagnaLord: '{g} আপনার লগ্নেশ — তাঁকে বল দেওয়া বিশেষ জরুরি।',
+      care: '{g} ৬, ৮ বা ১২ নম্বর ভাবেরও অধিপতি — ধারণের আগে একজন অভিজ্ঞ জ্যোতিষীর মত নিয়ে নিন।', rule: 'নীতি: যে গ্রহ নিজে দুর্বল (নীচস্থ, অস্তমিত বা বলহীন), রত্ন তাকে বল দেয়। বিস্তারিত — আঙুল, ধাতু, দিন, কত দিন — নিচের কার্ডে।', bh: 'ভাব' },
+    hi: { h: 'इस प्रोफ़ाइल के लिए रत्न', wear: '{gem} ({g})', why: 'क्यों', none: 'इस कुण्डली में कोई ग्रह नीचस्थ, अस्त या बहुत बलहीन नहीं है — इसलिए अलग से कोई रत्न पहनने की आवश्यकता नहीं दिखती। नीचे नौ ग्रहों के रत्नों की सूची है।',
+      nica: '{g} अपनी नीच राशि {r} में हैं, इसलिए दुर्बल।', asta: '{g} सूर्य के बहुत निकट ({d}°) होने से अस्त हैं — अपना फल नहीं दे पाते।', weak: 'बृहज्जातक २०.११ के अनुसार {g} का बल बहुत कम है।',
+      house: '{g} लग्न से {h} भाव में, {r} राशि में हैं; वे {lords} भाव के स्वामी हैं।', lagnaLord: '{g} आपके लग्नेश हैं — उन्हें बल देना विशेष आवश्यक है।',
+      care: '{g} ६, ८ या १२ भाव के भी स्वामी हैं — पहनने से पहले किसी अनुभवी ज्योतिषी की राय लें।', rule: 'नियम: जो ग्रह स्वयं दुर्बल हो (नीचस्थ, अस्त या बलहीन), रत्न उसे बल देता है। विवरण — उँगली, धातु, दिन, अवधि — नीचे के कार्ड में।', bh: 'भाव' },
+    en: { h: 'Gems for this profile', wear: '{gem} ({g})', why: 'Why', none: 'No graha in this chart is debilitated, combust or very weak — so no gem needs to be worn for one. The gems of the nine grahas are listed below.',
+      nica: '{g} is in its sign of debility, {r}, and so is weak.', asta: '{g} is too close to the Sun ({d}°) — combust, unable to give its own results.', weak: 'By Bṛhajjātaka 20.11, {g} has very little strength.',
+      house: '{g} is in house {h} from the lagna, in {r}; it rules house(s) {lords}.', lagnaLord: '{g} is your lagna lord — strengthening it matters most.',
+      care: '{g} also rules the 6th, 8th or 12th house — ask an experienced astrologer before wearing it.', rule: 'The rule: a gem gives strength to a graha that is weak in itself (debilitated, combust or without strength). Details — finger, metal, day, how long — are in the cards below.', bh: 'house' } };
+  const origRatna = routes.ratna;
+  routes.ratna = async (...a) => {
+    await origRatna(...a);
+    try {
+      const rec = active(); if (!rec || !window.Ratna) return; const ch = chartOf(rec), c = Ctx.context(ch), mine = Ratna.forNative(ch), l = LANG(), w = GW[l] || GW.bn;
+      const lords = k => Array.from({ length: 12 }, (_, i) => i + 1).filter(n => c.lordOf(n) === k);
+      const sep = k => { const d = Math.abs(((c.g[k].lon - c.g.su.lon) % 360 + 360) % 360); return Math.min(d, 360 - d); };
+      const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, x) => v[x] !== undefined ? v[x] : '');
+      const box = document.createElement('div'); box.className = 'card gemsum';
+      box.innerHTML = `<h3 style="margin-top:0">${w.h}</h3>` + (mine.length ? mine.map(x => { const k = x.k, ls = lords(k);
+        const lines = x.why.map(y => fill(w[y], { g: GN(k), r: RN(c.g[k].rashi), d: bnNum(sep(k).toFixed(1)) }));
+        lines.push(fill(w.house, { g: GN(k), h: bnNum(c.H(k)), r: RN(c.g[k].rashi), lords: ls.map(n => bnNum(n)).join(', ') || '—' }));
+        if (ls.includes(1)) lines.push(fill(w.lagnaLord, { g: GN(k) }));
+        if (ls.some(n => [6, 8, 12].includes(n)) && !ls.includes(1)) lines.push(fill(w.care, { g: GN(k) }));
+        return `<div class="gemline"><div class="gemname">💎 <b>${esc(Ratna.GEM[l][k])}</b> <span class="chip">${esc(GN(k))}</span></div><div class="small muted">${t('sub')}: ${esc(Ratna.SUB[l][k])}</div>
+          <ul class="small">${lines.map(z => `<li>${esc(z)}</li>`).join('')}</ul></div>`; }).join('') + `<p class="small muted">${w.rule}</p>` : `<p class="small">${w.none}</p>`);
+      view.insertBefore(box, view.firstChild);
+    } catch (e) { /* the page below still stands */ }
+  };
+
+  // ---------------- styles ----------------
+  const css = document.createElement('style');
+  css.textContent = `
+  .vr summary { list-style: none; } .vr summary::before { display: none; } .vrow { display: flex; gap: 12px; align-items: center; } .vmain { flex: 1; min-width: 0; }
+  .vr .vimg { flex: none; filter: drop-shadow(0 0 8px rgba(126,246,255,.35)); } .vr.now { border-color: rgba(255,207,107,.8); box-shadow: 0 0 24px -6px rgba(255,207,107,.7); }
+  .vr .chip { white-space: nowrap; display: inline-block; margin-top: 3px; } .tier { font-family: Orbitron, sans-serif; font-size: .8em; letter-spacing: .06em; color: var(--gold); }
+  .vdl { margin-top: 10px; } .vdl dt { color: #ffe7c0; }
+  .rankchip { display: flex; gap: 12px; align-items: center; text-decoration: none; margin: 10px 0 4px; padding: 8px 14px; border-radius: 18px; border: 1px solid var(--edge); background: linear-gradient(120deg, rgba(255,207,107,.12), rgba(126,246,255,.08)); }
+  .rankchip .rk { display: flex; flex-direction: column; flex: 1; min-width: 0; } .rankchip svg { flex: none; filter: drop-shadow(0 0 10px rgba(255,207,107,.5)); }
+  .bar { display: block; height: 6px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; margin: 4px 0; } .bar i { display: block; height: 100%; background: var(--neon); background-size: 300% 100%; animation: flow 6s linear infinite; }
+  .bar.big { height: 10px; max-width: 320px; margin: 12px auto 6px; }
+  .rankhero { text-align: center; padding: 10px 0; } .rankhero .name { font-size: 1.6rem; font-weight: 700; margin-top: 6px; } .rankhero .rb svg { filter: drop-shadow(0 0 22px rgba(255,207,107,.55)); }
+  .rankhero.up .rb { animation: rkup 1.6s cubic-bezier(.2,.9,.3,1.3) both; } .rankhero .uptext { font-weight: 700; color: var(--gold); letter-spacing: .04em; animation: glow 1.2s ease-in-out 3; }
+  @keyframes rkup { 0% { transform: scale(.2) rotate(-200deg); opacity: 0; filter: brightness(3); } 60% { transform: scale(1.15) rotate(10deg); opacity: 1; } 100% { transform: none; filter: none; } }
+  .trophies { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .tro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px 8px; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: var(--glass); opacity: .45; filter: grayscale(1); }
+  .tro.got { opacity: 1; filter: none; border-color: rgba(255,207,107,.55); box-shadow: inset 0 0 18px rgba(255,207,107,.12); }
+  .ladder { display: flex; flex-direction: column-reverse; gap: 8px; } .rung { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 16px; background: var(--glass); opacity: .45; filter: grayscale(.9); }
+  .rung.got { opacity: 1; filter: none; } .rung.cur { border: 1px solid rgba(255,207,107,.7); box-shadow: 0 0 20px -8px rgba(255,207,107,.8); }
+  .gtog { display: flex; gap: 10px; margin: 4px 0 12px; } .gbtn { flex: 1; position: relative; } .gbtn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .gbtn span { display: block; text-align: center; padding: 10px; border-radius: 14px; border: 1px solid var(--edge); background: var(--glass); font-weight: 700; cursor: pointer; }
+  .gbtn input:checked + span { background: linear-gradient(120deg, rgba(255,61,110,.55), rgba(255,207,107,.35)); border-color: rgba(255,207,107,.85); }
+  .nhero { text-align: center; } .bigsyl { font-size: 3.2rem; margin: 2px 0 6px; line-height: 1.2; }
+  .nm .nmact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .star { background: none; border: none; color: var(--gold); font-size: 1.6rem; cursor: pointer; padding: 0 4px; line-height: 1; }
+  .favchip { cursor: pointer; display: inline-block; margin: 4px 2px; } .babyc .form { margin-top: 10px; }
+  .gemsum { border-color: rgba(126,246,255,.5); } .gemsum ul { margin: 6px 0 4px; padding-left: 20px; } .gemline + .gemline { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); }
+  `;
+  document.head.appendChild(css);
+})();

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- notification icon: a small eight-petal lotus, single colour -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+  <path android:fillColor="#FFFFFFFF" android:pathData="M12,2 C14,5 14,8 12,10 C10,8 10,5 12,2 Z M12,22 C10,19 10,16 12,14 C14,16 14,19 12,22 Z M2,12 C5,10 8,10 10,12 C8,14 5,14 2,12 Z M22,12 C19,14 16,14 14,12 C16,10 19,10 22,12 Z M4.9,4.9 C8.4,5.6 10,7.4 10.6,10.6 C7.4,10 5.6,8.4 4.9,4.9 Z M19.1,19.1 C15.6,18.4 14,16.6 13.4,13.4 C16.6,14 18.4,15.6 19.1,19.1 Z M19.1,4.9 C18.4,8.4 16.6,10 13.4,10.6 C14,7.4 15.6,5.6 19.1,4.9 Z M4.9,19.1 C5.6,15.6 7.4,14 10.6,13.4 C10,16.6 8.4,18.4 4.9,19.1 Z M12,10.4 A1.6,1.6 0 1,1 11.99,10.4 Z"/>
+</vector>

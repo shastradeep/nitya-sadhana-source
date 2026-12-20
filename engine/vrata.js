@@ -1,0 +1,149 @@
+// Vrata, upavāsa and pūjā days fixed by tithi (and the twelve saṃkrāntis) — computation only; the words are in
+// www/js/vrata_text.js. Month = amānta lunar month (0 = Caitra), as Panchanga.at gives it; annual days are not kept
+// in an adhika month. Which civil day a tithi falls on depends on the moment that matters for the rite (kāla):
+//   udaya    — the tithi at sunrise (most vratas);
+//   purvahna — the forenoon, a quarter of the daylight after sunrise (Akṣaya-tṛtīyā);
+//   madhya   — at midday (Rāmanavamī, Gaṇeśa-caturthī);
+//   pradosha — about an hour and a half after sunset (Nṛsiṃha-caturdaśī);
+//   nishitha — at midnight between sunset and the next sunrise (Śivarātri, Janmāṣṭamī, Kojāgarī, Kālīpūjā).
+// When the tithi touches no such moment (kṣaya), the day on which it begins and ends is taken; when it touches two,
+// the first. Local customs and the printed pañjikās can differ; the app says so beside the list.
+(function (root) {
+  'use strict';
+  const need = (n, f) => root[n] || (typeof require !== 'undefined' && require(f));
+  const P = () => need('Panchanga', './panchanga.js');
+  const norm = x => ((x % 360) + 360) % 360;
+
+  // k, month (amānta, 0 = Caitra), tithi (1–30; 15 = pūrṇimā, 30 = amāvasyā), kāla, kind, picture
+  const ANNUAL = [
+    ['ramnavami', 0, 9, 'madhya', 'puja', 'crown'],
+    ['hanuman', 0, 15, 'udaya', 'puja', 'flag'],
+    ['akshaya', 1, 3, 'purvahna', 'puja', 'kalasha'],
+    ['nrisimha', 1, 14, 'pradosha', 'vrata', 'pillar'],
+    ['aranyashashthi', 2, 6, 'udaya', 'vrata', 'tree'],
+    ['dashahara', 2, 10, 'udaya', 'puja', 'river'],
+    ['nirjala', 2, 11, 'udaya', 'upavasa', 'tulasi'],
+    ['rathayatra', 3, 2, 'udaya', 'puja', 'chariot'],
+    ['shayani', 3, 11, 'udaya', 'upavasa', 'tulasi'],
+    ['gurupurnima', 3, 15, 'udaya', 'puja', 'book'],
+    ['jhulan', 4, 15, 'udaya', 'puja', 'swing'],
+    ['janmashtami', 4, 23, 'nishitha', 'upavasa', 'flute'],
+    ['ganesha', 5, 4, 'madhya', 'puja', 'modak'],
+    ['mahalaya', 5, 30, 'udaya', 'puja', 'tarpan'],
+    ['durga7', 6, 7, 'udaya', 'puja', 'durga'],
+    ['durga8', 6, 8, 'udaya', 'vrata', 'durga'],
+    ['durga9', 6, 9, 'udaya', 'puja', 'durga'],
+    ['vijaya', 6, 10, 'udaya', 'puja', 'durga'],
+    ['kojagari', 6, 15, 'nishitha', 'vrata', 'lotus'],
+    ['kali', 6, 30, 'nishitha', 'puja', 'lamp'],
+    ['jagaddhatri', 7, 9, 'udaya', 'puja', 'lotus'],
+    ['utthana', 7, 11, 'udaya', 'upavasa', 'tulasi'],
+    ['mokshada', 8, 11, 'udaya', 'upavasa', 'tulasi'],
+    ['sarasvati', 10, 5, 'udaya', 'puja', 'veena'],
+    ['shivaratri', 10, 29, 'nishitha', 'upavasa', 'linga'],
+    ['dol', 11, 15, 'udaya', 'puja', 'colors'],
+  ];
+  // added with the Vaiṣṇava (Gauḍīya) pañjikā option
+  const VAISHNAVA = [
+    ['advaita', 10, 7, 'udaya', 'vrata', 'conch'],
+    ['nityananda', 10, 13, 'udaya', 'upavasa', 'conch'],
+    ['snanayatra', 2, 15, 'udaya', 'puja', 'river'],
+    ['radhashtami', 5, 8, 'udaya', 'vrata', 'lotus'],
+    ['govardhan', 7, 1, 'udaya', 'puja', 'hill'],
+  ];
+  // the four named ekādaśīs above stand in for the plain one of their month and pakṣa
+  const NAMED_EK = { '2:11': 1, '3:11': 1, '7:11': 1, '8:11': 1 };
+
+  // tithi index 0–29 at jd, in the frame the pañjikā option selects (Panchanga.lonAt follows it)
+  const tithiAt = (ch, jd) => Math.floor(norm(P().lonAt(ch, 1, jd) - P().lonAt(ch, 0, jd)) / 12);
+
+  // lunations covering [a, b]: start (new moon), amānta month and adhika flag
+  function lunations(ch, a, b) {
+    const el = j => norm(P().lonAt(ch, 1, j) - P().lonAt(ch, 0, j));
+    let nm = P().solve(el, 0, a - el(a) / 12.19); if (nm > a) nm = P().solve(el, 0, nm - 29.5);
+    const out = [];
+    while (nm < b + 1) {
+      const nx = P().solve(el, 0, nm + 29.53);
+      const s0 = Math.floor(P().lonAt(ch, 0, nm) / 30), s1 = Math.floor(P().lonAt(ch, 0, nx) / 30);
+      out.push({ a: nm, b: nx, masa: (s0 + 1) % 12, adhika: s0 === s1 });
+      nm = nx;
+    }
+    return out;
+  }
+
+  // the moments of a civil day: sunrise, midday, pradoṣa, niśītha
+  function moments(place, off, d0) {
+    const sr = P().sunrise(place, off, d0 + 0.5), nx = P().sunrise(place, off, d0 + 1.5);
+    return { arunodaya: sr.rise - 96 / 1440, udaya: sr.rise, purvahna: sr.rise + (sr.set - sr.rise) / 4, madhya: (sr.rise + sr.set) / 2, pradosha: sr.set + 0.0625, nishitha: (sr.set + nx.rise) / 2, rise: sr.rise, set: sr.set };
+  }
+
+  // days from jd0 (UT) for n days; place and offset (minutes) of where the user is
+  function list(ch, place, off, jd0, n = 366) {
+    const o = off / 1440, first = Math.floor(jd0 + 0.5 + o) - 0.5 - o;   // local 00:00 of the first day (UT)
+    const L = lunations(ch, first - 2, first + n + 2);
+    const lun = jd => L.find(x => jd >= x.a && jd < x.b);
+    const days = [];
+    for (let i = -1; i <= n + 1; i++) {
+      const d0 = first + i, m = moments(place, off, d0), r = { d0, m, t: {}, lu: {} };
+      for (const k of ['arunodaya', 'udaya', 'purvahna', 'madhya', 'pradosha', 'nishitha']) { r.t[k] = tithiAt(ch, m[k]); r.lu[k] = lun(m[k]); }
+      days.push(r);
+    }
+    const out = [];
+    const pick = (tithi, kala, ok) => {   // indices of days where the target tithi rules at the kāla, by lunation
+      const hits = [];
+      for (let i = 1; i < days.length - 1; i++) {
+        const x = days[i], p = days[i - 1], t = x.t[kala] + 1, tp = p.t[kala] + 1;
+        if (t === tithi) {   // the tithi rules this day's moment; skip if it already ruled the day before (vṛddhi)
+          if (tp === tithi && p.lu[kala] === x.lu[kala]) continue;
+          if (x.lu[kala] && ok(x.lu[kala])) hits.push({ i, lu: x.lu[kala] });
+        } else if (t === (tithi % 30) + 1 && tp === ((tithi + 28) % 30) + 1) {   // kṣaya: began and ended between the two moments
+          const lu = tithi === 1 ? x.lu[kala] : p.lu[kala];
+          if (lu && ok(lu)) hits.push({ i: i - 1, lu, ksaya: true });
+        }
+      }
+      return hits;
+    };
+    const push = (k, kind, img, h, kala, extra) => {
+      const x = days[h.i]; if (h.i < 1 || h.i > n) return;
+      out.push({ k, kind, img, kala, d0: x.d0, at: x.m[kala], masa: h.lu.masa, ksaya: !!h.ksaya, ...extra });
+    };
+    // Vaiṣṇava option: an ekādaśī touched by daśamī at aruṇodaya (96 minutes before sunrise) is "viddha" and is not kept;
+    // the fast moves to the next day (Hari-bhakti-vilāsa). So the ekādaśī must rule aruṇodaya; when it begins after one
+    // aruṇodaya and ends before the next, the fast is on the day after (dvādaśī). Mahādvādaśī rules are not applied.
+    const VAI = root.PANJIKA === 'vaishnava';
+    const ekPick = (ti, ok) => VAI ? pick(ti, 'arunodaya', ok).map(h => h.ksaya ? { ...h, i: h.i + 1, ksaya: false, moved: true } : h) : pick(ti, 'udaya', ok);
+    const ANN = VAI ? ANNUAL.concat(VAISHNAVA) : ANNUAL;
+    for (const [k, mo, ti, kala, kind, img] of ANN) {
+      const ok = lu => lu.masa === mo && !lu.adhika;
+      const hs = VAI && ti === 11 ? ekPick(11, ok) : pick(ti, kala, ok);
+      for (const h of hs) push(k, kind, img, h, VAI && ti === 11 ? 'arunodaya' : kala);
+    }
+    for (const ti of [11, 26]) for (const h of ekPick(ti, () => true)) {
+      if (ti === 11 && !h.lu.adhika && NAMED_EK[h.lu.masa + ':11']) continue;
+      push('ekadashi', 'upavasa', 'tulasi', h, VAI ? 'arunodaya' : 'udaya', { paksha: ti === 11 ? 's' : 'k' });
+    }
+    for (const h of pick(15, 'udaya', () => true)) push('purnima', 'puja', 'fullmoon', h, 'udaya');
+    for (const h of pick(30, 'udaya', () => true)) push('amavasya', 'puja', 'newmoon', h, 'udaya');
+    // saṃkrāntis: the Sun entering a sign; the day is the civil date of the moment
+    for (let i = 0; i < days.length - 1; i++) {
+      const a = days[i].d0, b = a + 1, sa = Math.floor(P().lonAt(ch, 0, a) / 30), sb = Math.floor(P().lonAt(ch, 0, b) / 30);
+      if (sa === sb || i < 1 || i > n) continue;
+      let x = a, y = b; for (let j = 0; j < 30; j++) { const m = (x + y) / 2; if (Math.floor(P().lonAt(ch, 0, m) / 30) === sa) x = m; else y = m; }
+      out.push({ k: 'sankranti', kind: 'puja', img: 'sun', kala: 'moment', d0: a, at: y, sign: sb, ends: (sb + 11) % 12 });
+    }
+    out.sort((p, q) => p.d0 - q.d0 || p.at - q.at);
+    return out;
+  }
+
+  // Gauḍīya month (purṇimānta: a month ends at the full moon; 0 = Viṣṇu = Caitra) and Gaurābda year of the civil day.
+  // The Gaurābda count starts from Śrī Caitanya's appearance on Phālguna pūrṇimā 1486; a year opens with Viṣṇu month.
+  function gaura(ch, jd, place, off) {
+    const sr = P().sunrise(place, off, jd), t = tithiAt(ch, sr.rise), L = lunations(ch, sr.rise - 31, sr.rise + 1), lu = L.find(x => sr.rise >= x.a && sr.rise < x.b);
+    const vm = t < 15 ? lu.masa : (lu.masa + 1) % 12;
+    const g = new Date((Math.floor(jd + 0.5 + off / 1440) - 2440588) * 86400000), gy = g.getUTCFullYear(), gm = g.getUTCMonth() + 1;
+    return { month: vm, adhika: lu.adhika, paksha: t < 15 ? 's' : 'k', year: vm >= 9 && gm <= 5 ? gy - 1487 : gy - 1486 };
+  }
+  const Vrata = { list, tithiAt, lunations, gaura, ANNUAL, VAISHNAVA };
+  root.Vrata = Vrata;
+  if (typeof module !== 'undefined') module.exports = Vrata;
+})(typeof window !== 'undefined' ? window : globalThis);
