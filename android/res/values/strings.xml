@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Nitya Sadhana</string>
-  <string name="widget_desc">Today's tithi and your next sādhanā</string>
+  <string name="widget_desc">Today\'s tithi and your next sadhana</string>
   <string name="widget_open">Open the app once to fill this in</string>
 </resources>
