@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">नित्य साधना</string>
+  <string name="widget_desc">आज की तिथि और अगली साधना</string>
+  <string name="widget_open">एक बार ऐप खोलने पर यहाँ आज की जानकारी आएगी</string>
 </resources>

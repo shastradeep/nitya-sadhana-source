@@ -224,7 +224,7 @@
   routes[''] = () => {
     page('Nitya Sadhana', `<div class="home"><div class="yt"><div class="proj">${yantra('shri')}</div></div>
       <div class="name">${esc(t('appName'))}</div><div class="small muted">${T('h.tag')}</div>
-      <a class="btn hero" href="#/profiles">${T('h.profile')}</a><p class="small muted">${t('onPhone')}</p></div>`);
+      <a class="btn hero" href="#/profiles">${T('h.profile')}</a>${window.RASHI_LINK ? window.RASHI_LINK() : ''}<p class="small muted">${t('onPhone')}</p></div>`);
   };
 
   routes.profiles = () => {
@@ -233,7 +233,7 @@
         <span class="small muted">${bnNum(`${r.date.d}-${r.date.m}-${r.date.y}, ${pad(r.date.h)}:${pad(r.date.mi)}`)} · ${esc(r.place.name)}</span>
         <div class="btns" style="justify-content:flex-start"><button class="btn small" data-use="${i}">${T('h.choose')}</button>
           <a class="btn ghost small" href="#/edit/${i}">${T('h.edit')}</a><button class="btn ghost small" data-del="${i}">${T('h.del')}</button></div></div>`).join('')
-      : `<p class="muted">${t('noProfile')}</p>`) + `<p class="btns"><a class="btn" href="#/edit/new">${t('newProfile')}</a><a class="btn ghost" href="#/more">${T('h.settings')}</a></p><p class="muted small">${t('family')}</p>`);
+      : `<p class="muted">${t('noProfile')}</p>`) + `<p class="btns"><a class="btn" href="#/edit/new">${t('newProfile')}</a><a class="btn ghost" href="#/more">${T('h.settings')}</a></p>${window.RASHI_LINK ? window.RASHI_LINK() : ''}<p class="muted small">${t('family')}</p>`);
     view.querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', () => { store.set('active', +b.dataset.use); Fx.play('whoosh'); location.hash = '#/chakra'; }));
     let armed = -1, at = 0;
     view.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
@@ -484,7 +484,7 @@
         <br><span class="small">${esc(S2('dikLine', { d: DIRS[l][dir], f: FOOD[l][wd] }))} · ${T('s.numShort')} ${bnNum(NUM[top[0] || VK[wd]])}, ${bnNum(NUM[c5[0] ? c5[0].lord : VK[wd]])}</span></div>
       ${SLOT.map(([a, b], i) => { const its = SL.filter(x => x[0] === i).map(x => x[1]); if (!its.length) return '';
         const now = isToday && hNow >= a && hNow < b;
-        return `<h2>${hh(a)}–${hh(b)} · ${T('s.slot' + i)}${now ? ` <span class="chip on">${T('d.now')}</span>` : ''}</h2>${its.join('')}`; }).join('')}`);
+        return `<h2 data-slot="${i}" data-a="${a}" data-b="${b}">${hh(a)}–${hh(b)} · ${T('s.slot' + i)}${now ? ` <span class="chip on">${T('d.now')}</span>` : ''}</h2>${its.join('')}`; }).join('')}`);
     wireSrc();
     if (isToday) { const tt = store.get('tot', {}), pk = pkey(rec); tt[pk] = tt[pk] || {}; tt[pk][dk] = view.querySelectorAll('input.tick').length; for (const day of Object.keys(tt[pk])) if (A.dayDiff(day, dk) > 400) delete tt[pk][day]; store.set('tot', tt);
       view.querySelector('.day').insertAdjacentHTML('afterend', `<div class="btns"><a class="btn small ghost" href="#/stats">📊 ${ST[LANG()].title}</a></div>`); }
@@ -969,6 +969,7 @@
     hi: { app: 'नित्य साधना', good: 'शुभ समय आरम्भ', bad: 'शुभ कार्य टालने का समय आरम्भ', task: '१० मिनट बाद साधना', taskB: '{s} ({a}–{b}) आरम्भ होगा — आज के कार्य देखने के लिए दबाएँ।', dana: ' दान दोपहर १२ बजे से पहले कर लें।', renew: 'आगे के दिनों का समय पाने के लिए ऐप एक बार खोलें।' },
     en: { app: 'Nitya Sadhana', good: 'An auspicious time begins', bad: 'A time to keep free of auspicious work begins', task: 'Sādhanā in 10 minutes', taskB: '{s} ({a}–{b}) begins — tap to see today\'s tasks.', dana: ' Finish dāna before 12 noon.', renew: 'Open the app once to get the coming days\' times.' } };
   const NSLOT = [[6, 9], [11, 12], [17, 19], [22, 23]];
+  window.SLOT_INFO = { slots: NSLOT, label: j => T('s.slot' + j), hh: (a, b) => `${A.hm12(a, 0)}–${A.hm12(b, 0)}` };
   let notifyBusy = false;
   window.NOTIFY_SYNC = async () => {
     const br = window.SadhanaAndroid, rm = settings().remind || {}; if (!br || !br.setReminders || notifyBusy) return;

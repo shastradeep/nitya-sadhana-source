@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AdMob ids. Until the app's own ids are set these are Google's public TEST ids (safe for testers to tap).
-     Replace all four with the Nitya Sadhana app's ids from AdMob before the production release. -->
+<!-- AdMob ids of the Nitya Sadhana app (publisher ca-app-pub-5357350014907770), set 20 Dec 2026.
+     For a local test build, swap in Google's public test ids so no real ad is tapped by mistake. -->
 <resources>
-  <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
-  <string name="ad_banner" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
-  <string name="ad_interstitial" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
-  <string name="ad_rewarded" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+  <string name="admob_app_id" translatable="false">ca-app-pub-5357350014907770~8508669963</string>
+  <string name="ad_banner" translatable="false">ca-app-pub-5357350014907770/7811857939</string>
+  <string name="ad_interstitial" translatable="false">ca-app-pub-5357350014907770/6191654500</string>
+  <string name="ad_rewarded" translatable="false">ca-app-pub-5357350014907770/3565491168</string>
 </resources>

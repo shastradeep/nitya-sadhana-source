@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">নিত্য সাধনা</string>
+  <string name="widget_desc">আজকের তিথি আর পরের সাধনা</string>
+  <string name="widget_open">একবার অ্যাপ খুললে এখানে আজকের তথ্য আসবে</string>
 </resources>

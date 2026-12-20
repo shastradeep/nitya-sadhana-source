@@ -43,18 +43,18 @@
     bn: { full: 'পূর্ণ', part: 'খণ্ড', gtimes: 'স্পর্শ {a} · মধ্য {m} · মোক্ষ {b}', gseen: 'এখান থেকে দেখা যাবে {a} – {b}', gmag: 'গ্রাস {p}%',
       menu: 'শুভ দিনের তালিকা', kinds: { 'vivaha@mc': 'বিবাহ', 'pravesha@mc': 'গৃহপ্রবেশ', 'anna@mc': 'অন্নপ্রাশন' }, pure: 'শুদ্ধ দিন', nearH: 'একটি বাধা ছাড়া শুভ', none: 'এই মাসে শুদ্ধ দিন মেলেনি।', calc: 'হিসাব চলছে… {n}/{N}',
       sub: 'মুহূর্তচিন্তামণির নিয়মে, আপনার প্রোফাইলের স্থান ধরে, সবার জন্য সাধারণ দিন। বর-কনে বা শিশুর জন্মরাশি-নক্ষত্র মিলিয়ে নিজের দিন দেখতে "মুহূর্ত" পাতা ব্যবহার করুন। শাস্ত্রের সব শর্ত মানায় ছাপা পঞ্জিকার চেয়ে দিন কম আসতে পারে।',
-      lockH: 'আরও মাস দেখুন', lockN: 'সামনের ৩ মাস সবার জন্য খোলা। একটা ছোট ভিডিও বিজ্ঞাপন দেখলে পরের ৯ মাস ২৪ ঘণ্টার জন্য খুলে যাবে।', lockB: '▶ ভিডিও দেখে খুলুন', notDone: 'ভিডিও পুরো না দেখায় খোলেনি — আবার চেষ্টা করুন।', lag: 'লগ্ন',
-      bonus: '▶ ভিডিও দেখে +৫০ পুণ্যাঙ্ক (দিনে একবার)', bonusDone: 'আজকের বোনাস নেওয়া হয়েছে', week: 'এই সপ্তাহ', weekT: '{t}টি কাজ · {j} জপ · {d} দিন সাধনা', ahead: 'সামনের ৭ দিন', weekN: 'সপ্তাহের সারাংশ', weekB: 'এই সপ্তাহে {t}টি কাজ, {j} জপ। সামনে: {v}', nothing: 'বিশেষ ব্রত নেই' },
+      lockH: 'আরও মাস দেখুন', lockN: 'সামনের ৩ মাস সবার জন্য খোলা। একটা ছোট ভিডিও বিজ্ঞাপন দেখলে পরের ৯ মাস ৩০ মিনিটের জন্য খুলে যাবে।', lockB: '▶ ভিডিও দেখে খুলুন', notDone: 'ভিডিও পুরো না দেখায় খোলেনি — আবার চেষ্টা করুন।', lag: 'লগ্ন',
+      week: 'এই সপ্তাহ', weekT: '{t}টি কাজ · {j} জপ · {d} দিন সাধনা', ahead: 'সামনের ৭ দিন', weekN: 'সপ্তাহের সারাংশ', weekB: 'এই সপ্তাহে {t}টি কাজ, {j} জপ। সামনে: {v}', nothing: 'বিশেষ ব্রত নেই' },
     hi: { full: 'पूर्ण', part: 'खण्ड', gtimes: 'स्पर्श {a} · मध्य {m} · मोक्ष {b}', gseen: 'यहाँ से दिखेगा {a} – {b}', gmag: 'ग्रास {p}%',
       menu: 'शुभ दिनों की सूची', kinds: { 'vivaha@mc': 'विवाह', 'pravesha@mc': 'गृहप्रवेश', 'anna@mc': 'अन्नप्राशन' }, pure: 'शुद्ध दिन', nearH: 'एक बाधा के सिवा शुभ', none: 'इस मास शुद्ध दिन नहीं मिला।', calc: 'गणना चल रही है… {n}/{N}',
       sub: 'मुहूर्तचिन्तामणि के नियमों से, आपकी प्रोफ़ाइल के स्थान पर, सबके लिए सामान्य दिन। वर-वधू या शिशु की जन्मराशि-नक्षत्र मिलाकर अपना दिन देखने के लिए "मुहूर्त" पृष्ठ देखें। शास्त्र की सब शर्तें मानने से छपे पञ्चाङ्ग से कम दिन आ सकते हैं।',
-      lockH: 'और मास देखें', lockN: 'आगे के ३ मास सबके लिए खुले हैं। एक छोटा वीडियो विज्ञापन देखने पर अगले ९ मास २४ घण्टे के लिए खुल जाएँगे।', lockB: '▶ वीडियो देखकर खोलें', notDone: 'वीडियो पूरा न देखने से नहीं खुला — फिर प्रयास करें।', lag: 'लग्न',
-      bonus: '▶ वीडियो देखकर +५० पुण्यांक (दिन में एक बार)', bonusDone: 'आज का बोनस ले लिया', week: 'यह सप्ताह', weekT: '{t} कार्य · {j} जप · {d} दिन साधना', ahead: 'आगे के ७ दिन', weekN: 'सप्ताह का सार', weekB: 'इस सप्ताह {t} कार्य, {j} जप। आगे: {v}', nothing: 'कोई विशेष व्रत नहीं' },
+      lockH: 'और मास देखें', lockN: 'आगे के ३ मास सबके लिए खुले हैं। एक छोटा वीडियो विज्ञापन देखने पर अगले ९ मास ३० मिनट के लिए खुल जाएँगे।', lockB: '▶ वीडियो देखकर खोलें', notDone: 'वीडियो पूरा न देखने से नहीं खुला — फिर प्रयास करें।', lag: 'लग्न',
+      week: 'यह सप्ताह', weekT: '{t} कार्य · {j} जप · {d} दिन साधना', ahead: 'आगे के ७ दिन', weekN: 'सप्ताह का सार', weekB: 'इस सप्ताह {t} कार्य, {j} जप। आगे: {v}', nothing: 'कोई विशेष व्रत नहीं' },
     en: { full: 'Total', part: 'Partial', gtimes: 'begins {a} · greatest {m} · ends {b}', gseen: 'seen from here {a} – {b}', gmag: '{p}% covered',
       menu: 'Good days', kinds: { 'vivaha@mc': 'Marriage', 'pravesha@mc': 'Entering a home', 'anna@mc': 'Annaprāśana' }, pure: 'Clear days', nearH: 'Good but for one obstacle', none: 'No clear day this month.', calc: 'Computing… {n}/{N}',
       sub: 'By the Muhūrtacintāmaṇi, for your profile\'s place: general days for everyone. To match the couple\'s or the child\'s own rāśi and nakṣatra, use the Muhūrta page. Keeping every condition of the śāstra, fewer days may appear than in printed almanacs.',
-      lockH: 'See more months', lockN: 'The next 3 months are open to all. Watch a short video ad to open the 9 after them for 24 hours.', lockB: '▶ Watch to open', notDone: 'The video was not watched to the end — try again.', lag: 'lagna',
-      bonus: '▶ Watch a video for +50 puṇya points (once a day)', bonusDone: 'Today\'s bonus taken', week: 'This week', weekT: '{t} tasks · {j} japa · {d} days of sādhanā', ahead: 'The next 7 days', weekN: 'The week in short', weekB: 'This week {t} tasks, {j} japa. Ahead: {v}', nothing: 'no special vrata' } };
+      lockH: 'See more months', lockN: 'The next 3 months are open to all. Watch a short video ad to open the 9 after them for 30 minutes.', lockB: '▶ Watch to open', notDone: 'The video was not watched to the end — try again.', lag: 'lagna',
+      week: 'This week', weekT: '{t} tasks · {j} japa · {d} days of sādhanā', ahead: 'The next 7 days', weekN: 'The week in short', weekB: 'This week {t} tasks, {j} japa. Ahead: {v}', nothing: 'no special vrata' } };
   const Z4 = () => W4[LANG()] || W4.bn;
   // a rewarded video the user asked for; nobody is kept out when no video can be had (offline, none ready, a browser)
   function REWARD(onUnlock, onMiss) {
@@ -252,7 +252,7 @@
     const head = `<div class="btns">${tabs}</div><div class="card datebar">${ahead > 0 ? `<a class="btn small ghost" data-rep href="#/shubha/${key}/${prev}">‹</a>` : '<span></span>'}<b>${MN3[l][m - 1]} ${bnNum(String(y))}</b>${ahead < 12 ? `<a class="btn small ghost" data-rep href="#/shubha/${key}/${next}">›</a>` : '<span></span>'}</div>`;
     if (ahead >= 3 && !unlocked) {
       page(z.menu, `${head}<div class="card" style="text-align:center"><b>🔒 ${z.lockH}</b><p class="small">${z.lockN}</p><p class="btns"><button type="button" class="btn" id="unl">${z.lockB}</button></p><p class="small muted" id="unlmsg"></p></div>`);
-      view.querySelector('#unl').addEventListener('click', () => REWARD(() => { store.set('shUnlock', Date.now() + 86400000); routes.shubha(key, `${y}-${pad(m)}`); }, () => { view.querySelector('#unlmsg').textContent = z.notDone; }));
+      view.querySelector('#unl').addEventListener('click', () => REWARD(() => { store.set('shUnlock', Date.now() + 30 * 60000); routes.shubha(key, `${y}-${pad(m)}`); }, () => { view.querySelector('#unlmsg').textContent = z.notDone; }));
       return;
     }
     page(z.menu, `${head}<p class="small muted">${z.sub}</p><div id="shout"><p class="muted small">${z.calc.replace('{n}', bnNum('0')).replace('{N}', bnNum(String(N)))}</p></div>`);
@@ -274,6 +274,69 @@
     setTimeout(step, 0);
   };
   window.V122L.shubha = () => Z4().menu;
+
+  // ---------------- sādhanā by rāśi only (for those without birth time) ----------------
+  const W5 = {
+    bn: { link: 'জন্মসময় জানা নেই? শুধু রাশি দিয়ে আজকের সাধনা', h: 'রাশি অনুযায়ী আজকের সাধনা', pick: 'আপনার জন্মরাশি (চন্দ্ররাশি) বেছে নিন', place: 'কোথায় আছেন (সূর্যোদয়ের জন্য)', note: 'শুধু রাশি জানা থাকলে কেবল আজকের গোচর থেকে সাধনা বাছা হয় — দশা, জন্মকুণ্ডলীর বল আর ইষ্টদেবতা ধরা যায় না। জন্মতারিখ, সময় আর স্থান দিয়ে প্রোফাইল বানালে সাধনা অনেক বেশি নিজের মতো হয়।', make: 'জন্মতথ্য দিয়ে প্রোফাইল বানান', slots: { morning: 'সকাল', noon: 'দুপুর', evening: 'সন্ধ্যা' }, src: 'উৎস' },
+    hi: { link: 'जन्म-समय नहीं पता? केवल राशि से आज की साधना', h: 'राशि के अनुसार आज की साधना', pick: 'अपनी जन्मराशि (चन्द्रराशि) चुनें', place: 'आप कहाँ हैं (सूर्योदय के लिए)', note: 'केवल राशि पता हो तो साधना केवल आज के गोचर से चुनी जाती है — दशा, जन्मकुण्डली का बल और इष्टदेवता नहीं गिने जा सकते। जन्मतिथि, समय और स्थान से प्रोफ़ाइल बनाने पर साधना कहीं अधिक अपनी होती है।', make: 'जन्म-जानकारी से प्रोफ़ाइल बनाएँ', slots: { morning: 'सुबह', noon: 'दोपहर', evening: 'शाम' }, src: 'स्रोत' },
+    en: { link: 'No birth time? Today\'s sādhanā by rāśi alone', h: 'Today\'s sādhanā by rāśi', pick: 'Choose your birth rāśi (Moon sign)', place: 'Where you are (for sunrise)', note: 'With only the rāśi, the sādhanā is chosen from today\'s transits alone — no daśā, birth-chart strength or iṣṭa-devatā. A profile with birth date, time and place makes it far more your own.', make: 'Make a profile with birth details', slots: { morning: 'Morning', noon: 'Midday', evening: 'Evening' }, src: 'source' } };
+  const Z5 = () => W5[LANG()] || W5.bn;
+  window.RASHI_LINK = () => `<p><a class="btn ghost small" href="#/rashi">✨ ${Z5().link}</a></p>`;
+  routes.rashi = async (rArg) => {
+    const z = Z5(), l = LANG(), saved = store.get('rashiPick', {}), r = rArg !== undefined && /^\d+$/.test(rArg) ? +rArg : saved.r;
+    const place = saved.place || { name: 'Kolkata', lat: 22.5726, lon: 88.3639, tz: 'Asia/Kolkata' };
+    page(z.h, `<p class="muted">${t('computing')}</p>`); await boot();
+    if (r !== undefined && r !== saved.r) store.set('rashiPick', { ...saved, r });
+    const grid = `<p class="small">${z.pick}</p><div class="btns">${Array.from({ length: 12 }, (_, i) => `<a class="btn small${i === r ? ' on' : ' ghost'}" data-rep href="#/rashi/${i}">${RN(i)}</a>`).join('')}</div>
+      <label class="small">${z.place} <input id="rq" autocomplete="off" value="${esc(place.name)}"></label><div id="rhits" class="hits"></div>`;
+    let body = '';
+    if (r !== undefined) {
+      const now = Date.now(), off = TZ.offsetAt(place.tz, now), loc = new Date(now + off * 60000);
+      const ch = Jyotish.chart({ date: { y: loc.getUTCFullYear(), m: loc.getUTCMonth() + 1, d: loc.getUTCDate(), h: loc.getUTCHours(), mi: loc.getUTCMinutes(), s: 0 }, place });
+      const pc = { ...ch, rashiOnly: true, grahas: ch.grahas.map(g => g.key === 'mo' ? { ...g, rashi: r } : g) };
+      const res = Sadhana.today(pc, jdNow(), A.R, { place, offset: off, japa: {}, lang: l, I: A.I });
+      body = ['morning', 'noon', 'evening'].map(k => (res.tasks[k] || []).length ? `<h2>${z.slots[k]}</h2>${res.tasks[k].map(x => `<div class="card"><div>${esc(x.text)}</div>${x.note ? `<div class="small muted">${esc(x.note)}</div>` : ''}${x.caution ? `<span class="caution">${esc(x.caution)}</span>` : ''}${x.src && x.src.length ? ` ${A.srcBox(x.src)}` : ''}</div>`).join('')}` : '').join('');
+    }
+    page(z.h, `${grid}${body}<p class="small muted">${z.note}</p><p class="btns"><a class="btn" href="#/edit/new">${z.make}</a></p>`);
+    A.wireSrc();
+    const q = view.querySelector('#rq'), box = view.querySelector('#rhits'); let tm, found = [];
+    q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(async () => { await Places.load(p => fetch(p).then(x => x.text())); found = Places.search(q.value, [], 6);
+      box.innerHTML = found.map((p, i) => `<button type="button" class="hit" data-i="${i}"><b>${esc(p.name)}</b><span>${esc([p.state, p.cc].filter(Boolean).join(', '))}</span></button>`).join(''); }, 250); });
+    box.addEventListener('click', e => { const b = e.target.closest('.hit'); if (!b) return; const p = found[+b.dataset.i];
+      store.set('rashiPick', { ...store.get('rashiPick', {}), place: { name: p.name, lat: p.lat, lon: p.lon, tz: p.tz } }); routes.rashi(r === undefined ? undefined : String(r)); });
+  };
+  window.V122L.rashi = () => Z5().h;
+
+  // ---------------- the home-screen widget ----------------
+  // the sādhanā page leaves its slots (time, name, first card) for the widget to show the next one
+  const origSad = routes.sadhana;
+  if (origSad) routes.sadhana = async (...a) => { await origSad(...a);
+    try { const dk = /^\d{4}-\d\d-\d\d$/.test(a[0] || '') ? a[0] : todayKey(), all = store.get('wslots', {});
+      all[dk] = [...view.querySelectorAll('h2[data-slot]')].map(h => { let n = h.nextElementSibling, first = null, cnt = 0;
+        while (n && n.tagName !== 'H2') { if (n.classList && n.classList.contains('card')) { cnt++; if (!first) { const b = n.querySelector('b'); first = b ? b.textContent.trim() : null; } } n = n.nextElementSibling; }
+        return { a: +h.dataset.a, b: +h.dataset.b, s: h.textContent.replace(/\s+/g, ' ').trim(), f: first, n: cnt }; });
+      Object.keys(all).sort().slice(0, -8).forEach(k => delete all[k]); rawSet('wslots', all); window.WIDGET_SYNC && window.WIDGET_SYNC(); } catch (e) { /* the widget keeps the old */ } };
+  window.WIDGET_SYNC = async () => {
+    const br = window.SadhanaAndroid, rec = active(); if (!br || !br.setWidget || !rec) return;
+    try { await boot();
+      const ch = chartOf(rec), l = LANG(), now = Date.now(), off = TZ.offsetAt(rec.place.tz, now), d0 = localD0(off), L = Vrata.list(ch, rec.place, off, d0, 10), ws = store.get('wslots', {}), SI = window.SLOT_INFO;
+      const NMS = window.Names, days = [];
+      for (let i = 0; i < 7; i++) {
+        const dd = d0 + i, loc = new Date((dd + 0.5 - 2440587.5) * 86400000 + off * 60000), dk = `${loc.getUTCFullYear()}-${String(loc.getUTCMonth() + 1).padStart(2, '0')}-${String(loc.getUTCDate()).padStart(2, '0')}`;
+        const rise = Panchanga.sunrise(rec.place, off, dd + 0.5).rise, P = Panchanga.at(ch, rise + 1 / 1440, rec.place, off), dn = NMS.day(P, l);
+        const vr = L.filter(x => Math.round(x.d0 - dd) === 0).map(x => nameOf(x, ch)), nx = L.find(x => x.d0 > dd);
+        const tl = { bn: '{t} পর্যন্ত', hi: '{t} तक', en: 'till {t}' }[l].replace('{t}', A.clock(P.tithi.end, off));
+        const date = A.dateStr(dd + 0.5, off) + ((l === 'bn' || window.PANJIKA !== 'drik') ? ' · ' + banglaStr(ch, dd + 0.5, off) : '');
+        const line = vr.length ? '✦ ' + vr.join(', ') : nx ? '→ ' + nameOf(nx, ch) + ' · ' + A.dateStr(nx.d0 + 0.5, off).split(',')[0] : NKN(P.nak.i);
+        const ms = h => Date.UTC(loc.getUTCFullYear(), loc.getUTCMonth(), loc.getUTCDate(), h) - off * 60000;
+        const slots = (ws[dk] && ws[dk].length ? ws[dk] : SI.slots.map(([a, b], j) => ({ a, b, s: `${SI.hh(a, b)} · ${SI.label(j)}`, f: null, n: 0 })))
+          .map(x => ({ t: ms(x.a), end: ms(x.b), s: x.f ? `${x.s}: ${x.f}${x.n > 1 ? ` (+${bnNum(String(x.n - 1))})` : ''}` : x.s }));
+        days.push({ d: dk, date, tithi: `${dn.tithi} · ${tl}`, line, slots, done: Z3().menuMasa === '' ? '' : (l === 'en' ? 'Today\'s sādhanā is over — see tomorrow\'s' : l === 'hi' ? 'आज की साधना पूरी — कल की देखें' : 'আজকের সাধনা শেষ — কালকেরটা দেখে নিন') });
+      }
+      br.setWidget(JSON.stringify({ days }));
+    } catch (e) { /* next time */ }
+  };
+  setTimeout(() => window.WIDGET_SYNC(), 6000);
 
   // ---------------- the month's pañjikā ----------------
   const MN3 = { bn: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
@@ -385,11 +448,11 @@
     let pts = 0, tasks = 0, japa = 0, stotra = 0, full = 0, ek = 0, best = 0, run = 0, prev = null;
     const active = r => r.t >= 1 || r.j >= 108;
     for (const k of keys) { const r = me.days[k];
-      pts += r.t * 10 + Math.floor(r.j / 9) + r.s * 5 + (r.b || 0); tasks += r.t; japa += r.j; stotra += r.s; if (r.n && r.t >= r.n) full++; if (r.ek && active(r)) ek++;
+      pts += r.t * 10 + Math.floor(r.j / 9) + r.s * 5;   // puṇya comes only from sādhanā, never from watching an ad tasks += r.t; japa += r.j; stotra += r.s; if (r.n && r.t >= r.n) full++; if (r.ek && active(r)) ek++;
       if (active(r)) { run = prev && dayDiff(prev, k) === 1 ? run + 1 : 1; prev = k; if (run > best) best = run;
         if (run === 7) pts += 70; if (run === 21) pts += 210; if (run === 40) pts += 400; if (run === 108) pts += 1080; } }
     const tk = todayKey(), cur = prev && (prev === tk || dayDiff(prev, tk) === 1) ? run : 0;
-    const today = me.days[tk] ? me.days[tk].t * 10 + Math.floor(me.days[tk].j / 9) + me.days[tk].s * 5 + (me.days[tk].b || 0) : 0;
+    const today = me.days[tk] ? me.days[tk].t * 10 + Math.floor(me.days[tk].j / 9) + me.days[tk].s * 5 : 0;
     return { pts, tasks, japa, stotra, full, ek, best, cur, today };
   }
 
@@ -418,7 +481,7 @@
         <div class="small">${esc(z.pts.replace('{n}', bnNum(s.pts.toLocaleString('en-IN'))))}${s.today ? ' · ' + esc(z.today.replace('{n}', '+' + bnNum(s.today))) : ''}</div>
         <div class="small muted">${nx ? z.next.replace('{r}', rankNameH(L + 1)).replace('{n}', esc(bnNum((nx - s.pts).toLocaleString('en-IN')))) : z.top}</div>
         ${s.cur ? `<div class="chip on" style="margin-top:8px;display:inline-block">🔥 ${esc(z.streak.replace('{n}', bnNum(s.cur)))}</div>` : ''}
-        <p class="btns"><button class="btn small" id="rshare">${z.share}</button> ${((ledgerAll()[pk] || { days: {} }).days[todayKey()] || {}).b ? `<span class="chip">${Z4().bonusDone}</span>` : `<button class="btn small ghost" id="rbonus">${Z4().bonus}</button>`}</p><div id="rimg"></div></div>
+        <p class="btns"><button class="btn small" id="rshare">${z.share}</button></p><div id="rimg"></div></div>
       ${(() => { const w = weekStats(rec), mx = Math.max(10, ...w.bars.map(b => b.v)), z4 = Z4();
         const rc = chartOf(rec), roff = TZ.offsetAt(rec.place.tz, Date.now()), rd0 = localD0(roff), nx7 = Vrata.list(rc, rec.place, roff, rd0, 7).filter(x => !['purnima', 'amavasya'].includes(x.k));
         return `<h2>${z4.week}</h2><div class="card"><div class="wbars">${w.bars.map(b => `<div class="wb"><i style="height:${Math.round(b.v / mx * 100)}%"></i><span>${bnNum(String(+b.k.slice(8)))}</span></div>`).join('')}</div>
@@ -428,8 +491,6 @@
         return `<div class="tro${got ? ' got' : ''}">${medal(TICON(id))}<b>${esc(nm[l])}</b><span class="small muted">${esc(got ? how[l] : z.locked + ' · ' + how[l])}</span></div>`; }).join('')}</div>
       <h2>${z.ladder}</h2><div class="ladder">${RANKS.map((k, i) => `<div class="rung${i <= r ? ' got' : ''}${i === r ? ' cur' : ''}">${badge(i * 3 + (i < r ? 2 : i === r ? L % 3 : 0), 64, 'l' + i)}<div><b>${esc(RN9[l][k][0])}</b><div class="small">${bnNum(thr(i * 3).toLocaleString('en-IN'))}+</div></div></div>`).join('')}</div>
       <details class="card"><summary><b>${z.how}</b></summary><p class="small">${z.howT}</p></details>`);
-    const rb = view.querySelector('#rbonus'); if (rb) rb.addEventListener('click', () => REWARD(() => {
-      const all = ledgerAll(), me = all[pk] = all[pk] || { days: {} }, dk = todayKey(); me.days[dk] = { t: 0, j: 0, s: 0, n: 0, ...(me.days[dk] || {}), b: 50 }; rawSet('rank', all); routes.rank(); }));
     view.querySelector('#rshare').addEventListener('click', async () => {
       const svg = view.querySelector('.rb svg').outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
       const img = new Image(), c = document.createElement('canvas'); c.width = 720; c.height = 900;

@@ -8,6 +8,7 @@
   const ORDER = ['su', 'mo', 'ma', 'me', 'ju', 've', 'sa', 'ra', 'ke'];
 
   function running(ch, jd) {
+    if (ch.rashiOnly) return {};   // only the rāśi is known: no daśā
     const md = ch.dasha.maha.find(m => m.start <= jd && jd < m.end);
     const ad = md && md.sub.find(a => a.start <= jd && jd < a.end);
     return { maha: md && md.lord, antara: ad && ad.lord };
@@ -16,13 +17,13 @@
   // phd 26.49: śānti when daśā/antardaśā or gochara is unfavourable; bs 103.47: pūjā for a graha in a bad transit;
   // bhp 12.1: even grahas that give bad results are pleased by pūjā, dāna, japa (natal weakness — the app's application).
   function priority(ch, jd) {
-    const c = C().context(ch), tr = T().today(ch, jd), d = running(ch, jd);
+    const c = ch.rashiOnly ? null : C().context(ch), tr = T().today(ch, jd), d = running(ch, jd);
     const why = {};
     const add = (k, w, src) => { (why[k] = why[k] || []).push({ w, src }); };
     for (const t of tr) if (!t.good) add(t.k, `গোচরে জন্মরাশি থেকে ${t.h}`, t.src);
     if (d.antara) add(d.antara, 'চলতি অন্তর্দশা', 'phd 26.49');
     if (d.maha) add(d.maha, 'চলতি মহাদশা', 'phd 26.49');
-    for (const k of ORDER.slice(0, 7)) if (c.strength(k) !== null && c.strength(k) <= 0.125) add(k, 'জন্মকুণ্ডলীতে বলহীন (বৃহজ্জাতক ২০.১১)', 'bj 20.11');
+    if (!ch.rashiOnly) for (const k of ORDER.slice(0, 7)) if (c.strength(k) !== null && c.strength(k) <= 0.125) add(k, 'জন্মকুণ্ডলীতে বলহীন (বৃহজ্জাতক ২০.১১)', 'bj 20.11');
     const rank = k => (why[k] || []).length * 10 + (k === d.antara ? 3 : 0) + (k === d.maha ? 2 : 0) - ORDER.indexOf(k) / 100;
     const picked = Object.keys(why).sort((a, b) => rank(b) - rank(a));
     return { picked, why, dasha: d, transit: tr };
@@ -31,7 +32,7 @@
   // jp 13.2–3: the deity of the 5th house — a graha in it, else one aspecting it; the strongest of several. No name for
   // Saturn, Rāhu, Ketu ("others"), or when the 5th lord is the lagna lord's natural enemy (13.3, not shown to the user).
   function ishta(ch, R) {
-    if (!R.ishta) return null;
+    if (!R.ishta || ch.rashiOnly) return null;
     const c = C().context(ch), V = need('Vichara', './vichara.js'), s5 = (c.L + 4) % 12;
     let cand = ORDER.filter(k => c.H(k) === 5);
     if (!cand.length) cand = c.P7.filter(k => c.aspS(k, s5));

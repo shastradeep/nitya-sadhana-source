@@ -86,6 +86,10 @@ public class MainActivity extends Activity {
             return res[0];
         }
 
+        /** the home-screen widget's days, prepared by the page (see TodayWidget) */
+        @JavascriptInterface
+        public void setWidget(String json) { TodayWidget.save(MainActivity.this, json); }
+
         /** shares a PNG the page drew (data: URL) with a line of text, through Android's share sheet */
         @JavascriptInterface
         public void shareImage(String dataUrl, final String text) {
