@@ -538,7 +538,7 @@
       so: 'भावप्रकाश १२.१५ में कहा है — जो ग्रह पीड़ित हो, उसका रत्न मन्त्र से शुद्ध करके सुख के लिए धारण किया जाता है। ऐप नीचस्थ, अस्त या बहुत बलहीन ग्रह को पीड़ित मानता है — यह प्रयोग ऐप का है। प्रचलित विश्वास में {gem} {g} का शुभ फल पाने के लिए पहना जाता है, विशेषकर {areas} — इन क्षेत्रों में।', care: '{g} {h} भाव में हैं — ६, ८ और १२ भाव में स्थित ग्रह के रत्न पर ज्योतिषियों में मतभेद है; पहनने से पहले किसी अनुभवी ज्योतिषी की राय लें।', careL: '{g} ६, ८ या १२ भाव के भी स्वामी हैं — पहनने से पहले किसी अनुभवी ज्योतिषी की राय लें।',
       sub: 'सामर्थ्य न हो तो विकल्प (मुहूर्तचिन्तामणि ४.११): {s}', and: ' और ' },
     en: { why: 'Why {gem}?', weakIs: '{g} is weak in your chart.', nica: '{g} is in its sign of debility, {r} — the sign where a graha is weakest.', asta: '{g} is too close to the Sun ({d}°) — a combust graha cannot give its own results well.', weak: 'By Bṛhajjātaka 20.11, {g} has only {p}% of its full strength.',
-      kar: 'In jyotiṣa {g} stands for {k}.', lord: 'In your chart {g} rules house {n} — {m}.', lagna: 'And {g} is your lagna lord — the graha of your own body and person, so strengthening it matters most.',
+      kar: 'In jyotiṣa {g} stands for {k}.', lord: 'In your chart {g} rules {hs} {n} — {m}.', lagna: 'And {g} is your lagna lord — the graha of your own body and person, so strengthening it matters most.',
       so: 'Bhāvaprakāśa 12.15 says the gem of an afflicted graha is purified with mantra and worn for well-being. The app takes a debilitated, combust or very weak graha as afflicted — that application is the app\'s. By common belief {gem} is worn for {g}\'s good results, above all in {areas}.', care: '{g} sits in house {h} — astrologers differ on gems for a graha placed in the 6th, 8th or 12th; ask an experienced astrologer before wearing it.', careL: '{g} also rules the 6th, 8th or 12th house — ask an experienced astrologer before wearing it.',
       sub: 'If it cannot be afforded, the alternative (Muhūrtacintāmaṇi 4.11): {s}', and: ' and ' } };
   const origRatna = routes.ratna;
@@ -551,18 +551,18 @@
       const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, x) => v[x] !== undefined ? v[x] : '');
       const box = document.createElement('div'); box.className = 'card gemsum';
       box.innerHTML = `<h3 style="margin-top:0">${w.h}</h3>` + (mine.length ? mine.map(x => { const k = x.k, ls = lords(k), gem = Ratna.GEM[l][k].split(' (')[0];
-        const v = { g: GN(k), gg: (GEN[l] || {})[k] || GN(k), r: RN(c.g[k].rashi), d: bnNum(sep(k).toFixed(1)), p: bnNum(String(Math.max(1, Math.round((c.strength(k) || 0) * 100)))), gem, h: bnNum(String(c.H(k))), k: KARAKA[l][k] };
+        const v = { g: l === 'en' && (k === 'su' || k === 'mo') ? 'the ' + GN(k) : GN(k), gg: (GEN[l] || {})[k] || GN(k), r: RN(c.g[k].rashi), d: bnNum(sep(k).toFixed(1)), p: bnNum(String(Math.max(1, Math.round((c.strength(k) || 0) * 100)))), gem, h: bnNum(String(c.H(k))), k: KARAKA[l][k] };
         const P = [];
         P.push(x.why.map(y => fill(x2[y], v)).join(' '));
         P.push(fill(x2.kar, v));
-        if (ls.length) P.push(fill(x2.lord, { ...v, n: ls.map(n => bnNum(String(n))).join(x2.and), m: ls.map(n => BHAVA[l][n]).join('; ') }));
+        if (ls.length) P.push(fill(x2.lord, { ...v, hs: ls.length > 1 ? 'houses' : 'house', n: ls.map(n => bnNum(String(n))).join(x2.and), m: ls.map(n => BHAVA[l][n]).join('; ') }));
         if (ls.includes(1)) P.push(fill(x2.lagna, v));
         const areas = [KARAKA[l][k]].concat(ls.filter(n => ![6, 8, 12].includes(n)).map(n => BHAVA[l][n])).join('; ');
         P.push(fill(x2.so, { ...v, areas }));
         const care = [6, 8, 12].includes(c.H(k)) ? fill(x2.care, v) : (ls.some(n => [6, 8, 12].includes(n)) && !ls.includes(1)) ? fill(x2.careL, v) : '';
         return `<div class="gemline"><div class="gemname">💎 <b>${esc(Ratna.GEM[l][k])}</b> <span class="chip">${esc(GN(k))}</span></div>
-          <p style="margin:8px 0 4px"><b>${esc(fill(x2.why, v))}</b></p>${P.map(z => `<p class="small" style="margin:4px 0">${esc(z)}</p>`).join('')}
-          ${care ? `<span class="caution">${esc(care)}</span>` : ''}<p class="small muted" style="margin:6px 0 0">${esc(fill(x2.sub, { s: Ratna.SUB[l][k] }))}</p></div>`; }).join('') + `<p class="small muted">${w.rule}</p>` : `<p class="small">${w.none}</p>`);
+          <p style="margin:8px 0 4px"><b>${esc(fill(x2.why, v))}</b></p>${P.map(z => `<p class="small" style="margin:4px 0">${esc(z.charAt(0).toUpperCase() + z.slice(1))}</p>`).join('')}
+          ${care ? `<span class="caution">${esc(care.charAt(0).toUpperCase() + care.slice(1))}</span>` : ''}<p class="small muted" style="margin:6px 0 0">${esc(fill(x2.sub, { s: Ratna.SUB[l][k] }))}</p></div>`; }).join('') + `<p class="small muted">${w.rule}</p>` : `<p class="small">${w.none}</p>`);
       view.insertBefore(box, view.firstChild);
     } catch (e) { /* the page below still stands */ }
   };
@@ -602,4 +602,24 @@
   .gemsum { border-color: rgba(126,246,255,.5); } .gemsum ul { margin: 6px 0 4px; padding-left: 20px; } .gemline + .gemline { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); }
   `;
   document.head.appendChild(css);
+
+  // Bengali case endings written with a hyphen by the templates ("বৃহস্পতি-এর", "শিব-কে") are joined into proper
+  // Bengali ("বৃহস্পতির", "শিবকে") as text appears on screen. Only after a Bengali letter; numbers and times are left alone.
+  (function () {
+    const VOW = /[\u09BE-\u09CC\u0985-\u0994\u09D7]$/, RX = /([\u0985-\u09B9\u09BC-\u09CD\u09CE\u09D7\u09DC-\u09DF]+)-(এর|র|কে)(?=$|[\s,;:।.!?)"'—–\u00A0])/g;
+    const fix = t => t.replace(RX, (m, w, suf) => {
+      if (/[\u09E6-\u09EF]$/.test(w)) return m;
+      if (suf === 'কে') return w + 'কে';
+      return w + (VOW.test(w) || /ং$|ঃ$/.test(w) ? 'র' : 'ের');
+    });
+    const walk = n => {
+      if (n.nodeType === 3) { if (n.nodeValue.includes('-')) { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } return; }
+      if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.nodeName)) return;
+      for (const c of n.childNodes) walk(c);
+    };
+    const on = () => LANG() === 'bn';
+    new MutationObserver(ms => { if (!on()) return; for (const m of ms) { if (m.type === 'characterData') walk(m.target); else for (const a of m.addedNodes) walk(a); } })
+      .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    window.BN_JOIN = fix;
+  })();
 })();

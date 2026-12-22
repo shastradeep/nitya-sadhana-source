@@ -64,7 +64,7 @@
     const E = M().evaluate(ch, jd, {}), P = E.P;
     const VK = ['su', 'mo', 'ma', 'me', 'ju', 've', 'sa'];
     const wd = P.wd, dl = set - rise, nl = nrise - set;
-    const mo = opt.light ? { rise: null, set: null } : riseSet(1, day0, day0 + 1, lat, lon), mo2 = (!opt.light && (mo.rise === null || mo.set === null)) ? riseSet(1, day0 + 1, day0 + 2, lat, lon) : {};
+    const mo = opt.light ? { rise: null, set: null } : riseSet(1, day0, day0 + 1, lat, lon), mo2 = (!opt.light && (mo.rise === null || mo.set === null || mo.set < mo.rise)) ? riseSet(1, day0 + 1, day0 + 2, lat, lon) : {};
     // Moon's phase: elongation from the Sun (sidereal or tropical — the difference cancels)
     const su = G().lonAt(ch, 'su', jd), ml = G().lonAt(ch, 'mo', jd), el = norm(ml - su);
     const illum = (1 - Math.cos(el * D2R)) / 2;
@@ -89,7 +89,7 @@
     }
     const sunNakI = Math.floor(G().lonAt(ch, 'su', jd) / (360 / 27)), sunPada = Math.floor((G().lonAt(ch, 'su', jd) % (360 / 27)) / (360 / 108)) + 1;
     return { rise, set, nrise, prevSet: pv.set, noon: (rise + set) / 2, midnight: (set + nrise) / 2, day0, wd,
-      moonrise: mo.rise, moonset: mo.set, nextMoonrise: mo.rise === null ? mo2.rise : null, nextMoonset: mo.set === null ? mo2.set : null, elong: el, illum, waxing: el < 180,
+      moonrise: mo.rise, moonset: mo.set, nextMoonrise: mo.rise === null ? mo2.rise : null, nextMoonset: (mo.set === null || (mo.rise !== null && mo.set < mo.rise)) ? mo2.set : null, elong: el, illum, waxing: el < 180,
       P, windows: E.windows, common: E.common, yatra: E.yatra,
       sunNak: sunNakI, sunPada, sunSign: Math.floor(G().lonAt(ch, 'su', jd) / 30), moonSign: Math.floor(ml / 30),
       custom: cust, chogDay, chogNight, hora, clock: clock(jd, rise, nrise),

@@ -302,7 +302,7 @@
       <text x="14" y="168" fill="#fff" font-size="10">${esc(T('d.sunrise'))} ${tm(D.rise, rec)}</text><text x="346" y="168" fill="#fff" font-size="10" text-anchor="end">${esc(T('d.sunset'))} ${tm(D.set, rec)}</text>
       <text x="180" y="168" fill="#fff" font-size="10" text-anchor="middle">${esc(T('d.noon'))} ${tm(D.noon, rec)}</text>
       <text x="14" y="186" fill="#ffe7b0" font-size="10">☾ ${esc(T('d.moonrise'))} ${D.moonrise ? tm(D.moonrise, rec) : D.nextMoonrise ? tm(D.nextMoonrise, rec) + ' ' + T('d.nextDay') : '—'}</text>
-      <text x="346" y="186" fill="#ffe7b0" font-size="10" text-anchor="end">${esc(T('d.moonset'))} ${D.moonset ? tm(D.moonset, rec) : D.nextMoonset ? tm(D.nextMoonset, rec) + ' ' + T('d.nextDay') : '—'}</text></svg>`;
+      <text x="346" y="186" fill="#ffe7b0" font-size="10" text-anchor="end">${esc(T('d.moonset'))} ${D.nextMoonset ? tm(D.nextMoonset, rec) + ' ' + T('d.nextDay') : D.moonset ? tm(D.moonset, rec) : '—'}</text></svg>`;
   }
 
   const DPK = { bn: { pick: 'তারিখ', today: 'আজ', other: 'বেছে নেওয়া দিন — সময়গুলি সেই দিনের' }, hi: { pick: 'तिथि', today: 'आज', other: 'चुना हुआ दिन — समय उसी दिन के' }, en: { pick: 'Date', today: 'Today', other: 'Chosen day — times are for that day' } };
@@ -338,7 +338,7 @@
         <p class="small muted">${T('d.since')} · ${esc(T('d.nimeshaNote', { s: bnNum(D.clock.secPerNimesha.toFixed(3)) }))}</p><div class="small">${srcBox(D.src.clock)}</div></div>
       <h2>${T('d.sky')}</h2><div class="sky" id="sky">${skySVG(D, rec, jd)}</div>
       <div class="card moon-card">${moonSVG(D.illum, D.waxing)}<div><h3 style="margin:0">${T('d.phase')}</h3><b>${esc(T('d.lit', { p: bnNum(Math.round(D.illum * 100)) }))}</b><br><span class="small">${D.waxing ? T('d.waxing') : T('d.waning')} · ${esc(dn.tithi)}</span><br>
-        <span class="small muted">${T('d.moonrise')} ${D.moonrise ? tm(D.moonrise, rec) : D.nextMoonrise ? tm(D.nextMoonrise, rec) + ' ' + T('d.nextDay') : '—'} · ${T('d.moonset')} ${D.moonset ? tm(D.moonset, rec) : D.nextMoonset ? tm(D.nextMoonset, rec) + ' ' + T('d.nextDay') : '—'}</span></div></div>
+        <span class="small muted">${T('d.moonrise')} ${D.moonrise ? tm(D.moonrise, rec) : D.nextMoonrise ? tm(D.nextMoonrise, rec) + ' ' + T('d.nextDay') : '—'} · ${T('d.moonset')} ${D.nextMoonset ? tm(D.nextMoonset, rec) + ' ' + T('d.nextDay') : D.moonset ? tm(D.moonset, rec) : '—'}</span></div></div>
       <div class="grid2 small">
         <div>${T('d.c.pradosha')}<b>${tm(D.custom[4].a, rec)}–${tm(D.custom[4].b, rec)}</b></div>
         <div>${T('d.midnight')}<b>${tm(D.midnight, rec)}</b></div><div>${T('d.c.brahma')}<b>${tm(D.custom[0].a, rec)}–${tm(D.custom[0].b, rec)}</b></div></div>
@@ -557,7 +557,7 @@
       for (let i = 0; i < 12; i++) { const s = (b + i) % 12, a0 = (-90 - 15 + i * 30) * Math.PI / 180, am = (-90 + i * 30) * Math.PI / 180;
         out += `<line x1="${160 + r0 * Math.cos(a0)}" y1="${160 + r0 * Math.sin(a0)}" x2="${160 + r1 * Math.cos(a0)}" y2="${160 + r1 * Math.sin(a0)}"/>`;
         const ks = ORDER.filter(k => g(k) === s).map(k => GN(k)).join(' '), rm = (r0 + r1) / 2;
-        out += `<text x="${160 + rm * Math.cos(am)}" y="${160 + rm * Math.sin(am) - 4}" font-size="7" text-anchor="middle" fill="rgba(255,255,255,.6)" stroke="none">${esc(RN(s)).slice(0, 4)}</text>`;
+        out += `<text x="${160 + rm * Math.cos(am)}" y="${160 + rm * Math.sin(am) - 4}" font-size="${LANG() === 'en' ? 7 : 6}" text-anchor="middle" fill="rgba(255,255,255,.6)" stroke="none">${esc(LANG() === 'en' ? RN(s).slice(0, 4) : RN(s))}</text>`;
         if (ks) out += `<text x="${160 + rm * Math.cos(am)}" y="${160 + rm * Math.sin(am) + 8}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" stroke="none">${esc(ks)}</text>`; } });
     return `<svg viewBox="0 0 320 320"><g fill="none" stroke="url(#hl2)" stroke-width="1.4"><defs><linearGradient id="hl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d55"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#7cffcb"/></linearGradient></defs>
       ${[40, 80, 118, 156].map(r => `<circle cx="160" cy="160" r="${r}"/>`).join('')}${out}</g><circle cx="160" cy="160" r="6" fill="#ffd166"/></svg>`;
@@ -636,16 +636,16 @@
     await boot(); const l = LANG(), Z = RUT[l], ch = chartOf(rec), jd = jdNow(), pos = {}; for (const g of ch.grahas) pos[g.key] = g;
     const off = TZ.offsetAt(rec.place.tz, Date.now()), dd = j => dateStr(j, off).split(',')[0];
     const GEN = { su: 'সূর্যের', mo: 'চন্দ্রের', ma: 'মঙ্গলের', me: 'বুধের', ju: 'বৃহস্পতির', ve: 'শুক্রের', sa: 'শনির', ra: 'রাহুর', ke: 'কেতুর' };
-    const gg = k => l === 'bn' ? GEN[k] : GN(k), fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, x) => v[x] !== undefined ? v[x] : '');
+    const gg = k => l === 'bn' ? GEN[k] : GN(k), GA = k => l === 'en' && (k === 'su' || k === 'mo') ? 'the ' + GN(k) : GN(k), fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, x) => v[x] !== undefined ? v[x] : '');
     const LORDS = ['ma', 've', 'me', 'mo', 'su', 'me', 've', 'ma', 'ju', 'sa', 'sa', 'ju'];
     const md = ch.dasha.maha.find(x => x.start <= jd && jd < x.end), ad = md && Dasha5.subs(md).find(x => x.start <= jd && jd < x.end);
     const TR = Transit.today(ch, jd), sah = (TR.find(x => x.k === 'sa') || {}).h;
     const ra = pos.ra.lon, side = k => ((pos[k].lon - ra + 360) % 360) < 180;
     const ks = ['su', 'mo', 'ma', 'me', 'ju', 've', 'sa'].every(k => side(k)) || ['su', 'mo', 'ma', 'me', 'ju', 've', 'sa'].every(k => !side(k));
     const want = new Map(), add = (k, why) => { const n = RMUKHI[k]; if (!want.has(n)) want.set(n, []); want.get(n).push(why); };
-    add(LORDS[pos.mo.rashi], fill(Z.why.moon, { g: GN(LORDS[pos.mo.rashi]) }));
-    if (md) add(md.lord, fill(Z.why.maha, { g: GN(md.lord), gg: gg(md.lord), d: dd(md.end) }));
-    if (ad) add(ad.lord, fill(Z.why.antara, { g: GN(ad.lord), gg: gg(ad.lord), d: dd(ad.end) }));
+    add(LORDS[pos.mo.rashi], fill(Z.why.moon, { g: GA(LORDS[pos.mo.rashi]) }));
+    if (md) add(md.lord, fill(Z.why.maha, { g: GA(md.lord), gg: gg(md.lord), d: dd(md.end) }));
+    if (ad) add(ad.lord, fill(Z.why.antara, { g: GA(ad.lord), gg: gg(ad.lord), d: dd(ad.end) }));
     if ([12, 1, 2, 8].includes(sah)) add('sa', fill(Z.why.sade, { h: bnNum(sah), n: Z.why.sn[sah === 8 ? 1 : 0] }));
     if (ks) { add('ra', Z.why.ks); add('ke', Z.why.ks); }
     if (!want.has(5)) want.set(5, [Z.why.all]);

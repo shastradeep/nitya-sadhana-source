@@ -44,7 +44,9 @@ const Translit = (() => {
   function render(s, script) {
     // Bengali: य after a vowel (or a consonant's own a) is written য় — শিবায়, চন্দ্রায়; it stays য at a word's start,
     // after হসন্ত (য-ফলা, সূর্য) and after ং/ঃ (সংযম)
-    const r = script === 'bn' ? toBengali(s).replace(/(?<=[\u0985-\u09B9\u09BE-\u09CC\u09D7])য(?!\u09BC)/g, 'য\u09BC') : script === 'iast' ? toIAST(s) : s;
+    const r = script === 'bn' ? toBengali(s).replace(/(?<=[\u0985-\u09B9\u09BE-\u09CC\u09D7])য(?!\u09BC)/g, 'য\u09BC')
+      // ত্ before a consonant it does not join with (ত্স, ত্প, ত্ক …) or at a word's end is written ৎ — উৎসব, জগৎ
+      .replace(/ত\u09CD(?=[\u0995-\u09B9](?<![তথনমযরলব])|$|[^\u0980-\u09FF])/g, 'ৎ') : script === 'iast' ? toIAST(s) : s;
     return r.replace(/ (?=[।॥|])/g, ' ');   // keep the daṇḍa on its line
   }
   return { toBengali, toIAST, render };
