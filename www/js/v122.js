@@ -261,7 +261,7 @@
       const tm = jd => A.clock(jd, off), lg = a => a.map(RN).join(', ');
       const pure = res.filter(r => r.out.length), near = res.filter(r => !r.out.length && r.near);
       out.innerHTML = `<h2>${z.pure}</h2>${pure.length ? pure.map(r => `<a class="card win" style="display:block;text-decoration:none;color:inherit" href="#/dina/${r.dk}"><b>${A.dateStr(r.d0 + 0.5, off)}</b>${(l === 'bn' || window.PANJIKA !== 'drik') ? ` · <span class="small muted">${esc(banglaStr(ch, r.d0 + 0.5, off))}</span>` : ''}${r.out.map(w => `<br>${tm(w.a)} – ${tm(w.b)} · <span class="small">${z.lag}: ${lg(w.lagnas)}</span>`).join('')}</a>`).join('') : `<p class="small">${z.none}</p>`}
-        ${near.length ? `<h2>${z.nearH}</h2>${l !== 'bn' ? `<p class="small muted">${t('reasonsBn')}</p>` : ''}${near.map(r => `<div class="card win small"><b>${A.dateStr(r.d0 + 0.5, off)}</b> · ${tm(r.near.a)} – ${tm(r.near.b)}<br>${t('why')}: ${esc(A.soft(r.near.why[0].t))} ${A.srcBox(r.near.why[0].src || [])}</div>`).join('')}` : ''}`;
+        ${near.length ? `<h2>${z.nearH}</h2>${near.some(r => l !== 'bn' && !(typeof MReason !== 'undefined' && MReason.tr(r.near.why[0].t, l))) ? `<p class="small muted">${t('reasonsBn')}</p>` : ''}${near.map(r => `<div class="card win small"><b>${A.dateStr(r.d0 + 0.5, off)}</b> · ${tm(r.near.a)} – ${tm(r.near.b)}<br>${t('why')}: ${esc(A.soft((l !== 'bn' && typeof MReason !== 'undefined' && MReason.tr(r.near.why[0].t, l)) || r.near.why[0].t))} ${A.srcBox(r.near.why[0].src || [])}</div>`).join('')}` : ''}`;
       A.wireSrc();
     };
     if (shCache[ck]) { draw(shCache[ck]); return; }

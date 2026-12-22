@@ -95,7 +95,7 @@
     if ([5, 10, 0].includes(tn) && at - tS.start <= ghati) add(C, 'তিথি-গণ্ডান্ত (পূর্ণা তিথির পরের প্রথম ঘটী)', 'mm 4.19');
     // the Sun-nakṣatra counts of 1.5 (from the Sun's own nakṣatra as 1)
     const BAD15 = [7, 8, 14, 15, 18, 19, 5, 10, 21, 22, 23, 24, 25];
-    if (BAD15.includes(fromSun)) add(C, `সূর্যের নক্ষত্র থেকে আজকের নক্ষত্র ${bn(fromSun)}-তম — শুভকর্মে নয়, উগ্রকর্মে চলে`, 'mm 1.5');
+    if (BAD15.includes(fromSun)) add(C, `সূর্যের নক্ষত্র থেকে আজকের নক্ষত্র ${bn(fromSun)}তম — শুভকর্মে নয়, উগ্রকর্মে চলে`, 'mm 1.5');
     // mṛtyuyoga 4.21
     const MY = [16, 20, 23, 0, 4, 8, 12];
     if (MY[wd] === nk) add(C, `${VN[wd]} ও ${NAK[nk]} — "মৃত্যুযোগ" নামের দোষ`, 'mm 4.21');

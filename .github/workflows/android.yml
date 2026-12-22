@@ -23,6 +23,7 @@ jobs:
           node tests/test_rules.js
           node tests/test_sadhana.js
           node tests/test_v122.js
+          node tests/test_mreason.js
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
