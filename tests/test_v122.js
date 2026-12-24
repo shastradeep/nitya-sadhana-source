@@ -36,9 +36,9 @@ const ok = (c, m) => { if (c) console.log('  ✓', m); else { fails++; console.l
     ['janmashtami', '2026-09-04'], ['ganesha', '2026-09-14'], ['mahalaya', '2026-10-10'], ['durga7', '2026-10-18'], ['vijaya', '2026-10-21'], ['kali', '2026-11-08'], ['mokshada', '2026-12-20']])
     ok(at(k).includes(d), `${k} on ${d} (${at(k).join(', ') || 'none'})`);
   ok(at('ekadashi').length + 4 >= 24 && at('ekadashi').length + 4 <= 26, `24–26 ekādaśīs in a year (${at('ekadashi').length} + 4 named)`);
-  ok(at('sankranti').length === 12, `12 saṃkrāntis (${at('sankranti').length})`);
+  ok(L.filter(x => x.sk).length === 12 && at('sankranti').length === 8, `12 saṃkrāntis, 4 of them named festivals (${L.filter(x => x.sk).length})`);
   ok(at('amavasya').length >= 12 && at('purnima').length >= 12, 'every pūrṇimā and amāvasyā');
-  const sk = L.find(x => x.k === 'sankranti' && x.sign === 9);
+  const sk = L.find(x => x.sk && x.sign === 9 && x.k === 'poushsankranti');
   ok(sk && ds(sk.d0) === '2026-01-14' && sk.ends === 8, 'Makara saṃkrānti 14 January 2026 ends Pauṣ');
 
   console.log('the Sūryasiddhānta option');
@@ -75,7 +75,20 @@ const ok = (c, m) => { if (c) console.log('  ✓', m); else { fails++; console.l
 
   console.log('words for every day, in three languages');
   const T = globalThis.VRATA_TEXT, keys = [...new Set(V.ANNUAL.concat(V.VAISHNAVA).map(x => x[0]).concat(['ekadashi', 'purnima', 'amavasya', 'sankranti', 'grahan_s', 'grahan_c']))];
-  for (const l of ['bn', 'hi', 'en']) ok(keys.every(k => T[l].v[k] && T[l].v[k].length === 5 && T[l].v[k].every(x => x && x.length > 3)), `${l}: name, what, why, who, fruit for ${keys.length} days`);
+  const SM = new Set(V.ANNUAL.filter(x => x[4] === 'smarana').map(x => x[0]).concat(['poilabaishakh', 'rabindra', 'nazrul', 'loknath', 'kalpataru', 'vivekananda', 'netaji', 'republic', 'independence', 'gandhi']));
+  const keys2 = keys.concat(['charak', 'manasa', 'vishwakarma', 'poushsankranti', ...SM].filter(k => !keys.includes(k)));
+  for (const l of ['bn', 'hi', 'en']) ok(keys2.every(k => T[l].v[k] && T[l].v[k].length === 5 && T[l].v[k].slice(0, SM.has(k) ? 3 : 5).every(x => x && x.length > 3)), `${l}: words for ${keys2.length} days (days to remember need name, what, why)`);
+  console.log('more of the year (added Dec 2026; Belur Math dates are by the Viśuddhasiddhānta almanac)');
+  const Y25 = V.list(ch, kol, 330, day(2025, 1, 1), 365), Y26 = V.list(ch, kol, 330, day(2026, 1, 1), 365), on = (L, k) => L.filter(x => x.k === k).map(x => ds(x.d0)).join(',');
+  ok(on(Y25, 'vivekananda_t') === '2025-01-21' && on(Y26, 'vivekananda_t') === '2026-01-10', 'Vivekānanda tithi: 21 Jan 2025, 10 Jan 2026 (Belur Math)');
+  ok(on(Y25, 'sarada') === '2025-12-11' && on(Y26, 'sarada') === '2026-12-30', 'Sāradā Devī tithi: 11 Dec 2025 (Belur Math), 30 Dec 2026');
+  ok(on(Y25, 'ramakrishna') === '2025-03-01', 'Rāmakṛṣṇa tithi: 1 Mar 2025');
+  ok(on(Y25, 'bhaiphonta') === '2025-10-23' && on(Y26, 'bhaiphonta') === '2026-11-11', 'Bhāi Phõṭā: 23 Oct 2025, 11 Nov 2026');
+  ok(on(Y25, 'chhat') === '2025-10-27', 'Chhaṭh: 27 Oct 2025');
+  ok(on(Y25, 'poilabaishakh') === '2025-04-15' && on(Y25, 'rabindra') === '2025-05-09' && on(Y25, 'nazrul') === '2025-05-26', 'Poilā Baiśākh 15 Apr, 25 Baiśākh 9 May, 11 Jyaiṣṭha 26 May 2025');
+  ok(on(Y25, 'vishwakarma') === '2025-09-17' && on(Y25, 'poushsankranti') === '2025-01-14', 'Viśvakarmā 17 Sep 2025, Pauṣa saṃkrānti 14 Jan 2025');
+  ok(on(Y26, 'netaji') === '2026-01-23' && on(Y26, 'kalpataru') === '2026-01-01' && on(Y26, 'vivekananda') === '2026-01-12', 'English dates: 1, 12, 23 January');
+  ok(on(Y26, 'durga6') === '2026-10-16' && on(Y26, 'bhootchaturdashi') === '2026-11-07', 'Mahāṣaṣṭhī 16 Oct 2026 (ṣaṣṭhī at dusk), Bhūta caturdaśī 7 Nov 2026');
   ok(!/[ঀ-৿]/.test(JSON.stringify(T.hi)) && !/[ঀ-৿]/.test(JSON.stringify(T.en)), 'no Bengali script in the Hindi and English words');
   if (fails) { console.log(`\n${fails} failed`); process.exit(1); }
   console.log('\nall passed');

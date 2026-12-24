@@ -155,11 +155,11 @@
     const pr = place && isEk(x) ? paranaOf(ch, place, off, x) : null;
     const tm = A.clock(x.at, off);
     const g4 = Z4(), sub = x.g ? `${g4.gtimes.replace('{a}', A.clock(x.g.start, off)).replace('{m}', A.clock(x.g.max, off)).replace('{b}', A.clock(x.g.end, off))} · ${g4.gseen.replace('{a}', A.clock(x.g.seenFrom, off)).replace('{b}', A.clock(x.g.seenTo, off))} · ${g4.gmag.replace('{p}', bnNum(String(Math.min(100, Math.round(x.g.mag * 100)))))}`
-      : x.k === 'sankranti' ? u.sankrantiAt.replace('{t}', tm) : `${LMONTH[l][x.masa]} · ${u.kala[x.kala]}`;
+      : x.sk ? u.sankrantiAt.replace('{t}', tm) : x.masa === undefined ? u.kala[x.kala] : `${LMONTH[l][x.masa]} · ${u.kala[x.kala]}`;
     return `<details class="card vr${n === 0 ? ' now' : ''}"${open ? ' open' : ''}><summary><div class="vrow">${motif(x.img, 58)}<div class="vmain"><b>${esc(nameOf(x, ch))}</b>
       <div class="small">${A.dateStr(x.d0 + 0.5, off)}${l === 'bn' || window.PANJIKA !== 'drik' ? ` · <span class="muted">${esc(banglaStr(ch, x.d0 + 0.5, off))}</span>` : ''}</div>
       <div class="small muted">${esc(sub)} · <span class="chip">${u.kind[x.kind]}</span> <span class="chip on">${esc(when(x, d0))}</span></div></div></div></summary>
-      <dl class="kv small vdl"><dt>${u.what}</dt><dd>${esc(tx[1])}</dd><dt>${u.why}</dt><dd>${esc(tx[2])}</dd><dt>${u.who}</dt><dd>${esc(tx[3])}</dd><dt>${u.phala}</dt><dd>${esc(tx[4])}</dd>${pr ? `<dt>${Z3().parana}</dt><dd><b>${esc(pr.s)}</b></dd>` : ''}</dl></details>`; };
+      <dl class="kv small vdl"><dt>${u.what}</dt><dd>${esc(tx[1])}</dd><dt>${u.why}</dt><dd>${esc(tx[2])}</dd>${tx[3] ? `<dt>${u.who}</dt><dd>${esc(tx[3])}</dd>` : ''}${tx[4] ? `<dt>${u.phala}</dt><dd>${esc(tx[4])}</dd>` : ''}${pr ? `<dt>${Z3().parana}</dt><dd><b>${esc(pr.s)}</b></dd>` : ''}</dl></details>`; };
 
   routes.vrata = async (filter) => {
     const rec = active(); if (!rec) { location.hash = '#/profiles'; return; }

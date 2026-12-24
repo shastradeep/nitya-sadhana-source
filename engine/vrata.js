@@ -42,6 +42,11 @@
     ['sarasvati', 10, 5, 'udaya', 'puja', 'veena'],
     ['shivaratri', 10, 29, 'nishitha', 'upavasa', 'linga'],
     ['dol', 11, 15, 'udaya', 'puja', 'colors'],
+    // added Dec 2026: more of Bengal's year (Belur Math keeps the three janma-tithis by the same rule of the sunrise tithi)
+    ['durga6', 6, 6, 'pradosha', 'puja', 'durga'], ['bhootchaturdashi', 6, 29, 'pradosha', 'puja', 'lamp'],
+    ['bhaiphonta', 7, 2, 'purvahna', 'puja', 'lamp'], ['chhat', 7, 6, 'pradosha', 'upavasa', 'sun'],
+    ['annapurna', 0, 8, 'purvahna', 'puja', 'kalasha'], ['buddha', 1, 15, 'udaya', 'puja', 'lotus'],
+    ['ramakrishna', 11, 2, 'udaya', 'smarana', 'lamp'], ['sarada', 8, 22, 'udaya', 'smarana', 'lamp'], ['vivekananda_t', 9, 22, 'udaya', 'smarana', 'lamp'],
   ];
   // added with the Vaiṣṇava (Gauḍīya) pañjikā option
   const VAISHNAVA = [
@@ -78,6 +83,10 @@
   }
 
   // days from jd0 (UT) for n days; place and offset (minutes) of where the user is
+  // saṃkrāntis kept as festivals (sign the Sun enters → key, kind); days counted from a saṃkrānti by the Bengali date
+  const SK_NAMED = { 0: ['charak', 'puja'], 4: ['manasa', 'puja'], 5: ['vishwakarma', 'puja'], 9: ['poushsankranti', 'puja'] };
+  const BDATE = { 0: [['poilabaishakh', 1, 'sun'], ['rabindra', 25, 'book']], 1: [['nazrul', 11, 'book'], ['loknath', 19, 'lamp']] };
+  const EDATE = { 101: [['kalpataru', 'tree']], 112: [['vivekananda', 'lamp']], 123: [['netaji', 'flag']], 126: [['republic', 'flag']], 815: [['independence', 'flag']], 1002: [['gandhi', 'book']] };
   function list(ch, place, off, jd0, n = 366) {
     const o = off / 1440, first = Math.floor(jd0 + 0.5 + o) - 0.5 - o;   // local 00:00 of the first day (UT)
     const L = lunations(ch, first - 2, first + n + 2);
@@ -129,8 +138,19 @@
       const a = days[i].d0, b = a + 1, sa = Math.floor(P().lonAt(ch, 0, a) / 30), sb = Math.floor(P().lonAt(ch, 0, b) / 30);
       if (sa === sb || i < 1 || i > n) continue;
       let x = a, y = b; for (let j = 0; j < 30; j++) { const m = (x + y) / 2; if (Math.floor(P().lonAt(ch, 0, m) / 30) === sa) x = m; else y = m; }
-      out.push({ k: 'sankranti', kind: 'puja', img: 'sun', kala: 'moment', d0: a, at: y, sign: sb, ends: (sb + 11) % 12 });
+      const named = SK_NAMED[sb];
+      out.push({ k: named ? named[0] : 'sankranti', kind: named ? named[1] : 'puja', img: 'sun', kala: 'moment', sk: true, d0: a, at: y, sign: sb, ends: (sb + 11) % 12 });
     }
+    // days fixed by the Bengali (solar) date: a month opens on the civil day after its saṃkrānti
+    const last = first + n - 1, inR = d => d >= first - 1e-6 && d <= last + 1e-6;
+    for (let d = first - 40; d <= last; d++) {   // d = local 00:00 of a civil day (UT); saṃkrānti on that day?
+      const sa = Math.floor(P().lonAt(ch, 0, d) / 30), sb = Math.floor(P().lonAt(ch, 0, d + 1) / 30);
+      if (sa === sb) continue;
+      for (const [k, add, img] of BDATE[sb] || []) { const day = d + add; if (inR(day)) out.push({ k, kind: 'smarana', img, kala: 'date', d0: day, at: day + 0.5 }); }
+    }
+    // days fixed by the English date
+    for (let d = first; d <= last; d++) { const g = new Date(Math.round((d + o - 2440587.5) * 86400000)), md = (g.getUTCMonth() + 1) * 100 + g.getUTCDate();
+      for (const [k, img] of EDATE[md] || []) out.push({ k, kind: 'smarana', img, kala: 'eng', d0: d, at: d + 0.5 }); }
     // eclipses seen from the place (engine/grahan.js), on the local date they are first seen
     const G = root.Grahan || (typeof require !== 'undefined' && (() => { try { return require('./grahan.js'); } catch (e) { return null; } })());
     if (G) try {
