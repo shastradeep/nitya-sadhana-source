@@ -16,7 +16,7 @@
       d: { clock: 'বৈদিক ঘড়ি', since: 'সূর্যোদয় থেকে', ghati: 'দণ্ড (ঘটী)', pala: 'পল', vipala: 'বিপল', prana: 'প্রাণ', muhurta: 'মুহূর্ত', kala: 'কলা', kashtha: 'কাষ্ঠা', nimesha: 'নিমেষ',
         nimeshaNote: 'এক নিমেষ এখন ≈ {s} সেকেন্ড (মনুস্মৃতি ১.৬৪-এর হিসাবে)। ক্ষণের মান গ্রন্থভেদে ভিন্ন, তাই দেখানো হয়নি।',
         sky: 'আকাশ', sunrise: 'সূর্যোদয়', sunset: 'সূর্যাস্ত', noon: 'মধ্যাহ্ন', midnight: 'মধ্যরাত্রি', moonrise: 'চন্দ্রোদয়', moonset: 'চন্দ্রাস্ত', nextDay: '(পরদিন)', none: 'আজ নেই',
-        panchanga: 'পঞ্চাঙ্গ', vara: 'বার', tithi: 'তিথি', paksha: 'পক্ষ', nak: 'নক্ষত্র', yoga: 'যোগ', karana: 'করণ', masa: 'মাস', till: '{t} পর্যন্ত',
+        panchanga: 'পঞ্চাঙ্গ', vara: 'বার', tithi: 'তিথি', paksha: 'পক্ষ', nak: 'নক্ষত্র', yoga: 'যোগ', karana: 'করণ', masa: 'চান্দ্র মাস', till: '{t} পর্যন্ত',
         sunNak: 'সূর্যের নক্ষত্র', sunRashi: 'সূর্যের রাশি', moonRashi: 'চন্দ্রের রাশি', phase: 'চন্দ্রকলা', lit: '{p}% আলোকিত', waxing: 'শুক্লপক্ষ — বাড়ছে', waning: 'কৃষ্ণপক্ষ — কমছে',
         periods: 'দিনের সময়বিভাগ', text: 'গ্রন্থোক্ত (মুহূর্তমার্তণ্ড)', custom: 'আরও সময়বিভাগ', chogDay: 'দিনের চৌঘড়িয়া', chogNight: 'রাতের চৌঘড়িয়া', hora: 'হোরা', now: 'এখন', special: 'আজকের বিশেষ যোগ',
         w: { baradosha: 'বারবেলা (অর্ধযাম)', kulikaDay: 'কুলিক (দিন)', kulikaNight: 'কুলিক (রাত্রি)', kala: 'কাল', kantaka: 'কণ্টক', yamaghanta: 'যমঘণ্ট', durmuhurta: 'দুর্মুহূর্ত', vishaghati: 'বিষঘটী', abhijit: 'অভিজিৎ মুহূর্ত' },
@@ -60,7 +60,7 @@
       d: { clock: 'वैदिक घड़ी', since: 'सूर्योदय से', ghati: 'घटी', pala: 'पल', vipala: 'विपल', prana: 'प्राण', muhurta: 'मुहूर्त', kala: 'कला', kashtha: 'काष्ठा', nimesha: 'निमेष',
         nimeshaNote: 'एक निमेष अभी ≈ {s} सेकंड (मनुस्मृति १.६४ के अनुसार)। क्षण का मान ग्रन्थभेद से भिन्न है, इसलिए नहीं दिखाया।',
         sky: 'आकाश', sunrise: 'सूर्योदय', sunset: 'सूर्यास्त', noon: 'मध्याह्न', midnight: 'मध्यरात्रि', moonrise: 'चन्द्रोदय', moonset: 'चन्द्रास्त', nextDay: '(अगले दिन)', none: 'आज नहीं',
-        panchanga: 'पञ्चाङ्ग', vara: 'वार', tithi: 'तिथि', paksha: 'पक्ष', nak: 'नक्षत्र', yoga: 'योग', karana: 'करण', masa: 'मास', till: '{t} तक',
+        panchanga: 'पञ्चाङ्ग', vara: 'वार', tithi: 'तिथि', paksha: 'पक्ष', nak: 'नक्षत्र', yoga: 'योग', karana: 'करण', masa: 'चान्द्र मास', till: '{t} तक',
         sunNak: 'सूर्य का नक्षत्र', sunRashi: 'सूर्य की राशि', moonRashi: 'चन्द्र की राशि', phase: 'चन्द्रकला', lit: '{p}% प्रकाशित', waxing: 'शुक्लपक्ष — बढ़ रहा', waning: 'कृष्णपक्ष — घट रहा',
         periods: 'दिन का समय-विभाग', text: 'ग्रन्थोक्त (मुहूर्तमार्तण्ड)', custom: 'अन्य समय-विभाग', chogDay: 'दिन का चौघड़िया', chogNight: 'रात का चौघड़िया', hora: 'होरा', now: 'अभी', special: 'आज के विशेष योग',
         w: { baradosha: 'वारवेला (अर्धयाम)', kulikaDay: 'कुलिक (दिन)', kulikaNight: 'कुलिक (रात्रि)', kala: 'काल', kantaka: 'कण्टक', yamaghanta: 'यमघण्ट', durmuhurta: 'दुर्मुहूर्त', vishaghati: 'विषघटी', abhijit: 'अभिजित् मुहूर्त' },
@@ -104,7 +104,7 @@
       d: { clock: 'Vedic clock', since: 'since sunrise', ghati: 'ghaṭī', pala: 'pala', vipala: 'vipala', prana: 'prāṇa', muhurta: 'muhūrta', kala: 'kalā', kashtha: 'kāṣṭhā', nimesha: 'nimeṣa',
         nimeshaNote: 'One nimeṣa now ≈ {s} seconds (by Manusmṛti 1.64). The kṣaṇa differs from text to text, so it is not shown.',
         sky: 'Sky', sunrise: 'Sunrise', sunset: 'Sunset', noon: 'Midday', midnight: 'Midnight', moonrise: 'Moonrise', moonset: 'Moonset', nextDay: '(next day)', none: 'none today',
-        panchanga: 'Pañcāṅga', vara: 'Day', tithi: 'Tithi', paksha: 'Pakṣa', nak: 'Nakṣatra', yoga: 'Yoga', karana: 'Karaṇa', masa: 'Month', till: 'till {t}',
+        panchanga: 'Pañcāṅga', vara: 'Day', tithi: 'Tithi', paksha: 'Pakṣa', nak: 'Nakṣatra', yoga: 'Yoga', karana: 'Karaṇa', masa: 'Lunar month', till: 'till {t}',
         sunNak: 'Sun\'s nakṣatra', sunRashi: 'Sun\'s sign', moonRashi: 'Moon\'s sign', phase: 'Moon\'s phase', lit: '{p}% lit', waxing: 'Śukla pakṣa — waxing', waning: 'Kṛṣṇa pakṣa — waning',
         periods: 'Periods of the day', text: 'From the text (Muhūrtamārtaṇḍa)', custom: 'More periods of the day', chogDay: 'Day choghaḍiyā', chogNight: 'Night choghaḍiyā', hora: 'Horā', now: 'now', special: 'Today\'s special yogas',
         w: { baradosha: 'Vāravelā (ardhayāma)', kulikaDay: 'Kulika (day)', kulikaNight: 'Kulika (night)', kala: 'Kāla', kantaka: 'Kaṇṭaka', yamaghanta: 'Yamaghaṇṭa', durmuhurta: 'Durmuhūrta', vishaghati: 'Viṣaghaṭī', abhijit: 'Abhijit muhūrta' },
@@ -326,7 +326,7 @@
     const special = l === 'bn' && D.common.length ? `<div class="card"><h3>${T('d.special')}</h3>${D.common.map(c => `<div class="small">• ${esc(c.t)} ${srcBox(c.src)}</div>`).join('')}</div>` : '';
     page(T('ck.dina'), `${dateBar}
       <h2>${T('d.panchanga')}</h2><div class="card"><dl class="kv">
-        <dt>${T('d.vara')}</dt><dd>${esc(dn.vara)}</dd>
+        ${window.BANGLA_ROW ? window.BANGLA_ROW(rec, dk) : ''}<dt>${T('d.vara')}</dt><dd>${esc(dn.vara)}</dd>
         <dt>${T('d.tithi')}</dt><dd>${esc(dn.tithi)} <span class="small muted">${esc(T('d.till', { t: tm(P.tS.end, rec) }))}</span></dd>
         <dt>${T('d.nak')}</dt><dd>${esc(NKN(P.nk))} <span class="small muted">${esc(T('d.till', { t: tm(P.nS.end, rec) }))}</span></dd>
         <dt>${T('d.yoga')}</dt><dd>${esc(YOGA[l][P.yg])} <span class="small muted">${esc(T('d.till', { t: tm(P.yS.end, rec) }))}</span></dd>

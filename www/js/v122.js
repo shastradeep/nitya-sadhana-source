@@ -181,12 +181,18 @@
   };
 
   // today's vratas on the "today" page (and the Bengali date, and which pañjikā)
+  // Bengali (solar) date for the top row of the day's pañcāṅga, as a printed Bengali pañjikā shows it
+  window.BANGLA_ROW = (rec, dk) => {
+    try { const l = LANG(); if (l !== 'bn' && window.PANJIKA === 'drik') return '';
+      const ch = chartOf(rec), off = TZ.offsetAt(rec.place.tz, Date.now()), [y, m, d] = dk.split('-').map(Number), d0 = (Date.UTC(y, m - 1, d) / 86400000 + 2440587.5) - off / 1440;
+      return `<dt>${VT().ui.bangla}</dt><dd>${esc(banglaStr(ch, d0 + 0.5, off))}</dd>`; } catch (e) { return ''; }
+  };
   window.VRATA_TODAY = (rec, dk) => {
     try {
       const ch = chartOf(rec), off = TZ.offsetAt(rec.place.tz, Date.now()), z = Z(), u = VT().ui, l = LANG();
       const [y, m, d] = dk.split('-').map(Number), o = off / 1440, d0 = (Date.UTC(y, m - 1, d) / 86400000 + 2440587.5) - o;
       const L = Vrata.list(ch, rec.place, off, d0, 1).filter(x => Math.round(x.d0 - d0) === 0);
-      const bd = l === 'bn' || window.PANJIKA !== 'drik' ? `<div class="small"><b>${u.bangla}:</b> ${esc(banglaStr(ch, d0 + 0.5, off))}</div>` : '';
+      const bd = '';
       const gd = window.PANJIKA === 'vaishnava' ? `<div class="small"><b>${l === 'en' ? 'Vaiṣṇava date' : l === 'hi' ? 'वैष्णव तिथि' : 'বৈষ্ণব তারিখ'}:</b> ${esc(gauraStr(ch, d0 + 0.5, rec.place, off))}</div>` : '';
       return `<div class="card small pjcard">${bd}${gd}<div class="muted">${z.pj.h}: ${z.pj.short[window.PANJIKA] || z.pj.short.drik} · <a href="#/more">${t('more')}</a></div></div>
         <div class="vtoday">${L.length ? `<h3>${u.todayCard}</h3>${L.map(x => vcard(x, ch, off, d0, true, rec.place)).join('')}` : ''}</div>
